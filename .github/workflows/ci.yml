@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Tests and checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: No secrets, personal details or data files
+        run: node scripts/check-files.mjs --all
+      - name: Wording
+        run: node scripts/check-text.mjs --all
+      - name: Stage gate
+        run: node scripts/stages.mjs check
+      - name: Sprint records
+        run: node scripts/sprints.mjs check
+      - name: Process page matches the records
+        run: node scripts/build-process-page.mjs --check
+      - name: Tests
+        run: npm test
+
+  secret-scan:
+    name: Secret scan of the full history
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

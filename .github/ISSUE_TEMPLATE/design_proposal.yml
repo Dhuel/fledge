@@ -1,0 +1,22 @@
+name: Design proposal
+description: A new screen or a change to one. Design is agreed before anything is built.
+labels: [design]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Who it is for and what they need
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Each option, what it changes, and the one you suggest.
+    validations:
+      required: true
+  - type: textarea
+    id: needs
+    attributes:
+      label: What it needs
+      description: Standards it must meet, who may see and change it, and how its data is stored.
