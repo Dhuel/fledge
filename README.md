@@ -48,8 +48,17 @@ Work moves through stages, and each stage has its own numbered folder. The numbe
 |---|---|---|
 | [`00_Process`](00_Process/) | All stages | The stages, the steps each one requires, and a page showing where every feature stands |
 | [`01_Design`](01_Design/) | Design | The design hub and one record per decision: mockups, the options considered, and the reason for each choice |
+| `02_Specification` | Specification | Not started yet. Requirements, acceptance tests in words, access rules and the data model |
+| `03_Build` | Build | Not started yet. The build record for each feature: tests written first, then the code that passes them |
+| `04_Review` | Review | Not started yet. The second review, and the built screen checked against its mockup |
+| `05_Release` | Release | Not started yet. Release notes and the release checklist |
+| `06_Learn` | Learn | Not started yet. What each feature taught, fed back into Design |
+| [`scripts`](scripts/) | All stages | The checks that run before each commit, and the stage gate |
+| [`tests`](tests/) | Build | The tests, written before the code they cover |
+| [`.github`](.github/) | Review and Release | The automated checks on GitHub, the issue forms and the pull request checklist |
+| [`docs`](docs/) | All stages | The writing checklist |
 
-A feature moves to the next stage only when every step of its current stage is marked complete. A check enforces this before each commit, so a stage cannot be skipped. Later stages get their folders as the first feature reaches them.
+A feature moves to the next stage only when every step of its current stage is marked complete. A check enforces this before each commit, so a stage cannot be skipped. A stage marked "Not started yet" gets its folder when the first feature reaches it.
 
 ## Design and process
 
