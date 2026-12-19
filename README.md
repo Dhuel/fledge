@@ -78,7 +78,7 @@ Every design decision is recorded with its mockups, the options considered and t
 | [How design work is done](https://dhuel.github.io/fledge/01_Design/process/working-rules.html) | The rules every design record follows |
 | [Process: where everything stands](https://dhuel.github.io/fledge/00_Process/) | Each feature, its stage, and the steps still open |
 
-These pages go live when the repository becomes public. Until then, the same files are in [`01_Design`](01_Design/) and [`00_Process`](00_Process/).
+The pages are rebuilt from [`01_Design`](01_Design/) and [`00_Process`](00_Process/) each time those folders change.
 
 ## Engineering practices in this repository
 

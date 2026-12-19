@@ -1,8 +1,14 @@
 # Publishes the process hub and the design hub as a small website.
-# It runs only when started by hand, until GitHub Pages is turned on for the repository.
+# It runs when either hub changes on main, and can also be started by hand.
 name: Pages
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '00_Process/**'
+      - '01_Design/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:

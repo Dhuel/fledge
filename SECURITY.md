@@ -4,7 +4,7 @@ Fledge is at the design stage and holds no personal data. Security is still trea
 
 ## Reporting a problem
 
-Please do not post the details of a security problem in a public issue. Open an issue that says only that you have a security report, and the owner will arrange a private way to receive it.
+Please do not post the details of a security problem in a public issue. Use [Report a vulnerability](https://github.com/Dhuel/fledge/security/advisories/new) instead. The report goes privately to the owner.
 
 ## How the project protects data
 
