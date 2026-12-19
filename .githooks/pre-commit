@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs before every commit. Any failure stops the commit. See docs/WRITING.md and CONTRIBUTING.md.
+node scripts/check-files.mjs || exit 1
+node scripts/check-text.mjs || exit 1
+node scripts/stages.mjs check || exit 1
+node scripts/sprints.mjs check || exit 1
+node scripts/build-process-page.mjs --check || exit 1
+node --test "tests/*.test.mjs" > /dev/null 2>&1 || { echo "Tests failed. Run: npm test"; exit 1; }
+echo "Tests passed."

@@ -1,0 +1,20 @@
+{
+  "name": "fledge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Household money in one place. Design stage.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check:text": "node scripts/check-text.mjs --all",
+    "check:files": "node scripts/check-files.mjs --all",
+    "check:stages": "node scripts/stages.mjs check && node scripts/sprints.mjs check",
+    "stages": "node scripts/stages.mjs status",
+    "build:process": "node scripts/build-process-page.mjs",
+    "check": "npm run check:files && npm run check:text && npm run check:stages && npm test",
+    "hooks": "git config core.hooksPath .githooks"
+  }
+}

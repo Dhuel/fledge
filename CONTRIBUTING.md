@@ -1,0 +1,37 @@
+# Contributing
+
+Thank you for your interest in Fledge. The project is at the design stage and is not open source yet, so code contributions are not being accepted for now. Bug reports and design ideas are welcome through the issue forms.
+
+## How work is done here
+
+1. **Design first.** A screen is agreed as a mockup before any code is written.
+2. **Plan the whole feature.** List the standards it must meet, who may see and change it, and how its data is stored.
+3. **Write the test first.** Commit the new test marked `todo`, so the history shows it came before the code and the checks still pass. Then write the code and remove the mark in the same commit.
+4. **Check before every commit.** The hooks run by themselves once they are turned on. They are never skipped.
+5. **Mark each step complete.** A feature moves to its next stage only when every step is marked. See [the process](00_Process/README.md).
+6. **Review.** A reviewer who did not write the code checks it, and the owner approves each release.
+
+## Set up
+
+Fledge needs Node.js 22 or later. After cloning, turn the checks on once:
+
+```
+npm run hooks
+```
+
+Run everything by hand at any time:
+
+```
+npm run check
+```
+
+## What the checks do
+
+| Check | What it stops |
+|---|---|
+| File check | Secrets, personal folder paths, email addresses, data files and files over 1 MB |
+| Wording check | Long sentences, filler words, unfinished text and mixed spelling |
+| Stage check | A feature moving to the next stage with steps still open |
+| Tests | Any change that breaks a tested rule |
+
+The same checks run on GitHub for every push and pull request, along with a secret scan of the full history.
