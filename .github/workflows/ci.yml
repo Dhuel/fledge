@@ -37,6 +37,10 @@ jobs:
   secret-scan:
     name: Secret scan of the full history
     runs-on: ubuntu-latest
+    # The scan lists a pull request's commits, which needs read access to pull requests.
+    permissions:
+      contents: read
+      pull-requests: read
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
