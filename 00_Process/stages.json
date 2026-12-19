@@ -1,0 +1,62 @@
+{
+  "stages": [
+    {
+      "id": "01_Design",
+      "name": "Design",
+      "steps": [
+        { "id": "mockup-agreed", "label": "Mockup agreed" },
+        { "id": "questions-answered", "label": "Open questions answered" },
+        { "id": "standards-listed", "label": "Standards listed" },
+        { "id": "access-defined", "label": "Who may see and change it is defined" },
+        { "id": "data-defined", "label": "How its data is stored is defined" },
+        { "id": "owner-approved", "label": "Owner approves the design" }
+      ]
+    },
+    {
+      "id": "02_Specification",
+      "name": "Specification",
+      "steps": [
+        { "id": "requirements-written", "label": "Requirements written" },
+        { "id": "acceptance-tests-described", "label": "Acceptance tests described in words" },
+        { "id": "access-rules-written", "label": "Access rules written" },
+        { "id": "data-model-written", "label": "Data model written" },
+        { "id": "owner-approved", "label": "Owner approves the specification" }
+      ]
+    },
+    {
+      "id": "03_Build",
+      "name": "Build",
+      "steps": [
+        { "id": "tests-written-first", "label": "Tests written before the code" },
+        { "id": "tests-pass", "label": "Tests pass" },
+        { "id": "checks-pass", "label": "Automated checks pass" }
+      ]
+    },
+    {
+      "id": "04_Review",
+      "name": "Review",
+      "steps": [
+        { "id": "second-review-done", "label": "Reviewed by an agent that did not write it" },
+        { "id": "matches-mockup", "label": "Built screen checked against the numbered mockup" },
+        { "id": "owner-approved", "label": "Owner approves the build" }
+      ]
+    },
+    {
+      "id": "05_Release",
+      "name": "Release",
+      "steps": [
+        { "id": "release-notes-written", "label": "Release notes written" },
+        { "id": "release-checklist-done", "label": "Release checklist done" },
+        { "id": "live-and-watched", "label": "Live and being watched" }
+      ]
+    },
+    {
+      "id": "06_Learn",
+      "name": "Learn",
+      "steps": [
+        { "id": "lessons-written", "label": "Lessons written down" },
+        { "id": "fed-back", "label": "Lessons fed back into Design" }
+      ]
+    }
+  ]
+}

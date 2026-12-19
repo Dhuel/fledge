@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fledge process: where everything stands</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#172033;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:20px}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+a{color:#0f766e;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+h1{margin:0;font-size:30px;line-height:36px;font-weight:600}
+h2{margin:32px 0 8px;font-size:18px;line-height:28px;font-weight:600}
+h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
+p{margin:4px 0 0}
+.muted{color:#667085}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.strip li{border:1px solid #d9e0ea;border-radius:8px;background:#fff;padding:10px 12px}
+.strip li.here{border-color:#0f766e;box-shadow:0 0 0 1px #0f766e}
+.strip b{display:block;font-weight:600}
+.box{overflow-x:auto;border:1px solid #d9e0ea;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid #d9e0ea}
+th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#667085;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.card{border:1px solid #d9e0ea;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.bar{display:flex;gap:3px;height:8px}
+.bar span{flex:1;border-radius:4px;background:#d9e0ea}
+.bar span.on{background:#0f766e}
+.badge{display:inline-flex;align-items:center;min-height:24px;border:1px solid;border-radius:6px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600}
+.ok{border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.1);color:#15803d}
+.wait{border-color:rgba(180,83,9,.35);background:rgba(180,83,9,.1);color:#b45309}
+.done{color:#15803d}.open{color:#b45309;font-weight:600}.na{color:#667085}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Where everything stands</h1>
+<p class="muted">Every feature moves through six stages in order. It moves on only when each step of its stage is marked complete. This page is built from the same records the stage gate checks.</p>
+<p><a href="../01_Design/index.html">Design hub: every decision and its record</a></p>
+
+<ol class="strip">
+<li class="here"><b>01 Design</b><span class="muted">6 features here. 6 steps to leave.</span></li>
+<li><b>02 Specification</b><span class="muted">0 features here. 5 steps to leave.</span></li>
+<li><b>03 Build</b><span class="muted">0 features here. 3 steps to leave.</span></li>
+<li><b>04 Review</b><span class="muted">0 features here. 3 steps to leave.</span></li>
+<li><b>05 Release</b><span class="muted">0 features here. 3 steps to leave.</span></li>
+<li><b>06 Learn</b><span class="muted">0 features here. 2 steps to leave.</span></li>
+</ol>
+
+<h2>Sprints</h2>
+<p class="muted">Work is planned in 14-day sprints, numbered from 000. Each one is planned, reviewed and closed with its lessons written down.</p>
+<div class="grid wide">
+<div class="card">
+<h3>Sprint 000: Foundations <span class="badge wait">In progress</span></h3>
+<p class="muted">December 19, 2026 to January 1, 2027. 14 days.</p>
+<p>Get the repository up with a name and colors chosen, and make it safe to show in public.</p>
+<p><span class="badge wait">1 of 4 items done</span></p>
+<ul>
+<li class="done">Done 2026-12-19: Choose the name and logo mark <span class="muted">(Name and logo, 01 Design)</span></li>
+<li class="open">Open: Choose the colors <span class="muted">(Colors, 01 Design)</span></li>
+<li class="open">Open: Get the repository up, with every check passing on GitHub</li>
+<li class="open">Open: Confirm the repository is safe before it is made public</li>
+</ul>
+<p class="muted">Sprint steps</p>
+<ul>
+<li class="done">Done 2026-12-19: Owner agrees the plan (Scope set by the owner)</li>
+<li class="open">Open: Sprint review held</li>
+<li class="open">Open: Lessons written</li>
+</ul>
+</div>
+<div class="card">
+<h3>Sprint 001: Data and sign-in <span class="badge wait">Planning</span></h3>
+<p class="muted">January 2, 2027 to January 15, 2027. 14 days.</p>
+<p>Outline, to be planned. Set up the databases, decide how services are built, then start on sign-in.</p>
+<p><span class="badge wait">0 of 3 items done</span></p>
+<ul>
+<li class="open">Open: Set up the databases</li>
+<li class="open">Open: Decide how services are built</li>
+<li class="open">Open: Set up sign-in <span class="muted">(Sign-in screens, 01 Design)</span></li>
+</ul>
+<p class="muted">Sprint steps</p>
+<ul>
+<li class="open">Open: Owner agrees the plan</li>
+<li class="open">Open: Sprint review held</li>
+<li class="open">Open: Lessons written</li>
+</ul>
+</div>
+</div>
+
+<h2>Features</h2>
+<div class="grid">
+<div class="card">
+<h3>Name and logo</h3>
+<p class="muted">01 Design</p>
+<div class="bar" role="img" aria-label="4 of 6 steps complete"><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span></span></div>
+<p><span class="badge wait">4 of 6 steps complete</span></p>
+<ul>
+<li class="done">Done 2026-12-19: Mockup agreed (Fledge, with the egg in the nest (N3B))</li>
+<li class="done">Done 2026-12-19: Open questions answered (Name and mark chosen)</li>
+<li class="open">Open: Standards listed (Trademark search owed)</li>
+<li class="na">Who may see and change it is defined. Not needed: A name and a mark have no access rules</li>
+<li class="na">How its data is stored is defined. Not needed: Nothing is stored</li>
+<li class="open">Open: Owner approves the design</li>
+</ul>
+<p><a href="../01_Design/brand/name-and-logo.html">See its design</a></p>
+</div>
+<div class="card">
+<h3>Colors</h3>
+<p class="muted">01 Design</p>
+<div class="bar" role="img" aria-label="2 of 6 steps complete"><span></span><span></span><span></span><span class="on"></span><span class="on"></span><span></span></div>
+<p><span class="badge wait">2 of 6 steps complete</span></p>
+<ul>
+<li class="open">Open: Mockup agreed (Six options, none chosen)</li>
+<li class="open">Open: Open questions answered</li>
+<li class="open">Open: Standards listed (Contrast rules not written)</li>
+<li class="na">Who may see and change it is defined. Not needed: Colors have no access rules</li>
+<li class="na">How its data is stored is defined. Not needed: Nothing is stored</li>
+<li class="open">Open: Owner approves the design</li>
+</ul>
+<p><a href="../01_Design/brand/colors.html">See its design</a></p>
+</div>
+<div class="card">
+<h3>1. Sign-in screens</h3>
+<p class="muted">01 Design. 6 data items tracked</p>
+<div class="bar" role="img" aria-label="0 of 6 steps complete"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p><span class="badge wait">0 of 6 steps complete</span></p>
+<ul>
+<li class="open">Open: Mockup agreed (Five drafts drawn)</li>
+<li class="open">Open: Open questions answered</li>
+<li class="open">Open: Standards listed</li>
+<li class="open">Open: Who may see and change it is defined</li>
+<li class="open">Open: How its data is stored is defined</li>
+<li class="open">Open: Owner approves the design</li>
+</ul>
+<p><a href="../01_Design/screens/1-sign-in.html">See its design</a></p>
+</div>
+<div class="card">
+<h3>2. Home on a first visit</h3>
+<p class="muted">01 Design. Follows Sign-in screens. 4 data items tracked</p>
+<div class="bar" role="img" aria-label="0 of 6 steps complete"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p><span class="badge wait">0 of 6 steps complete</span></p>
+<ul>
+<li class="open">Open: Mockup agreed (Draft)</li>
+<li class="open">Open: Open questions answered (0 of 4 answered)</li>
+<li class="open">Open: Standards listed</li>
+<li class="open">Open: Who may see and change it is defined</li>
+<li class="open">Open: How its data is stored is defined</li>
+<li class="open">Open: Owner approves the design</li>
+</ul>
+<p><a href="../01_Design/screens/2-home-first-visit.html">See its design</a></p>
+</div>
+<div class="card">
+<h3>3. Entering your information</h3>
+<p class="muted">01 Design. Follows Home on a first visit. 5 data items tracked</p>
+<div class="bar" role="img" aria-label="0 of 6 steps complete"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p><span class="badge wait">0 of 6 steps complete</span></p>
+<ul>
+<li class="open">Open: Mockup agreed (Not drawn yet)</li>
+<li class="open">Open: Open questions answered</li>
+<li class="open">Open: Standards listed</li>
+<li class="open">Open: Who may see and change it is defined</li>
+<li class="open">Open: How its data is stored is defined</li>
+<li class="open">Open: Owner approves the design</li>
+</ul>
+<p><a href="../01_Design/screens/3-information-entry.html">See its design</a></p>
+</div>
+<div class="card">
+<h3>4. Home once set up</h3>
+<p class="muted">01 Design. Follows Entering your information. 7 data items tracked</p>
+<div class="bar" role="img" aria-label="0 of 6 steps complete"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p><span class="badge wait">0 of 6 steps complete</span></p>
+<ul>
+<li class="open">Open: Mockup agreed (Draft for later)</li>
+<li class="open">Open: Open questions answered</li>
+<li class="open">Open: Standards listed</li>
+<li class="open">Open: Who may see and change it is defined</li>
+<li class="open">Open: How its data is stored is defined</li>
+<li class="open">Open: Owner approves the design</li>
+</ul>
+<p><a href="../01_Design/screens/4-home-set-up.html">See its design</a></p>
+</div>
+</div>
+
+<h2>What each stage needs</h2>
+<div class="box"><table>
+<thead><tr><th>Stage</th><th>Steps that must be complete</th></tr></thead>
+<tbody>
+<tr><td>01 Design</td><td>Mockup agreed. Open questions answered. Standards listed. Who may see and change it is defined. How its data is stored is defined. Owner approves the design.</td></tr>
+<tr><td>02 Specification</td><td>Requirements written. Acceptance tests described in words. Access rules written. Data model written. Owner approves the specification.</td></tr>
+<tr><td>03 Build</td><td>Tests written before the code. Tests pass. Automated checks pass.</td></tr>
+<tr><td>04 Review</td><td>Reviewed by an agent that did not write it. Built screen checked against the numbered mockup. Owner approves the build.</td></tr>
+<tr><td>05 Release</td><td>Release notes written. Release checklist done. Live and being watched.</td></tr>
+<tr><td>06 Learn</td><td>Lessons written down. Lessons fed back into Design.</td></tr>
+</tbody></table></div>
+
+<h2>Where to find things</h2>
+<div class="box"><table>
+<thead><tr><th>Folder</th><th>Stage</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><b>00_Process</b></td><td>All stages</td><td>The stages, the steps each one needs, the sprints, and where every feature stands. This page.</td></tr>
+<tr><td><b>01_Design</b></td><td>Design</td><td>Mockups, the options considered, and every design decision with its reason.</td></tr>
+<tr><td><b>scripts</b></td><td>All stages</td><td>The checks that run before each commit, and the stage gate.</td></tr>
+<tr><td><b>tests</b></td><td>Build</td><td>The tests, written before the code they cover.</td></tr>
+<tr><td><b>.github</b></td><td>Review and Release</td><td>The automated checks on GitHub, the issue forms and the pull request checklist.</td></tr>
+<tr><td><b>docs</b></td><td>All stages</td><td>The writing checklist.</td></tr>
+</tbody></table></div>
+<p class="muted">A stage gets its own numbered folder when the first feature reaches it.</p>
+</div>
+</body>
+</html>

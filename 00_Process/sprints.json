@@ -1,0 +1,41 @@
+{
+  "lengthDays": 14,
+  "steps": [
+    { "id": "plan-agreed", "label": "Owner agrees the plan" },
+    { "id": "review-held", "label": "Sprint review held" },
+    { "id": "lessons-written", "label": "Lessons written" }
+  ],
+  "sprints": [
+    {
+      "id": "000",
+      "name": "Foundations",
+      "start": "2026-12-19",
+      "end": "2027-01-01",
+      "status": "active",
+      "goal": "Get the repository up with a name and colors chosen, and make it safe to show in public.",
+      "items": [
+        { "title": "Choose the name and logo mark", "feature": "name-and-logo", "done": "2026-12-19" },
+        { "title": "Choose the colors", "feature": "colors" },
+        { "title": "Get the repository up, with every check passing on GitHub" },
+        { "title": "Confirm the repository is safe before it is made public" }
+      ],
+      "steps": {
+        "plan-agreed": { "done": "2026-12-19", "note": "Scope set by the owner" }
+      }
+    },
+    {
+      "id": "001",
+      "name": "Data and sign-in",
+      "start": "2027-01-02",
+      "end": "2027-01-15",
+      "status": "planning",
+      "goal": "Outline, to be planned. Set up the databases, decide how services are built, then start on sign-in.",
+      "items": [
+        { "title": "Set up the databases" },
+        { "title": "Decide how services are built" },
+        { "title": "Set up sign-in", "feature": "sign-in" }
+      ],
+      "steps": {}
+    }
+  ]
+}

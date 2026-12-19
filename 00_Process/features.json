@@ -1,0 +1,261 @@
+{
+  "features": [
+    {
+      "id": "name-and-logo",
+      "title": "Name and logo",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "done": "2026-12-19",
+            "note": "Fledge, with the egg in the nest (N3B)"
+          },
+          "questions-answered": {
+            "done": "2026-12-19",
+            "note": "Name and mark chosen"
+          },
+          "standards-listed": {
+            "note": "Trademark search owed"
+          },
+          "access-defined": {
+            "notNeeded": "A name and a mark have no access rules"
+          },
+          "data-defined": {
+            "notNeeded": "Nothing is stored"
+          }
+        }
+      },
+      "group": "Brand",
+      "design": "brand/name-and-logo.html"
+    },
+    {
+      "id": "colors",
+      "title": "Colors",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "note": "Six options, none chosen"
+          },
+          "standards-listed": {
+            "note": "Contrast rules not written"
+          },
+          "access-defined": {
+            "notNeeded": "Colors have no access rules"
+          },
+          "data-defined": {
+            "notNeeded": "Nothing is stored"
+          }
+        }
+      },
+      "group": "Brand",
+      "design": "brand/colors.html"
+    },
+    {
+      "id": "sign-in",
+      "title": "Sign-in screens",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "note": "Five drafts drawn"
+          }
+        }
+      },
+      "group": "Screens",
+      "order": 1,
+      "data": [
+        {
+          "item": "Email address",
+          "use": "Collected",
+          "source": "Typed by the person",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Password, or a passkey",
+          "use": "Collected",
+          "source": "Typed by the person, or created on their device",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Second-step code",
+          "use": "Collected, never kept",
+          "source": "From the person's authenticator app",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Invitation: who invited, which household, which profile",
+          "use": "Shown",
+          "source": "From the invitation",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Who is signed in",
+          "use": "Shown",
+          "source": "From the sign-in",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Refused page and the permission it needs",
+          "use": "Shown and logged",
+          "source": "From the access rules",
+          "stored": "Not decided"
+        }
+      ],
+      "design": "screens/1-sign-in.html"
+    },
+    {
+      "id": "home-first-visit",
+      "title": "Home on a first visit",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "note": "Draft"
+          },
+          "questions-answered": {
+            "note": "0 of 4 answered"
+          }
+        }
+      },
+      "group": "Screens",
+      "order": 2,
+      "after": "sign-in",
+      "data": [
+        {
+          "item": "First name",
+          "use": "Shown",
+          "source": "From sign-in or setup",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Household members and time zone",
+          "use": "Shown",
+          "source": "Entered in setup step 1",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Which setup steps are complete",
+          "use": "Shown",
+          "source": "Recorded as each step is finished",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Which pages are switched on",
+          "use": "Shown",
+          "source": "Follows from the setup steps",
+          "stored": "Not decided"
+        }
+      ],
+      "design": "screens/2-home-first-visit.html"
+    },
+    {
+      "id": "information-entry",
+      "title": "Entering your information",
+      "stage": "01_Design",
+      "group": "Screens",
+      "order": 3,
+      "after": "home-first-visit",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "note": "Not drawn yet"
+          }
+        }
+      },
+      "data": [
+        {
+          "item": "Household: people and time zone",
+          "use": "Collected",
+          "source": "Typed by the person",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Accounts: name and type",
+          "use": "Collected",
+          "source": "Typed by the person",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Holdings: what is held, how much, what it cost",
+          "use": "Collected",
+          "source": "Typed by the person; file upload undecided",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Goal: target amount, target year, monthly saving",
+          "use": "Collected",
+          "source": "Typed by the person",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Spending: pay, bills and categories",
+          "use": "Collected",
+          "source": "Typed by the person",
+          "stored": "Not decided"
+        }
+      ],
+      "design": "screens/3-information-entry.html"
+    },
+    {
+      "id": "home-set-up",
+      "title": "Home once set up",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "note": "Draft for later"
+          }
+        }
+      },
+      "group": "Screens",
+      "order": 4,
+      "after": "information-entry",
+      "data": [
+        {
+          "item": "Net worth, now and at each year end",
+          "use": "Shown",
+          "source": "Calculated from accounts and holdings",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Change this year",
+          "use": "Shown",
+          "source": "Calculated",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Spending this month against the plan",
+          "use": "Shown",
+          "source": "Calculated from spending records",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Goal progress",
+          "use": "Shown",
+          "source": "Calculated from net worth and the goal",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Where the money is, by type of account",
+          "use": "Shown",
+          "source": "Calculated from accounts",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Things to do and upcoming dates",
+          "use": "Shown",
+          "source": "Worked out from the records",
+          "stored": "Not decided"
+        },
+        {
+          "item": "Holdings count and price date",
+          "use": "Shown",
+          "source": "From holdings",
+          "stored": "Not decided"
+        }
+      ],
+      "design": "screens/4-home-set-up.html"
+    }
+  ]
+}
