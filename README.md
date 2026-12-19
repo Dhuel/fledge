@@ -1,31 +1,89 @@
 # Fledge
 
-Household money in one place: spending, holdings, and a long-term goal, with every figure traceable to the rows it came from.
+See your household's money in one place: what you spend, what you own, and how close you are to your goals. Every number shows its source, so you can verify it yourself.
 
-Fledge is the public version of a private app I have been building and using for my own household. This repository starts empty on purpose. The private app holds real records, so nothing is copied across until it has been rebuilt on made-up data and checked.
+## About
+
+Fledge began as a private app for managing one household's finances. This repository is the public version: the same idea, rebuilt from the start to be simpler and smoother to use.
+
+It is empty for now, by design. The private app holds real financial records, so each part is rebuilt with sample data and reviewed before it is added here.
 
 ## Status
 
-Design stage. No app code is here yet.
+Fledge is in the design stage. There is no app code here yet.
 
-| Step | State |
+| Area | Status |
 |---|---|
-| Name and logo | Decided: Fledge, with an egg-in-the-nest mark |
-| Colours | Being decided |
-| First-visit home page and setup | Being designed |
+| Name and logo | Decided |
+| Colors | In progress |
+| Home page and first-time setup | In design |
 | Sign-in | Planned |
-| First pages: Spending, View Data, Goal, Glossary | Planned |
+| Spending, holdings, goal and glossary pages | Planned |
 
-## What it will and will not do
+## What to expect
 
-- Record-keeping and decision support. It does not place trades and does not connect to a broker.
-- Each person sees only their own household's records.
-- The sample household and all sample figures are made up.
+- Fledge keeps your records and supports your decisions. It will not place trades, and the first version will not connect to a brokerage.
+- You will see only your own household's information.
+- The built-in sample household is fictional, and so is every figure in it.
 
 ## How it is built
 
-I decide what gets built and approve each release. AI coding agents (Claude and Codex) write the code, a separate reviewer checks it, and automated gates block a release that fails. Design decisions are made from mockups before anything is built, and the options, the reasons and the earlier versions are kept.
+Five principles shape how Fledge is built.
 
-## Licence
+**Designed before it is built.** Every screen starts as a mockup and is agreed before a line of code is written. The options considered and the reason for each choice stay on record.
 
-No open licence for now. You may view and fork this repository on GitHub as GitHub's terms allow; no other rights are granted.
+**Planned end to end.** Each feature is defined up front: the standards it must meet, who can see and change it, and how its data is stored.
+
+**Tested first.** Fledge follows test-driven development. Each test is written before the code, so every feature arrives with proof that it works.
+
+**Reviewed before release.** AI coding agents (Claude and Codex) write the code. A second agent that did not write it reviews the work, and automated checks stop anything that fails. The project owner then reviews and approves every release.
+
+**Written to be understood.** Fledge uses clear, everyday language. Where a financial term is needed, a built-in glossary will explain it in plain words.
+
+## How this repository is organized
+
+Work moves through stages, and each stage has its own numbered folder. The numbers put the folders in the order the work happens, so you can read the project from top to bottom and see how far each feature has come.
+
+| Folder | Stage | What it holds |
+|---|---|---|
+| [`00_Process`](00_Process/) | All stages | The stages, the steps each one requires, and a page showing where every feature stands |
+| [`01_Design`](01_Design/) | Design | The design hub and one record per decision: mockups, the options considered, and the reason for each choice |
+
+A feature moves to the next stage only when every step of its current stage is marked complete. A check enforces this before each commit, so a stage cannot be skipped. Later stages get their folders as the first feature reaches them.
+
+## Design and process
+
+Every design decision is recorded with its mockups, the options considered and the reason for the choice. Each page below opens in the browser.
+
+| Page | What it shows |
+|---|---|
+| [Design hub](https://dhuel.github.io/fledge/01_Design/) | A summary of every design decision, with what is waiting on an answer |
+| [Name and logo mark](https://dhuel.github.io/fledge/01_Design/brand/name-and-logo.html) | The 16 names considered, the marks drawn for each, and why Fledge was chosen |
+| [Colors](https://dhuel.github.io/fledge/01_Design/brand/colors.html) | Six color pairs shown side by side |
+| [Sign-in screens](https://dhuel.github.io/fledge/01_Design/screens/1-sign-in.html) | Five draft screens and the data each one uses |
+| [Home on a first visit](https://dhuel.github.io/fledge/01_Design/screens/2-home-first-visit.html) | The setup screen a new person sees, with its open questions |
+| [Entering your information](https://dhuel.github.io/fledge/01_Design/screens/3-information-entry.html) | What the entry screens need to collect |
+| [Home once set up](https://dhuel.github.io/fledge/01_Design/screens/4-home-set-up.html) | The Home page with sample figures |
+| [Development stages and folders](https://dhuel.github.io/fledge/01_Design/process/stages-and-folders.html) | Why the work runs in six stages |
+| [Two-week sprints](https://dhuel.github.io/fledge/01_Design/process/sprints.html) | How the work is planned and reviewed |
+| [How design work is done](https://dhuel.github.io/fledge/01_Design/process/working-rules.html) | The rules every design record follows |
+| [Process: where everything stands](https://dhuel.github.io/fledge/00_Process/) | Each feature, its stage, and the steps still open |
+
+These pages go live when the repository becomes public. Until then, the same files are in [`01_Design`](01_Design/) and [`00_Process`](00_Process/).
+
+## Engineering practices in this repository
+
+| Practice | Where to find it |
+|---|---|
+| Tests written first, and run on every commit and every push | `tests/`, `.githooks/pre-commit`, `.github/workflows/ci.yml` |
+| Checks that keep secrets, personal details and data files out | `scripts/check-files.mjs` |
+| A secret scan of the full history on every push | `.github/workflows/ci.yml` |
+| A stage gate that stops a feature moving on with steps still open | `scripts/stages.mjs`, [`00_Process`](00_Process/) |
+| Wording checked for clarity before every commit | `scripts/check-text.mjs`, [the writing checklist](docs/WRITING.md) |
+| Issue forms and a pull request checklist | `.github/` |
+| Automatic dependency updates | `.github/dependabot.yml` |
+| How to work on the project, and how to report a security problem | [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) |
+
+## License
+
+Fledge is not open source at this time. You are welcome to view and fork this repository as GitHub's terms allow. No other rights are granted.
