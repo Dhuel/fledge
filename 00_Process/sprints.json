@@ -17,7 +17,7 @@
         { "title": "Choose the name and logo mark", "feature": "name-and-logo", "done": "2026-12-19" },
         { "title": "Choose the colors", "feature": "colors" },
         { "title": "Get the repository up, with every check passing on GitHub", "done": "2026-12-19" },
-        { "title": "Confirm the repository is safe before it is made public" }
+        { "title": "Confirm the repository is safe before it is made public", "done": "2026-12-19" }
       ],
       "steps": {
         "plan-agreed": { "done": "2026-12-19", "note": "Scope set by the owner" }
