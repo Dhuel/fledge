@@ -1,0 +1,33 @@
+# 01 Design
+
+Design is the first stage. Nothing is built until its design is agreed here.
+
+## What is in this folder
+
+| File | What it is |
+|---|---|
+| [`index.html`](index.html) | The design hub. It summarizes every decision with its status and links to each record. |
+| [`brand/`](brand/) | Records for the name, the logo mark and the colors. |
+| [`screens/`](screens/) | One record per screen, numbered in the order a person meets them. |
+| [`process/`](process/) | Records for the development stages, the sprints and how design work is done. |
+| [`design.css`](design.css) | The styles the hub and every record share. |
+
+Each record holds the mockups, the options considered, the decision and its reason, what depends on it, and how it changed along the way. A later change of mind starts from that record.
+
+## What "ready" means
+
+A feature leaves Design when all of these are confirmed:
+
+- [ ] The mockup is agreed.
+- [ ] Every open question about it has an answer.
+- [ ] The standards it must meet are listed.
+- [ ] Who may see and change it is defined.
+- [ ] How its data is stored is defined.
+
+The owner's approval is the sixth and last step. Each step is recorded in [`00_Process/features.json`](../00_Process/features.json), and a feature cannot move on until all six are marked complete.
+
+## Why the folders are numbered
+
+The number is the order the work happens in. Folders sort by name, so numbering them keeps the stages in sequence wherever the repository is viewed. The leading zero keeps that order correct past stage nine.
+
+It also makes progress easy to read. A feature whose records reach `01_Design` has been designed. One whose records reach a later folder has passed every stage before it.
