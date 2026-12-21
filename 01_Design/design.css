@@ -101,6 +101,8 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 .d-pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
 .d-events{margin:0;padding-left:20px}
 .d-events li{margin-top:4px}
+.d-scroll{max-height:220px;overflow-y:auto}
+.d-scroll:focus-visible{outline:2px solid #2563eb;outline-offset:-2px}
 .d-palchosen{outline:2px solid #15803d}
 .d-tile{font-size:12px;line-height:16px}
 .d-pt{font-size:12px}
