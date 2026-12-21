@@ -15,7 +15,7 @@ Fledge is in the design stage. There is no app code here yet.
 | Area | Status |
 |---|---|
 | Name and logo | Decided |
-| Colors | In progress |
+| Colors | Decided |
 | Home page and first-time setup | In design |
 | Sign-in | Planned |
 | Spending, holdings, goal and glossary pages | Planned |
@@ -68,7 +68,7 @@ Every design decision is recorded with its mockups, the options considered and t
 |---|---|
 | [Design hub](https://dhuel.github.io/fledge/01_Design/) | A summary of every design decision, with what is waiting on an answer |
 | [Name and logo mark](https://dhuel.github.io/fledge/01_Design/brand/name-and-logo.html) | The 16 names considered, the marks drawn for each, and why Fledge was chosen |
-| [Colors](https://dhuel.github.io/fledge/01_Design/brand/colors.html) | Six color pairs shown side by side |
+| [Colors](https://dhuel.github.io/fledge/01_Design/brand/colors.html) | The nine color pairs considered, why navy and purple was chosen, and the contrast standards |
 | [Sign-in screens](https://dhuel.github.io/fledge/01_Design/screens/1-sign-in.html) | Five draft screens and the data each one uses |
 | [Home on a first visit](https://dhuel.github.io/fledge/01_Design/screens/2-home-first-visit.html) | The setup screen a new person sees, with its open questions |
 | [Entering your information](https://dhuel.github.io/fledge/01_Design/screens/3-information-entry.html) | What the entry screens need to collect |
