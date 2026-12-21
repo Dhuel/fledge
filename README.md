@@ -6,7 +6,7 @@ See your household's money in one place: what you spend, what you own, and how c
 
 Fledge began as a private app for managing one household's finances. This repository is the public version: the same idea, rebuilt from the start to be simpler and smoother to use.
 
-It is empty for now, by design. The private app holds real financial records, so each part is rebuilt with sample data and reviewed before it is added here.
+It holds no financial records, by design. Fledge never shows invented figures: your data is what you enter, kept in the database and never in this repository.
 
 ## Status
 
@@ -17,14 +17,16 @@ Fledge is in the design stage. There is no app code here yet.
 | Name and logo | Decided |
 | Colors | Decided |
 | Home page and first-time setup | In design |
-| Sign-in | Planned |
-| Spending, holdings, goal and glossary pages | Planned |
+| Database and services | In design |
+| Sign-in | In design |
+| Savings and goals | In design |
+| Spending and holdings | Later |
 
 ## What to expect
 
-- Fledge keeps your records and supports your decisions. It will not place trades, and the first version will not connect to a brokerage.
+- Fledge keeps your records and supports your decisions. It will not place trades, and the first version will not connect to a bank or brokerage. It covers savings and goals.
 - You will see only your own household's information.
-- The built-in sample household is fictional, and so is every figure in it.
+- Every figure you see is one you entered. Fledge has no sample household and shows no invented numbers.
 
 ## How it is built
 
@@ -69,10 +71,12 @@ Every design decision is recorded with its mockups, the options considered and t
 | [Design hub](https://dhuel.github.io/fledge/01_Design/) | A summary of every design decision, with what is waiting on an answer |
 | [Name and logo mark](https://dhuel.github.io/fledge/01_Design/brand/name-and-logo.html) | The 16 names considered, the marks drawn for each, and why Fledge was chosen |
 | [Colors](https://dhuel.github.io/fledge/01_Design/brand/colors.html) | The nine color pairs considered, why navy and purple was chosen, and the contrast standards |
-| [Sign-in screens](https://dhuel.github.io/fledge/01_Design/screens/1-sign-in.html) | Five draft screens and the data each one uses |
+| [Database](https://dhuel.github.io/fledge/01_Design/foundations/database.html) | Why hosted Postgres on Neon, and the providers compared |
+| [Services](https://dhuel.github.io/fledge/01_Design/foundations/services.html) | Why Next.js on Vercel, and how the app is run |
+| [Sign-in screens](https://dhuel.github.io/fledge/01_Design/screens/1-sign-in.html) | Sign in with Google, and the four screens it needs |
 | [Home on a first visit](https://dhuel.github.io/fledge/01_Design/screens/2-home-first-visit.html) | The setup screen a new person sees, with its open questions |
-| [Entering your information](https://dhuel.github.io/fledge/01_Design/screens/3-information-entry.html) | What the entry screens need to collect |
-| [Home once set up](https://dhuel.github.io/fledge/01_Design/screens/4-home-set-up.html) | The Home page with sample figures |
+| [Entering your information](https://dhuel.github.io/fledge/01_Design/screens/3-information-entry.html) | What a household, a saving and a goal need to collect |
+| [Home once set up](https://dhuel.github.io/fledge/01_Design/screens/4-home-set-up.html) | What the Home page shows once savings and goals exist |
 | [Development stages and folders](https://dhuel.github.io/fledge/01_Design/process/stages-and-folders.html) | Why the work runs in six stages |
 | [Two-week sprints](https://dhuel.github.io/fledge/01_Design/process/sprints.html) | How the work is planned and reviewed |
 | [How design work is done](https://dhuel.github.io/fledge/01_Design/process/working-rules.html) | The rules every design record follows |

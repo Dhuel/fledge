@@ -29,7 +29,7 @@ A script cannot tell whether a sentence is true. Before committing, read the cha
 - [ ] Every statement about what Fledge does is true today, or says plainly that it is planned.
 - [ ] Every status, number and name was checked against its source, not written from memory.
 - [ ] Nothing says a feature is live, released or in production without the owner's word.
-- [ ] No real person's name, account, amount or address appears. Sample data is fictional and says so.
+- [ ] No real person's name, account, amount or address appears. No invented person or figure appears either: a drawing marks where a real value goes.
 - [ ] A new reader would understand it without knowing the project's internal terms.
 - [ ] It reads as friendly and professional: plain words, short sentences, no slogans.
 - [ ] It is about the product and the reader, not about the author. No statement praises the project or the person behind it.
