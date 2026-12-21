@@ -61,3 +61,10 @@ test('a sprint with a written record links to it', () => {
   const page = renderProcessPage(stages, features, data([sprint({ record: 'sprint-000.md' })]));
   assert.ok(page.includes('href="https://github.com/Dhuel/fledge/blob/main/00_Process/sprint-000.md"'));
 });
+
+test('a feature card names the sprint it is planned in, or says it has none', () => {
+  const more = [...features, { id: 'home', title: 'Home', stage: '01_Design' }];
+  const page = renderProcessPage(stages, more, data([sprint()]));
+  assert.match(page, /Sprint 000, planning/);
+  assert.match(page, /Not in a sprint yet/);
+});

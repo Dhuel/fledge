@@ -45,6 +45,7 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 .bar span{flex:1;border-radius:4px;background:#d9e0ea}
 .bar span.on{background:#7e22ce}
 .badge{display:inline-flex;align-items:center;min-height:24px;border:1px solid;border-radius:6px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600}
+.plain{border-color:#d9e0ea;background:#fff;color:#475467}
 .ok{border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.1);color:#15803d}
 .wait{border-color:rgba(180,83,9,.35);background:rgba(180,83,9,.1);color:#b45309}
 .done{color:#15803d}.open{color:#b45309;font-weight:600}.na{color:#667085}`;
@@ -55,7 +56,12 @@ function stepLine(step, record = {}) {
   return `<li class="open">Open: ${esc(step.label)}${record.note ? ' (' + esc(record.note) + ')' : ''}</li>`;
 }
 
-function card(stages, features, feature) {
+function sprintFor(sprintData, feature) {
+  const sprint = (sprintData?.sprints ?? []).filter((s) => (s.items ?? []).some((i) => i.feature === feature.id)).pop();
+  return sprint ? `Sprint ${esc(sprint.id)}, ${(STATUS[sprint.status] ?? sprint.status).toLowerCase()}` : 'Not in a sprint yet';
+}
+
+function card(stages, features, feature, sprintData) {
   const stage = stages.find((s) => s.id === feature.stage);
   const records = feature.steps?.[stage.id] ?? {};
   const doneCount = stage.steps.filter((s) => complete(records[s.id])).length;
@@ -65,6 +71,7 @@ function card(stages, features, feature) {
   return `<div class="card">
 <h3>${feature.order ? feature.order + '. ' : ''}${esc(feature.title)}</h3>
 <p class="muted">${label(stage.id)}${follows ? '. Follows ' + esc(follows.title) : ''}${dataCount ? '. ' + dataCount + ' data item' + (dataCount === 1 ? '' : 's') + ' tracked' : ''}</p>
+<p><span class="badge plain">${sprintFor(sprintData, feature)}</span></p>
 <div class="bar" role="img" aria-label="${doneCount} of ${stage.steps.length} steps complete">${stage.steps.map((s) => `<span${complete(records[s.id]) ? ' class="on"' : ''}></span>`).join('')}</div>
 <p><span class="badge ${ready ? 'ok' : 'wait'}">${doneCount} of ${stage.steps.length} steps complete</span></p>
 <ul>
@@ -137,7 +144,7 @@ ${strip}
 ${sprints}
 <h2>Features</h2>
 <div class="grid">
-${features.map((f) => card(stages, features, f)).join('\n')}
+${features.map((f) => card(stages, features, f, sprintData)).join('\n')}
 </div>
 
 <h2>What each stage needs</h2>
