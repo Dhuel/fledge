@@ -68,7 +68,7 @@
       "record": "sprint-001.md",
       "items": [
         {
-          "title": "Database: set up empty on Neon, with tables, access rules and backup designed",
+          "title": "Database: set up empty on Neon, from the approved design",
           "feature": "database"
         },
         {
@@ -81,7 +81,8 @@
         },
         {
           "title": "First-visit Home: design approved",
-          "feature": "home-first-visit"
+          "feature": "home-first-visit",
+          "done": "2026-12-21"
         },
         {
           "title": "Move the script that builds the design pages into the repository"

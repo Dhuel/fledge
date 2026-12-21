@@ -87,7 +87,12 @@
             "note": "Each household's rows are kept apart inside the database. Only the owner administers it"
           },
           "data-defined": {
-            "note": "Neon chosen; tables and backup not designed"
+            "done": "2026-12-21",
+            "note": "Nine tables, access rules, export and delete, and backup designed"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
           }
         }
       },
@@ -134,7 +139,8 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Four screens redrawn, not agreed"
+            "done": "2026-12-21",
+            "note": "Four screens agreed by the owner"
           },
           "questions-answered": {
             "done": "2026-12-21",
@@ -149,7 +155,12 @@
             "note": "Only people on the invitation list can sign in. Only the owner adds to it"
           },
           "data-defined": {
-            "note": "Hosted Postgres; tables not designed"
+            "done": "2026-12-21",
+            "note": "In the people, invitations and household_members tables"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
           }
         }
       },
@@ -160,31 +171,31 @@
           "item": "Name and email address",
           "use": "Shown",
           "source": "From the person's Google account",
-          "stored": "Hosted Postgres, copied from Google at sign-in. Table not designed"
+          "stored": "In the people table, copied from Google at sign-in"
         },
         {
           "item": "Google account identifier",
           "use": "Collected",
           "source": "From Google at sign-in",
-          "stored": "Hosted Postgres, copied from Google at sign-in. Table not designed"
+          "stored": "In the people table"
         },
         {
           "item": "Invitation list: email address and household",
           "use": "Collected",
           "source": "Entered by the owner",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "In the invitations table"
         },
         {
           "item": "Which households a person belongs to",
           "use": "Shown",
           "source": "From the invitation list",
-          "stored": "Read from the stored records"
+          "stored": "In the household_members table"
         },
         {
           "item": "Sign-in that was refused",
           "use": "Logged",
           "source": "Recorded when an address is not on the list",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "In a record of refused sign-ins, open to the administrator only"
         }
       ],
       "design": "screens/1-sign-in.html"
@@ -196,7 +207,8 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Redrawn, not agreed"
+            "done": "2026-12-21",
+            "note": "Redrawn screen agreed by the owner"
           },
           "questions-answered": {
             "done": "2026-12-21",
@@ -211,7 +223,12 @@
             "note": "Members of the household only. Every member can change it, and each change is recorded"
           },
           "data-defined": {
-            "note": "Hosted Postgres; tables not designed"
+            "done": "2026-12-21",
+            "note": "In the households, savings and goals tables"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
           }
         }
       },
@@ -223,25 +240,25 @@
           "item": "First name",
           "use": "Shown",
           "source": "From the person's Google account",
-          "stored": "Hosted Postgres, copied from Google at sign-in. Table not designed"
+          "stored": "In the people table, copied from Google at sign-in"
         },
         {
           "item": "Household name",
           "use": "Shown",
           "source": "Entered in setup step 1",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "In the households table"
         },
         {
           "item": "Which setup steps are complete",
           "use": "Shown",
           "source": "Recorded as each step is finished",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "Not stored. Worked out from whether a name, a saving and a goal exist"
         },
         {
           "item": "Which pages are switched on",
           "use": "Shown",
           "source": "Follows from the setup steps",
-          "stored": "Not stored. Calculated when shown"
+          "stored": "Not stored. Follows from the setup steps"
         }
       ],
       "design": "screens/2-home-first-visit.html"
@@ -266,7 +283,8 @@
             "note": "Members of the household only. Every member can change it, and each change is recorded"
           },
           "data-defined": {
-            "note": "Hosted Postgres; tables not designed"
+            "done": "2026-12-21",
+            "note": "In the households, savings, saving_balances, goals and goal_savings tables"
           }
         }
       },
@@ -275,37 +293,37 @@
           "item": "Household name",
           "use": "Collected",
           "source": "Typed by the person",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "In the households table"
         },
         {
           "item": "Saving: name, amount and the date it was true",
           "use": "Collected",
           "source": "Typed by the person",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "Name in the savings table; amount and date in saving_balances"
         },
         {
           "item": "Each later update to a saving",
           "use": "Collected",
           "source": "Typed by the person; earlier amounts are kept",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "A new row in saving_balances. Earlier rows are kept"
         },
         {
           "item": "Goal: name, target amount and target date",
           "use": "Collected",
           "source": "Typed by the person",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "In the goals table"
         },
         {
           "item": "Which savings count toward a goal",
           "use": "Collected",
           "source": "Chosen by the person",
-          "stored": "Hosted Postgres, per household. Table not designed"
+          "stored": "In the goal_savings table"
         },
         {
           "item": "Who entered or changed each item, and when",
           "use": "Recorded",
           "source": "From the sign-in",
-          "stored": "Read from the stored records"
+          "stored": "In the change_log table"
         }
       ],
       "design": "screens/3-information-entry.html"
@@ -354,7 +372,7 @@
           "item": "When each saving was last updated, and by whom",
           "use": "Shown",
           "source": "From the change record",
-          "stored": "Read from the stored records"
+          "stored": "Read from saving_balances"
         }
       ],
       "design": "screens/4-home-set-up.html"

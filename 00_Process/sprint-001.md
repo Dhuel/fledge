@@ -8,7 +8,7 @@ December 22, 2026 to January 4, 2027.
 
 | Item | Done when |
 |---|---|
-| Database | Set up empty on Neon, with its tables, access rules and backup designed |
+| Database | Set up empty on Neon, from the approved design |
 | Services | Design approved, and a bare app that passes the checks |
 | Sign-in | Design approved, then specification approved |
 | First-visit Home | Design approved, all six steps |
@@ -23,14 +23,12 @@ The order follows what each item depends on. Rows marked for the owner are the p
 |---|---|---|
 | December 22 | Move the script that builds the design pages into the repository | |
 | December 22 | Approve the name and the colors | Approval |
-| December 22 to 23 | Design the tables, the rules that keep households apart and the backup | |
-| December 24 | Approve the database design. The services design was approved in planning | Approval |
+| December 22 to 23 | Move the build script in, and set up the empty database on Neon. The tables were designed in planning | |
+| December 24 | Choose the sign-in library, and write the sign-in specification | |
 | December 26 to 28 | Set up the empty database, and a bare app that passes the checks | |
 | December 26 to 28 | List the standards, access rules and data for sign-in | |
-| December 29 | Agree the sign-in mockups and approve its design | Approval |
-| December 30 to January 1 | Write the sign-in specification | |
-| January 2 | Approve the sign-in specification | Approval |
-| January 2 to 3 | First-visit Home: agree the redrawn mockup, then its standards, access and data | Approval |
+| December 29 | Approve the sign-in specification | Approval |
+| December 30 to January 3 | Time in hand. The designs planned for these days were approved in planning | |
 | January 4 | Sprint review and lessons | Review |
 
 ## Decided in planning
@@ -50,7 +48,9 @@ These were settled on December 21, 2026, while the sprint was planned.
 | Households | Several people can share one. Everyone in it can change its savings and goals, and each change is recorded. |
 | Invitations | Only the owner invites. An address is added to a list and Fledge sends no email. |
 | A saving | A balance the person updates. Every update is kept. |
-| Savings and goals | Several savings can count toward one goal. |
+| Savings and goals | Several savings can count toward one goal. A saving counts toward one goal at most. |
+| Administrator | Manages invitations and sees no household's figures but their own. |
+| Deleting | Records are removed at once, with an export offered first. Backup copies age out within 30 days. |
 | First visit | Three steps: name the household, add a first saving, set a first goal. |
 | Naming a household | The first person names it. A person who joins later sees that name and is not asked again. |
 
@@ -60,10 +60,14 @@ These were settled on December 21, 2026, while the sprint was planned.
 - **Cost.** Each database and hosting option is shown with its free tier and its paid price side by side. The choice is made per option.
 - **Approvals.** Each decision goes to the owner on its own, the day it is ready, with its options and a suggested answer.
 
+## Approved in planning
+
+The designs for Services, Database, Sign-in and the first-visit Home were all approved on December 21, 2026, before the sprint began. The first-visit Home item is done.
+
 ## Risks
 
-- **December 24 is the hinge.** The database and services choices unblock the app setup, the sign-in data model and the last two Design steps of the first-visit Home. A late choice moves everything after it.
-- **The first-visit Home is the most exposed item.** It cannot finish until sign-in and the database are settled. It is the first item to move to sprint 002 if time runs short.
+- **The owner's Google sign-in credentials.** Sign-in cannot be built or tested until the owner creates them. They are not needed for the specification.
+- **A privacy notice is owed** before the first invited person signs in.
 
 ## New this sprint
 
