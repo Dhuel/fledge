@@ -8,6 +8,7 @@ Design is the first stage. Nothing is built until its design is agreed here.
 |---|---|
 | [`index.html`](index.html) | The design hub. It summarizes every decision with its status and links to each record. |
 | [`brand/`](brand/) | Records for the name, the logo mark and the colors. |
+| [`foundations/`](foundations/) | Records for the database and for how services are built. |
 | [`screens/`](screens/) | One record per screen, numbered in the order a person meets them. |
 | [`process/`](process/) | Records for the development stages, the sprints and how design work is done. |
 | [`design.css`](design.css) | The styles the hub and every record share. |
