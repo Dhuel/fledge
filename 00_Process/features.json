@@ -15,13 +15,17 @@
             "note": "Name and mark chosen"
           },
           "standards-listed": {
-            "note": "Trademark search owed"
+            "notNeeded": "The owner chose to go ahead without a trademark search; the name can change later"
           },
           "access-defined": {
             "notNeeded": "A name and a mark have no access rules"
           },
           "data-defined": {
             "notNeeded": "Nothing is stored"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
           }
         }
       },
@@ -51,11 +55,77 @@
           "questions-answered": {
             "done": "2026-12-21",
             "note": "Pair chosen from nine options"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
           }
         }
       },
       "group": "Brand",
       "design": "brand/colors.html"
+    },
+    {
+      "id": "database",
+      "title": "Database",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "notNeeded": "A database has no screen to draw"
+          },
+          "questions-answered": {
+            "done": "2026-12-21",
+            "note": "Hosted Postgres on Neon, chosen from three providers"
+          },
+          "standards-listed": {
+            "done": "2026-12-21",
+            "note": "Listed on the record, from the planning decisions"
+          },
+          "access-defined": {
+            "done": "2026-12-21",
+            "note": "Each household's rows are kept apart inside the database. Only the owner administers it"
+          },
+          "data-defined": {
+            "note": "Neon chosen; tables and backup not designed"
+          }
+        }
+      },
+      "group": "Foundations",
+      "design": "foundations/database.html"
+    },
+    {
+      "id": "services",
+      "title": "Services",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "notNeeded": "Services have no screen to draw"
+          },
+          "questions-answered": {
+            "done": "2026-12-21",
+            "note": "Next.js on Vercel; sign-in by a library inside the app"
+          },
+          "standards-listed": {
+            "done": "2026-12-21",
+            "note": "Listed on the record, from the planning decisions"
+          },
+          "access-defined": {
+            "done": "2026-12-21",
+            "note": "Only the owner manages hosting, settings and the invitation list"
+          },
+          "data-defined": {
+            "notNeeded": "Services store nothing themselves; the database feature covers storage"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
+          }
+        }
+      },
+      "group": "Foundations",
+      "design": "foundations/services.html"
     },
     {
       "id": "sign-in",
@@ -64,7 +134,22 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Five drafts drawn"
+            "note": "Four screens redrawn, not agreed"
+          },
+          "questions-answered": {
+            "done": "2026-12-21",
+            "note": "Google only; several people per household; the owner invites"
+          },
+          "standards-listed": {
+            "done": "2026-12-21",
+            "note": "Listed on the record, from the planning decisions"
+          },
+          "access-defined": {
+            "done": "2026-12-21",
+            "note": "Only people on the invitation list can sign in. Only the owner adds to it"
+          },
+          "data-defined": {
+            "note": "Hosted Postgres; tables not designed"
           }
         }
       },
@@ -72,40 +157,34 @@
       "order": 1,
       "data": [
         {
-          "item": "Email address",
-          "use": "Collected",
-          "source": "Typed by the person",
-          "stored": "Not decided"
-        },
-        {
-          "item": "Password, or a passkey",
-          "use": "Collected",
-          "source": "Typed by the person, or created on their device",
-          "stored": "Not decided"
-        },
-        {
-          "item": "Second-step code",
-          "use": "Collected, never kept",
-          "source": "From the person's authenticator app",
-          "stored": "Not decided"
-        },
-        {
-          "item": "Invitation: who invited, which household, which profile",
+          "item": "Name and email address",
           "use": "Shown",
-          "source": "From the invitation",
-          "stored": "Not decided"
+          "source": "From the person's Google account",
+          "stored": "Hosted Postgres, copied from Google at sign-in. Table not designed"
         },
         {
-          "item": "Who is signed in",
+          "item": "Google account identifier",
+          "use": "Collected",
+          "source": "From Google at sign-in",
+          "stored": "Hosted Postgres, copied from Google at sign-in. Table not designed"
+        },
+        {
+          "item": "Invitation list: email address and household",
+          "use": "Collected",
+          "source": "Entered by the owner",
+          "stored": "Hosted Postgres, per household. Table not designed"
+        },
+        {
+          "item": "Which households a person belongs to",
           "use": "Shown",
-          "source": "From the sign-in",
-          "stored": "Not decided"
+          "source": "From the invitation list",
+          "stored": "Read from the stored records"
         },
         {
-          "item": "Refused page and the permission it needs",
-          "use": "Shown and logged",
-          "source": "From the access rules",
-          "stored": "Not decided"
+          "item": "Sign-in that was refused",
+          "use": "Logged",
+          "source": "Recorded when an address is not on the list",
+          "stored": "Hosted Postgres, per household. Table not designed"
         }
       ],
       "design": "screens/1-sign-in.html"
@@ -117,10 +196,22 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Draft"
+            "note": "Redrawn, not agreed"
           },
           "questions-answered": {
-            "note": "0 of 4 answered"
+            "done": "2026-12-21",
+            "note": "Three steps; a saving is a balance; several savings per goal"
+          },
+          "standards-listed": {
+            "done": "2026-12-21",
+            "note": "Listed on the record, from the planning decisions"
+          },
+          "access-defined": {
+            "done": "2026-12-21",
+            "note": "Members of the household only. Every member can change it, and each change is recorded"
+          },
+          "data-defined": {
+            "note": "Hosted Postgres; tables not designed"
           }
         }
       },
@@ -131,26 +222,26 @@
         {
           "item": "First name",
           "use": "Shown",
-          "source": "From sign-in or setup",
-          "stored": "Not decided"
+          "source": "From the person's Google account",
+          "stored": "Hosted Postgres, copied from Google at sign-in. Table not designed"
         },
         {
-          "item": "Household members and time zone",
+          "item": "Household name",
           "use": "Shown",
           "source": "Entered in setup step 1",
-          "stored": "Not decided"
+          "stored": "Hosted Postgres, per household. Table not designed"
         },
         {
           "item": "Which setup steps are complete",
           "use": "Shown",
           "source": "Recorded as each step is finished",
-          "stored": "Not decided"
+          "stored": "Hosted Postgres, per household. Table not designed"
         },
         {
           "item": "Which pages are switched on",
           "use": "Shown",
           "source": "Follows from the setup steps",
-          "stored": "Not decided"
+          "stored": "Not stored. Calculated when shown"
         }
       ],
       "design": "screens/2-home-first-visit.html"
@@ -166,39 +257,55 @@
         "01_Design": {
           "mockup-agreed": {
             "note": "Not drawn yet"
+          },
+          "questions-answered": {
+            "note": "Fields decided; screens not drawn"
+          },
+          "access-defined": {
+            "done": "2026-12-21",
+            "note": "Members of the household only. Every member can change it, and each change is recorded"
+          },
+          "data-defined": {
+            "note": "Hosted Postgres; tables not designed"
           }
         }
       },
       "data": [
         {
-          "item": "Household: people and time zone",
+          "item": "Household name",
           "use": "Collected",
           "source": "Typed by the person",
-          "stored": "Not decided"
+          "stored": "Hosted Postgres, per household. Table not designed"
         },
         {
-          "item": "Accounts: name and type",
+          "item": "Saving: name, amount and the date it was true",
           "use": "Collected",
           "source": "Typed by the person",
-          "stored": "Not decided"
+          "stored": "Hosted Postgres, per household. Table not designed"
         },
         {
-          "item": "Holdings: what is held, how much, what it cost",
+          "item": "Each later update to a saving",
           "use": "Collected",
-          "source": "Typed by the person; file upload undecided",
-          "stored": "Not decided"
+          "source": "Typed by the person; earlier amounts are kept",
+          "stored": "Hosted Postgres, per household. Table not designed"
         },
         {
-          "item": "Goal: target amount, target year, monthly saving",
-          "use": "Collected",
-          "source": "Typed by the person",
-          "stored": "Not decided"
-        },
-        {
-          "item": "Spending: pay, bills and categories",
+          "item": "Goal: name, target amount and target date",
           "use": "Collected",
           "source": "Typed by the person",
-          "stored": "Not decided"
+          "stored": "Hosted Postgres, per household. Table not designed"
+        },
+        {
+          "item": "Which savings count toward a goal",
+          "use": "Collected",
+          "source": "Chosen by the person",
+          "stored": "Hosted Postgres, per household. Table not designed"
+        },
+        {
+          "item": "Who entered or changed each item, and when",
+          "use": "Recorded",
+          "source": "From the sign-in",
+          "stored": "Read from the stored records"
         }
       ],
       "design": "screens/3-information-entry.html"
@@ -210,7 +317,14 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Draft for later"
+            "note": "Earlier drawing withdrawn; to be redrawn"
+          },
+          "access-defined": {
+            "done": "2026-12-21",
+            "note": "Members of the household only. Every member can change it, and each change is recorded"
+          },
+          "data-defined": {
+            "note": "Calculated from savings and goals; nothing new is stored"
           }
         }
       },
@@ -219,46 +333,28 @@
       "after": "information-entry",
       "data": [
         {
-          "item": "Net worth, now and at each year end",
+          "item": "Total saved",
           "use": "Shown",
-          "source": "Calculated from accounts and holdings",
-          "stored": "Not decided"
+          "source": "Added up from the latest amount of each saving",
+          "stored": "Not stored. Calculated when shown"
         },
         {
-          "item": "Change this year",
+          "item": "Each goal and how far along it is",
           "use": "Shown",
-          "source": "Calculated",
-          "stored": "Not decided"
+          "source": "Calculated from the savings that count toward it",
+          "stored": "Not stored. Calculated when shown"
         },
         {
-          "item": "Spending this month against the plan",
+          "item": "Amount still needed, and by when",
           "use": "Shown",
-          "source": "Calculated from spending records",
-          "stored": "Not decided"
+          "source": "Calculated from the goal",
+          "stored": "Not stored. Calculated when shown"
         },
         {
-          "item": "Goal progress",
+          "item": "When each saving was last updated, and by whom",
           "use": "Shown",
-          "source": "Calculated from net worth and the goal",
-          "stored": "Not decided"
-        },
-        {
-          "item": "Where the money is, by type of account",
-          "use": "Shown",
-          "source": "Calculated from accounts",
-          "stored": "Not decided"
-        },
-        {
-          "item": "Things to do and upcoming dates",
-          "use": "Shown",
-          "source": "Worked out from the records",
-          "stored": "Not decided"
-        },
-        {
-          "item": "Holdings count and price date",
-          "use": "Shown",
-          "source": "From holdings",
-          "stored": "Not decided"
+          "source": "From the change record",
+          "stored": "Read from the stored records"
         }
       ],
       "design": "screens/4-home-set-up.html"

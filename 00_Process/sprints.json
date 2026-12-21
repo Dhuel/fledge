@@ -1,45 +1,102 @@
 {
   "lengthDays": 14,
   "steps": [
-    { "id": "plan-agreed", "label": "Owner agrees the plan" },
-    { "id": "review-held", "label": "Sprint review held" },
-    { "id": "lessons-written", "label": "Lessons written" }
+    {
+      "id": "plan-agreed",
+      "label": "Owner agrees the plan"
+    },
+    {
+      "id": "review-held",
+      "label": "Sprint review held"
+    },
+    {
+      "id": "lessons-written",
+      "label": "Lessons written"
+    }
   ],
   "sprints": [
     {
       "id": "000",
       "name": "Foundations",
       "start": "2026-12-19",
-      "end": "2027-01-01",
+      "end": "2026-12-21",
       "status": "closed",
       "goal": "Get the repository up with a name and colors chosen, and make it safe to show in public.",
       "record": "sprint-000.md",
       "items": [
-        { "title": "Choose the name and logo mark", "feature": "name-and-logo", "done": "2026-12-19" },
-        { "title": "Choose the colors", "feature": "colors", "done": "2026-12-21" },
-        { "title": "Get the repository up, with every check passing on GitHub", "done": "2026-12-19" },
-        { "title": "Confirm the repository is safe before it is made public", "done": "2026-12-19" }
+        {
+          "title": "Choose the name and logo mark",
+          "feature": "name-and-logo",
+          "done": "2026-12-19"
+        },
+        {
+          "title": "Choose the colors",
+          "feature": "colors",
+          "done": "2026-12-21"
+        },
+        {
+          "title": "Get the repository up, with every check passing on GitHub",
+          "done": "2026-12-19"
+        },
+        {
+          "title": "Confirm the repository is safe before it is made public",
+          "done": "2026-12-19"
+        }
       ],
       "steps": {
-        "plan-agreed": { "done": "2026-12-19", "note": "Scope set by the owner" },
-        "review-held": { "done": "2026-12-21", "note": "Review accepted by the owner" },
-        "lessons-written": { "done": "2026-12-21", "note": "Seven lessons in sprint-000.md" }
+        "plan-agreed": {
+          "done": "2026-12-19",
+          "note": "Scope set by the owner"
+        },
+        "review-held": {
+          "done": "2026-12-21",
+          "note": "Review accepted by the owner"
+        },
+        "lessons-written": {
+          "done": "2026-12-21",
+          "note": "Seven lessons in sprint-000.md"
+        }
       }
     },
     {
       "id": "001",
       "name": "Data and sign-in",
-      "start": "2027-01-02",
-      "end": "2027-01-15",
+      "start": "2026-12-22",
+      "end": "2027-01-04",
       "status": "planning",
-      "goal": "Outline, to be planned. Set up the databases, decide how services are built, then start on sign-in and the first-visit Home.",
+      "goal": "Choose the database and how services are built, take sign-in through Specification, and finish the design of the first-visit Home.",
+      "record": "sprint-001.md",
       "items": [
-        { "title": "Set up the databases" },
-        { "title": "Decide how services are built" },
-        { "title": "Set up sign-in", "feature": "sign-in" },
-        { "title": "Settle the first-visit Home", "feature": "home-first-visit" }
+        {
+          "title": "Database: set up empty on Neon, with tables, access rules and backup designed",
+          "feature": "database"
+        },
+        {
+          "title": "Services: design approved, and a bare app that passes the checks",
+          "feature": "services"
+        },
+        {
+          "title": "Sign-in: design and specification approved",
+          "feature": "sign-in"
+        },
+        {
+          "title": "First-visit Home: design approved",
+          "feature": "home-first-visit"
+        },
+        {
+          "title": "Move the script that builds the design pages into the repository"
+        },
+        {
+          "title": "Owner approval of the name and of the colors",
+          "done": "2026-12-21"
+        }
       ],
-      "steps": {}
+      "steps": {
+        "plan-agreed": {
+          "done": "2026-12-21",
+          "note": "Agreed by the owner after planning item by item"
+        }
+      }
     }
   ]
 }

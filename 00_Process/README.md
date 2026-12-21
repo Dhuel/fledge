@@ -60,7 +60,7 @@ Work is planned in two-week sprints, numbered from 000. The record is in [`sprin
 
 Each sprint has a goal, a list of items and three steps: the owner agrees the plan, a sprint review is held, and the lessons are written down. A sprint cannot start until its plan is agreed.
 
-Sprints run back to back and all have the same length. A check refuses a sprint that overlaps another, skips a number or runs a different length:
+Sprints run back to back, and each is planned at 14 days. A sprint that finishes its work may close early, and the next one starts the day after. A check refuses a sprint that overlaps another, skips a number, leaves a gap or runs longer than 14 days:
 
 ```
 node scripts/sprints.mjs check

@@ -2,7 +2,8 @@
 //
 //   node scripts/sprints.mjs check
 //
-// Sprints are numbered from 000, run back to back, and all have the same length.
+// Sprints are numbered from 000 and run back to back. Each is planned at the same length.
+// A sprint that finishes its work may close early, and the next one starts the day after.
 import { readFileSync } from 'node:fs';
 
 const FILE = '00_Process/sprints.json';
@@ -27,7 +28,12 @@ export function checkSprints(data, features = []) {
     if (sprint.id !== expected) problems.push(`${name}: expected ${expected}. Sprints are numbered in order from 000.`);
     if (!STATUSES.includes(sprint.status)) problems.push(`${name}: status must be one of ${STATUSES.join(', ')}.`);
     const end = sprintEnd(sprint.start, data.lengthDays);
-    if (sprint.end !== end) problems.push(`${name}: must end ${end}, ${data.lengthDays} days from its start.`);
+    if (sprint.status === 'closed') {
+      if (sprint.end > end) problems.push(`${name}: cannot end after ${end}, ${data.lengthDays} days from its start.`);
+      if (sprint.end < sprint.start) problems.push(`${name}: cannot end before it starts.`);
+    } else if (sprint.end !== end) {
+      problems.push(`${name}: must end ${end}, ${data.lengthDays} days from its start.`);
+    }
     if (previous && sprint.start !== dayAfter(previous.end)) problems.push(`${name}: must start ${dayAfter(previous.end)}, the day after sprint ${previous.id} ends.`);
     for (const item of sprint.items ?? []) {
       if (item.feature && !known.has(item.feature)) problems.push(`${name}: item "${item.title}" names unknown feature ${item.feature}.`);

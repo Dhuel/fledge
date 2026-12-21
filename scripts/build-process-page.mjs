@@ -4,6 +4,7 @@
 //   node scripts/build-process-page.mjs           write the page
 //   node scripts/build-process-page.mjs --check   fail if the page is out of date
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { sprintEnd } from './sprints.mjs';
 
 const OUT = '00_Process/index.html';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -94,13 +95,13 @@ function sprintCard(data, features, sprint) {
   }).join('\n');
   return `<div class="card">
 <h3>Sprint ${esc(sprint.id)}: ${esc(sprint.name)} <span class="badge ${sprint.status === 'closed' ? 'ok' : 'wait'}">${STATUS[sprint.status] ?? esc(sprint.status)}</span></h3>
-<p class="muted">${longDate(sprint.start)} to ${longDate(sprint.end)}. ${data.lengthDays} days.</p>
+<p class="muted">${longDate(sprint.start)} to ${longDate(sprint.end)}.${sprint.status === 'closed' && sprint.end !== sprintEnd(sprint.start, data.lengthDays) ? ' Closed early.' : ` ${data.lengthDays} days.`}</p>
 <p>${esc(sprint.goal)}</p>
 <p><span class="badge ${doneItems === allItems.length && allItems.length ? 'ok' : 'wait'}">${doneItems} of ${allItems.length} items done</span></p>
 <ul>
 ${items}
 </ul>
-${sprint.record ? `<p><a href="https://github.com/Dhuel/fledge/blob/main/00_Process/${esc(sprint.record)}">Read the sprint review and lessons</a></p>\n` : ''}<p class="muted">Sprint steps</p>
+${sprint.record ? `<p><a href="https://github.com/Dhuel/fledge/blob/main/00_Process/${esc(sprint.record)}">${sprint.status === 'closed' ? 'Read the sprint review and lessons' : 'Read the sprint plan'}</a></p>\n` : ''}<p class="muted">Sprint steps</p>
 <ul>
 ${data.steps.map((s) => stepLine(s, sprint.steps?.[s.id])).join('\n')}
 </ul>
@@ -110,7 +111,7 @@ ${data.steps.map((s) => stepLine(s, sprint.steps?.[s.id])).join('\n')}
 export function renderProcessPage(stages, features, sprintData = null) {
   const sprints = sprintData?.sprints?.length ? `
 <h2>Sprints</h2>
-<p class="muted">Work is planned in ${sprintData.lengthDays}-day sprints, numbered from 000. Each one is planned, reviewed and closed with its lessons written down.</p>
+<p class="muted">Work is planned in ${sprintData.lengthDays}-day sprints, numbered from 000. Each one is planned, reviewed and closed with its lessons written down. A sprint that finishes early closes early, and the next starts the day after.</p>
 <div class="grid wide">
 ${sprintData.sprints.map((s) => sprintCard(sprintData, features, s)).join('\n')}
 </div>

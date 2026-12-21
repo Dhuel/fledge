@@ -68,3 +68,25 @@ test('a feature card names the sprint it is planned in, or says it has none', ()
   assert.match(page, /Sprint 000, planning/);
   assert.match(page, /Not in a sprint yet/);
 });
+
+test('a closed sprint may end early, and the next starts the day after', () => {
+  const early = sprint({ status: 'closed', end: '2026-12-21', steps: { 'plan-agreed': { done: '2026-12-19' } } });
+  const next = sprint({ id: '001', start: '2026-12-22', end: '2027-01-04' });
+  assert.deepEqual(checkSprints(data([early, next]), features), []);
+});
+
+test('a sprint that is not closed cannot be shorter than the full length', () => {
+  assert.match(checkSprints(data([sprint({ end: '2026-12-21' })]), features).join(' '), /must end 2027-01-01/);
+});
+
+test('no sprint may run longer than the full length', () => {
+  const long = sprint({ status: 'closed', end: '2027-01-05', steps: { 'plan-agreed': { done: '2026-12-19' } } });
+  assert.match(checkSprints(data([long]), features).join(' '), /cannot end after 2027-01-01/);
+});
+
+test('the record link says plan for an open sprint and review for a closed one', () => {
+  const open = renderProcessPage(stages, features, data([sprint({ record: 'sprint-000.md' })]));
+  assert.match(open, /Read the sprint plan/);
+  const closed = sprint({ record: 'sprint-000.md', status: 'closed', steps: { 'plan-agreed': { done: '2026-12-19' } } });
+  assert.match(renderProcessPage(stages, features, data([closed])), /Read the sprint review and lessons/);
+});

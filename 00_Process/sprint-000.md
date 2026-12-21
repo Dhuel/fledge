@@ -1,6 +1,6 @@
 # Sprint 000: Foundations
 
-December 19, 2026 to January 1, 2027.
+December 19 to December 21, 2026. Planned to January 1, 2027 and closed early, once every item was done.
 
 **Goal:** get the repository up with a name and colors chosen, and make it safe to show in public.
 
