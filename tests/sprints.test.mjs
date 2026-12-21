@@ -56,3 +56,8 @@ test('an item marked done shows as done on the process page', () => {
   assert.match(page, /Open: Choose the colors/);
   assert.match(page, /1 of 2 items done/);
 });
+
+test('a sprint with a written record links to it', () => {
+  const page = renderProcessPage(stages, features, data([sprint({ record: 'sprint-000.md' })]));
+  assert.ok(page.includes('href="https://github.com/Dhuel/fledge/blob/main/00_Process/sprint-000.md"'));
+});

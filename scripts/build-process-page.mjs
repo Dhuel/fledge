@@ -22,7 +22,7 @@ const PLACES = [
 const CSS = `*{box-sizing:border-box}
 body{margin:0;background:#f6f8fb;color:#172033;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:20px}
 .wrap{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
-a{color:#0f766e;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+a{color:#7e22ce;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 h1{margin:0;font-size:30px;line-height:36px;font-weight:600}
 h2{margin:32px 0 8px;font-size:18px;line-height:28px;font-weight:600}
@@ -31,7 +31,7 @@ p{margin:4px 0 0}
 .muted{color:#667085}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0 0;padding:0;list-style:none}
 .strip li{border:1px solid #d9e0ea;border-radius:8px;background:#fff;padding:10px 12px}
-.strip li.here{border-color:#0f766e;box-shadow:0 0 0 1px #0f766e}
+.strip li.here{border-color:#7e22ce;box-shadow:0 0 0 1px #7e22ce}
 .strip b{display:block;font-weight:600}
 .box{overflow-x:auto;border:1px solid #d9e0ea;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 table{border-collapse:collapse;width:100%;min-width:640px}
@@ -43,7 +43,7 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
 .bar{display:flex;gap:3px;height:8px}
 .bar span{flex:1;border-radius:4px;background:#d9e0ea}
-.bar span.on{background:#0f766e}
+.bar span.on{background:#7e22ce}
 .badge{display:inline-flex;align-items:center;min-height:24px;border:1px solid;border-radius:6px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600}
 .ok{border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.1);color:#15803d}
 .wait{border-color:rgba(180,83,9,.35);background:rgba(180,83,9,.1);color:#b45309}
@@ -93,7 +93,7 @@ function sprintCard(data, features, sprint) {
 <ul>
 ${items}
 </ul>
-<p class="muted">Sprint steps</p>
+${sprint.record ? `<p><a href="https://github.com/Dhuel/fledge/blob/main/00_Process/${esc(sprint.record)}">Read the sprint review and lessons</a></p>\n` : ''}<p class="muted">Sprint steps</p>
 <ul>
 ${data.steps.map((s) => stepLine(s, sprint.steps?.[s.id])).join('\n')}
 </ul>

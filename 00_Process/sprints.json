@@ -11,16 +11,19 @@
       "name": "Foundations",
       "start": "2026-12-19",
       "end": "2027-01-01",
-      "status": "active",
+      "status": "closed",
       "goal": "Get the repository up with a name and colors chosen, and make it safe to show in public.",
+      "record": "sprint-000.md",
       "items": [
         { "title": "Choose the name and logo mark", "feature": "name-and-logo", "done": "2026-12-19" },
-        { "title": "Choose the colors", "feature": "colors" },
+        { "title": "Choose the colors", "feature": "colors", "done": "2026-12-21" },
         { "title": "Get the repository up, with every check passing on GitHub", "done": "2026-12-19" },
         { "title": "Confirm the repository is safe before it is made public", "done": "2026-12-19" }
       ],
       "steps": {
-        "plan-agreed": { "done": "2026-12-19", "note": "Scope set by the owner" }
+        "plan-agreed": { "done": "2026-12-19", "note": "Scope set by the owner" },
+        "review-held": { "done": "2026-12-21", "note": "Review accepted by the owner" },
+        "lessons-written": { "done": "2026-12-21", "note": "Seven lessons in sprint-000.md" }
       }
     },
     {
