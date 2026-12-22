@@ -66,6 +66,39 @@
       "design": "brand/colors.html"
     },
     {
+      "id": "logo-usage",
+      "title": "Logo usage",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "mockup-agreed": {
+            "done": "2026-12-21",
+            "note": "Seven sections agreed by the owner, one at a time"
+          },
+          "questions-answered": {
+            "done": "2026-12-21",
+            "note": "Q12 to Q17 answered by the owner"
+          },
+          "standards-listed": {
+            "done": "2026-12-21",
+            "note": "Contrast measured for every variant in section 6"
+          },
+          "access-defined": {
+            "notNeeded": "A logo has no access rules"
+          },
+          "data-defined": {
+            "notNeeded": "Nothing is stored"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
+          }
+        }
+      },
+      "group": "Brand",
+      "design": "brand/logo-usage.html"
+    },
+    {
       "id": "database",
       "title": "Database",
       "stage": "01_Design",

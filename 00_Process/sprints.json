@@ -90,6 +90,14 @@
         {
           "title": "Owner approval of the name and of the colors",
           "done": "2026-12-21"
+        },
+        {
+          "title": "Logo usage: a guideline for drawing, sizing and placing the logo, approved",
+          "feature": "logo-usage",
+          "done": "2026-12-21"
+        },
+        {
+          "title": "Mockups: every one redrawn with the centered logo in a 22 pixel box, and a tablet-width mockup agreed"
         }
       ],
       "steps": {

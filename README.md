@@ -17,6 +17,7 @@ Fledge is in the design stage. There is no app code here yet. The table shows ea
 |---|---|---|
 | Name and logo | Design | All 6 steps complete |
 | Colors | Design | All 6 steps complete |
+| Logo usage | Design | All 6 steps complete |
 | Database | Design | All 6 steps complete |
 | Services | Design | All 6 steps complete |
 | Sign-in screens | Design | All 6 steps complete |
@@ -78,6 +79,7 @@ Every design decision is recorded with its mockups, the options considered and t
 | [Design hub](https://dhuel.github.io/fledge/01_Design/) | A summary of every design decision, with what is waiting on an answer |
 | [Name and logo mark](https://dhuel.github.io/fledge/01_Design/brand/name-and-logo.html) | The 16 names considered, the marks drawn for each, and why Fledge was chosen |
 | [Colors](https://dhuel.github.io/fledge/01_Design/brand/colors.html) | The nine color pairs considered, why navy and purple was chosen, and the contrast standards |
+| [Logo usage](https://dhuel.github.io/fledge/01_Design/brand/logo-usage.html) | How the logo is drawn, sized and placed, and which file goes where |
 | [Database](https://dhuel.github.io/fledge/01_Design/foundations/database.html) | Why hosted Postgres on Neon, and the providers compared |
 | [Services](https://dhuel.github.io/fledge/01_Design/foundations/services.html) | Why Next.js on Vercel, and how the app is run |
 | [Sign-in screens](https://dhuel.github.io/fledge/01_Design/screens/1-sign-in.html) | Sign in with Google, and the four screens it needs |

@@ -14,6 +14,8 @@ December 22, 2026 to January 4, 2027.
 | First-visit Home | Design approved, all six steps |
 | Build script | The script that builds the design pages lives in this repository |
 | Approvals | The owner approves the name and the colors |
+| Logo usage | The guideline for drawing, sizing and placing the logo is approved |
+| Mockups | Every mockup is redrawn with the centered logo, and a tablet-width mockup is agreed |
 
 ## Order of work
 
@@ -28,7 +30,8 @@ The order follows what each item depends on. Rows marked for the owner are the p
 | December 26 to 28 | Set up the empty database, and a bare app that passes the checks | |
 | December 26 to 28 | List the standards, access rules and data for sign-in | |
 | December 29 | Approve the sign-in specification | Approval |
-| December 30 to January 3 | Time in hand. The designs planned for these days were approved in planning | |
+| December 30 to January 3 | Redraw every mockup with the centered logo, and draw a tablet-width mockup. These days were free because their designs were approved in planning | |
+| January 3 | Agree the tablet-width mockup | Approval |
 | January 4 | Sprint review and lessons | Review |
 
 ## Decided in planning
@@ -55,6 +58,16 @@ These were settled on December 21, 2026, while the sprint was planned.
 | Naming a household | The first person names it. A person who joins later sees that name and is not asked again. |
 | License | MIT. Fledge is open source. The name and the logo mark stay outside the license. |
 | What stays private | Specialized functions stay in the private app. Fledge calls them through an interface when it needs their results. |
+
+## Added after planning
+
+Logo usage was added on December 21, 2026, at the owner's request. It is tracked as its own feature, so the approved name and logo mark are not reopened. The guideline was approved the same day, and the item is done.
+
+The guideline left three follow-ups, which the owner accepted on December 21, 2026. They form the Mockups item:
+
+- The first-visit Home mockup draws the logo mark in a 24 pixel box. It is redrawn at 22 pixels.
+- Every mockup is redrawn with the centered drawing of the mark.
+- A tablet-width mockup is drawn and agreed.
 
 ## How the sprint is run
 
