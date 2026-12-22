@@ -88,8 +88,8 @@ def shell(body, name, leads, phone=False, page=None, done=0):
     side = '<div class="side">%s%s</div>' % (logo.lockup_html(), navs(done=done))
     top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV_UP)
     panel = ('<div class="panel">%s<div class="who">%s<span class="btn" style="min-height:%dpx;padding:4px 12px">Sign out</span></div></div>'
-             % (navs(tall=True, done=done), ph('name from Google'), FIELD_H)) if phone else ''
-    bar = '<div class="bar">%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % ph('name from Google')
+             % (navs(tall=True, done=done), (ph('household name') if done else '') + ph('name from Google'), FIELD_H)) if phone else ''
+    bar = '<div class="bar">%s%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % (ph('household name') if done else '', ph('name from Google'))
     return ('<div class="d-frame"%s inert><div class="mk-entry opt%s">%s%s%s<div class="main">%s<div class="body">%s</div></div></div></div>'
             % (entry.attrs(page or PAGE_NO, name, leads + [('Savings or Goals in the navigation', 'that page once its step is done, and the step itself before then'), ('Settings in the navigation', 'Settings'), entry.OUT_SIGN]),
                ' phone' if phone else '', top if phone else '', panel, '' if phone else side, '' if phone else bar, body))
@@ -236,7 +236,7 @@ def chosen(done=0, phone=False, opened=False):
         if i < done:
             out.append('<div class="item"><div class="txt"><p class="tt">%d. %s</p></div><span class="good">%sDone</span><span class="btn">Change</span></div>' % (i + 1, title, entry.TICK))
         elif i == done:
-            out.append('<div class="item nx"><div class="txt"><p class="tt">%d. %s</p></div><span class="info">Next</span><span class="btn pri">%s</span></div>' % (i + 1, title, action))
+            out.append('<div class="item nx" aria-current="step"><div class="txt"><p class="tt">%d. %s</p></div><span class="btn pri">%s</span></div>' % (i + 1, title, action))
         else:
             out.append('<div class="item"><div class="txt"><p class="tt">%d. %s</p></div><span class="btn">%s</span></div>' % (i + 1, title, action))
     tip = '<span class="tipf"><span>%s</span><span class="btn">Close</span></span>' % CHOSEN_HELP if opened else ''
@@ -257,20 +257,28 @@ def proposed():
     points = logo.ul([
         'The owner chose option B on December 22, 2026, with three things removed: the "0 of 3 done" label, the two cards under the list, and the "About this page" card.',
         'What is left: the title, the Set up heading with its "?", and the three numbered steps. One button is filled.',
-        'The word Next marks the step to do. A finished step shows the word Done with a tick, and a Change button.',
+        'The step to do has a thicker purple outline and the one filled button. It carries no tag. A screen reader hears it named as the current step.',
+        'A finished step shows the word Done with a tick, and a Change button.',
+        'Nothing is typed on Home. Each button opens that step\'s own form, which has its own Save button. The first form is drawn below.',
+        'Steps 1 and 2 are needed. Step 3, the goal, can be skipped on its form.',
         'All explanation sits behind the "?". Its note floats over the page and moves nothing.',
         'The space under the list is empty on a wide screen. It is drawn as it will look, and nothing is added to fill it.',
         'When the third step is saved or skipped, this screen is replaced by <a href="4-home-set-up.html">Home once set up</a>. There is no state with all three steps ticked.',
     ])
     return (points + '<div class="e-frames">'
-            + '<figure class="e-fig o-frame">%s<figcaption>The first visit, on a wide screen. Step 1 is marked Next and holds the filled button.</figcaption></figure>' % chosen()
+            + '<figure class="e-fig o-frame">%s<figcaption>The first visit, on a wide screen. Step 1 is the current step: it has the outline and the filled button.</figcaption></figure>' % chosen()
             + '<figure class="e-fig o-frame">%s<figcaption>With the "?" open. Two short sentences, and a Close button.</figcaption></figure>' % chosen(opened=True)
-            + '<figure class="e-fig o-frame">%s<figcaption>After step 1. It shows Done and can be changed. Step 2 is marked Next.</figcaption></figure>' % chosen(done=1)
-            + '<figure class="e-fig o-frame">%s<figcaption>After step 2. Savings is switched on, so its label is gone from the navigation. Step 3 is marked Next. Saving or skipping it opens Home once set up.</figcaption></figure>' % chosen(done=2)
+            + '<figure class="e-fig o-frame">%s<figcaption>After step 1. It shows Done and can be changed, and the household name now shows in the top bar. Step 2 is the current step.</figcaption></figure>' % chosen(done=1)
+            + '<figure class="e-fig o-frame">%s<figcaption>After step 2. Savings is switched on, so its label is gone from the navigation. Step 3 is the current step. Saving or skipping it on its form opens Home once set up.</figcaption></figure>' % chosen(done=2)
             + '<figure class="e-fig o-frame">%s<figcaption>On a phone, 390 pixels wide, with the menu open. Each button takes the full width under its step.</figcaption></figure>' % chosen(phone=True)
+            + '</div><h3 class="e-h">Where a step\'s button leads</h3>'
+            '<p style="margin:0">Each step opens its own form. This is the form behind step 1, as approved on <a href="3-information-entry.html#mockups">entering your information</a>. '
+            '<b>Save and continue</b> saves the step and opens the next one. <b>Cancel</b> returns to Home with nothing saved. Step 3 also has <b>Skip for now</b>.</p><div class="e-frames">'
+            + '<figure class="e-fig o-frame">%s<figcaption>The form behind "Name your household". Its navigation is drawn in the earlier style and is redrawn with the other mockups.</figcaption></figure>'
+            % entry.frame(entry.step(1), 'Name your household', entry.STEP1, 'Save and continue', [('Save and continue', 'step 2'), ('Cancel', 'Home, with nothing saved')], CHOSEN_PAGE)
             + '</div><h3 class="e-h">Where each button leads</h3>' + entry.ways_out(CHOSEN_PAGE)
             + '<h3 class="e-h">What this would change elsewhere</h3>' + logo.rec([
-                ('Entering your information', 'Its drawing of Home with one step done shows a greeting, a progress bar, a count of steps and a help line under each step. It would be redrawn to match.'),
+                ('Entering your information', 'Its drawing of Home with one step done shows a greeting, a progress bar, a count of steps, the Next tag and a help line under each step. It would be redrawn to match, and its wording "marked Next" would change to "the current step".'),
                 ('Entering your information, the walk', 'It says a canceled step returns to Home where the earlier steps are ticked. That still holds. Its wording about the progress bar would go.'),
                 ('Home once set up', 'Nothing. It replaces this screen when setup ends, as before.'),
                 ('Sign-in', 'Nothing. Its welcome screen still leads to step 1.'),

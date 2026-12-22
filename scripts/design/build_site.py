@@ -410,7 +410,7 @@ PAGES = [
              ('Where its data is kept', 'In the households, savings and goals tables, drawn on the Database record.'),
              ('What depends on it', 'The entry screens, which are the screens behind its three setup steps.'),
              ('Proposed change', 'A simpler drawing of this screen, chosen by the owner from three options on December 22, 2026. It waits for the owner\'s approval and is drawn first below. The approved mockup stays under it.'),
-         ]) + blk('Proposed replacement', opts.proposed(), '5 drawings, waiting for approval', True, 'proposed')
+         ]) + blk('Proposed replacement', opts.proposed(), '5 drawings and the form a step opens, waiting for approval', True, 'proposed')
          + blk('Mockup', '<ul class="d-points">\n<li><span class="d-pt">1</span><span>A setup list leads the page until all three steps are done.</span></li>\n<li><span class="d-pt">2</span><span>One step is marked as next and has the only filled button.</span></li>\n<li><span class="d-pt">3</span><span>Menu items carry "Set up" until their step is done.</span></li>\n<li><span class="d-pt">4</span><span>Empty sections show no figures, so nothing reads as a real zero.</span></li>\n<li><span class="d-pt">5</span><span>A dashed box marks where a real value appears. Nothing on the drawing is invented.</span></li>\n</ul>' + home_new, 'numbered points match the notes above the screen')
          + blk('Ways out of this screen', leads_rows(['HomeNew']), 'where each button leads', True, 'ways')
          + blk('Data this step uses', dt_hf, '%d items' % n_hf)
