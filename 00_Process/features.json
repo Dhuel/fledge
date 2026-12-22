@@ -334,7 +334,7 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Redrawn 2026-12-21 with the owner's answers. Waits for approval"
+            "note": "Redrawn 2026-12-21 so setup ends on Home once set up. Waits for approval"
           },
           "questions-answered": {
             "done": "2026-12-21",
@@ -404,7 +404,7 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Earlier drawing withdrawn; to be redrawn"
+            "note": "First state drawn 2026-12-21. Waits for the owner"
           },
           "access-defined": {
             "done": "2026-12-21",
@@ -415,6 +415,13 @@
           },
           "widths-checked": {
             "note": "Checked when its screens are drawn"
+          },
+          "questions-answered": {
+            "note": "Q21 and Q22 open"
+          },
+          "standards-listed": {
+            "done": "2026-12-21",
+            "note": "Seven standards listed on the record"
           }
         }
       },

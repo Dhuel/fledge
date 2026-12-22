@@ -72,7 +72,7 @@ The guideline left three follow-ups, which the owner accepted on December 21, 20
 - Every mockup is redrawn with the centered drawing of the mark.
 - A tablet-width mockup is drawn and agreed.
 
-The two screens not yet drawn were added on December 21, 2026, at the owner's request. Entering your information was drawn the same day, before the sprint began, so it moves no other item. Home once set up is drawn after it is agreed, in the days from December 30 to January 3, beside the Mockups item.
+The two screens not yet drawn were added on December 21, 2026, at the owner's request. Entering your information was drawn the same day, before the sprint began, so it moves no other item. Home once set up was first planned for December 30 to January 3. Its first state was drawn on December 21 as well, because the entry screens lead to it and the owner asked for the flow to be designed as a whole. The two are reviewed together.
 
 ## How the sprint is run
 

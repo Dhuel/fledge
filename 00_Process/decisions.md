@@ -55,6 +55,8 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 
 - **The ticked Home is drawn, the folded phone navigation is accepted, and the first-visit Home is redrawn to match with phone padding kept at 16 pixels.** "i dont see the ticked home", "2, sure" and "3, those are/look ok"
 
+- **Setup must not end on a dead end, and each flow is designed from the side of the person using it.** "if all three are done, why would they stay on that screen how would they leave? make sure the flow actually works and makes sense to the users and what they will do"
+
 ### The database account
 
 - **The owner created the database on Neon, through the hosting provider, on the free plan.** "added it". It holds nothing yet. It is connected to Fledge once the app has a project there, and no connection detail is written in this repository.
