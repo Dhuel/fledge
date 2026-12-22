@@ -71,6 +71,7 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 
 - **The owner created the database on Neon, through the hosting provider, on the free plan.** "added it". It holds nothing yet. It is connected to Fledge once the app has a project there, and no connection detail is written in this repository.
 - **The order for connecting it:** remove the first connection, set up Fledge with the hosting provider, then connect the database to Fledge. "I also think we have to disable neon on dhuel, set up fledge on vercel then connect it to that one"
+- **The first connection is removed. The password reset is still owed.** "ok done, which fixes the db password issue too no?" Removing a connection does not change the password, so the reset stays a step before any table is applied.
 
 ### How the work is run
 
