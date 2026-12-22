@@ -58,6 +58,7 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 ### The database account
 
 - **The owner created the database on Neon, through the hosting provider, on the free plan.** "added it". It holds nothing yet. It is connected to Fledge once the app has a project there, and no connection detail is written in this repository.
+- **The order for connecting it:** remove the first connection, set up Fledge with the hosting provider, then connect the database to Fledge. "I also think we have to disable neon on dhuel, set up fledge on vercel then connect it to that one"
 
 ### How the work is run
 
