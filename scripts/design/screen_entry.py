@@ -184,19 +184,17 @@ SETUP_STEPS = (('1. Name your household', 'Shown at the top of every page.', 'Na
 
 
 def home_partial(done, page='3', phone=False):
-    """The first-visit Home with some steps done: the next step is marked and holds the only filled button."""
+    """The first-visit Home with some steps done, as approved on December 22, 2026: the current step has the outline and the only filled button."""
     rows = []
     for i, (title, fine, action) in enumerate(SETUP_STEPS):
         if i < done:
-            rows.append('<div class="item"><div class="txt"><p class="tt">%s</p><p class="fine">%s</p></div><span class="good">%sDone</span><span class="btn">Change</span></div>' % (title, fine, TICK))
+            rows.append('<div class="item"><div class="txt"><p class="tt">%s</p></div><span class="good">%sDone</span><span class="btn">Change</span></div>' % (title, TICK))
         elif i == done:
-            rows.append('<div class="item nx"><div class="txt"><p class="tt">%s</p><p class="fine">%s</p></div><span class="info">Next</span><span class="btn pri">%s</span></div>' % (title, fine, action))
+            rows.append('<div class="item nx" aria-current="step"><div class="txt"><p class="tt">%s</p></div><span class="btn pri">%s</span></div>' % (title, action))
         else:
-            rows.append('<div class="item"><div class="txt"><p class="tt">%s</p><p class="fine">%s</p></div><span class="btn">%s</span></div>' % (title, fine, action))
-    bars = ''.join('<span%s></span>' % ('' if i < done else ' class="off"') for i in range(3))
-    body = ('<div><h3 class="w">Welcome, %s</h3><p class="sub">Three steps. Each one switches on a page.</p></div>'
-            '<div class="setup"><div class="sethead">Set up<span class="info">%d of 3 done</span></div>'
-            '<div class="prog" role="img" aria-label="Setup progress: %d of 3 steps done">%s</div>%s</div>' % (ph('first name'), done, done, bars, ''.join(rows)))
+            rows.append('<div class="item"><div class="txt"><p class="tt">%s</p></div><span class="btn">%s</span></div>' % (title, action))
+    body = ('<div><h3 class="w">Home</h3></div>'
+            '<div class="setup"><div class="sethead">Set up</div>%s</div>' % ''.join(rows))
     leads = [('Change', 'that step, opened with its saved values')] if done else []
     leads += [(SETUP_STEPS[i][2], 'step %d' % (i + 1)) for i in range(done, 3)]
     return shell(body, page, 'Home with %d of 3 steps done' % done, leads, phone, household=done > 0)
@@ -339,9 +337,9 @@ def walk():
     steps = logo.rec([
         ('1. Sign in', 'An invited person signs in with Google. <a href="1-sign-in.html">The sign-in record</a> draws these screens.'),
         ('2. Welcome, the first time', 'A short welcome says what happens next. Its button, <b>Name your household</b>, opens step 1.'),
-        ('3. Step 1', '<b>Save and continue</b> opens step 2. <b>Cancel</b> opens Home with nothing saved, where step 1 is marked Next.'),
-        ('4. Step 2', '<b>Save and continue</b> opens step 3. <b>Cancel</b> opens Home, where step 1 is ticked and step 2 is marked Next.'),
-        ('5. Step 3', '<b>Save and finish</b> opens Home once set up. <b>Skip for now</b> opens the same Home with no goal yet. <b>Cancel</b> opens Home, where two steps are ticked and step 3 is marked Next.'),
+        ('3. Step 1', '<b>Save and continue</b> opens step 2. <b>Cancel</b> opens Home with nothing saved, where step 1 is the current step.'),
+        ('4. Step 2', '<b>Save and continue</b> opens step 3. <b>Cancel</b> opens Home, where step 1 is ticked and step 2 is the current step.'),
+        ('5. Step 3', '<b>Save and finish</b> opens Home once set up. <b>Skip for now</b> opens the same Home with no goal yet. <b>Cancel</b> opens Home, where two steps are ticked and step 3 is the current step.'),
         ('6. Home once set up', 'The person sees what they entered. They can add a saving, update a balance, edit a saving, add a goal or edit a goal. Each form returns to Home when it is saved or canceled.'),
     ])
     others = logo.rec([
@@ -358,7 +356,7 @@ def walk():
     ])
     return ('<p style="margin:0 0 8px">The first visit, from the person\'s side. Each row says what they see, what they can do and where it leads. No screen is a dead end.</p>'
             + steps + '<h3 class="e-h">Home with one step done</h3>'
-            '<div class="e-frames">' + fig(home_partial(1, '3'), 'Home after step 1 is saved and the person comes back later. Step 1 is ticked and can be changed. Step 2 is marked Next and holds the only filled button. With two steps done, step 3 is the one marked.') + '</div>'
+            '<div class="e-frames">' + fig(home_partial(1, '3'), 'Home after step 1 is saved and the person comes back later. Step 1 is ticked and can be changed. Step 2 is the current step and holds the only filled button. With two steps done, step 3 is the one marked.') + '</div>'
             + '<h3 class="e-h">Other ways through</h3>' + others
             + '<p style="margin:12px 0 0">The owner accepted the rows about leaving part way, the back button and changing a finished step on %s.</p>' % ANSWERED
             + '<h3 class="e-h">Every screen and its ways out</h3><p style="margin:0 0 8px">Built from the same list a check reads before each commit. A screen with no way out stops the commit.</p>' + ways_out('3'))
@@ -411,8 +409,8 @@ def contrast():
         ('The edge of a field against the card', FIELD_EDGE, WHITE, 3), ('White text on the filled button', WHITE, PURPLE, 4.5),
         ('The filled button against the card', PURPLE, WHITE, 3), ('Error text on the card', RED, WHITE, 4.5),
         ('The edge of a field in error against the card', RED, WHITE, 3), ('The focus outline against the card', BLUE, WHITE, 3),
-        ('The word Done and its tick on the card', GREEN, WHITE, 4.5), ('The filled progress bar against the page', GREEN, PAGE, 3),
-        ('The word Next on the card', BLUE, WHITE, 4.5), ('The outline around the next step against the page', PURPLE, PAGE, 3),
+        ('The word Done and its tick on the card', GREEN, WHITE, 4.5),
+        ('The outline around the current step against the page', PURPLE, PAGE, 3),
     ]
     out = []
     for name, a, b, need in rows:

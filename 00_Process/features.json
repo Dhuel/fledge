@@ -286,8 +286,8 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "done": "2026-12-21",
-            "note": "Redrawn screen agreed by the owner"
+            "done": "2026-12-22",
+            "note": "Simpler screen chosen from three drawn options"
           },
           "questions-answered": {
             "done": "2026-12-21",
@@ -306,8 +306,8 @@
             "note": "In the households, savings and goals tables"
           },
           "owner-approved": {
-            "done": "2026-12-21",
-            "note": "Approved by the owner"
+            "done": "2026-12-22",
+            "note": "Approved by the owner, replacing the screen approved on December 21"
           },
           "widths-checked": {
             "done": "2026-12-21",

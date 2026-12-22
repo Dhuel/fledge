@@ -154,7 +154,7 @@ def mockups(approved):
         'On a phone the menu is drawn open, so the pages, the name and Sign out are shown to be reachable.',
     ])
     a = ('<h3 class="e-h">%sAs approved, unchanged</h3><div class="e-frames">' % tag('A')
-         + '<figure class="e-fig o-frame">%s<figcaption>Option A on a wide screen. The setup list leads, with a help line under each step. Two cards below wait for their steps.</figcaption></figure>' % approved
+         + '<figure class="e-fig o-frame">%s<figcaption>Option A on a wide screen. The setup list leads, with a help line under each step. Two cards below wait for their steps. The numbered markers pointed to notes on its earlier record.</figcaption></figure>' % approved
          + '<figure class="e-fig o-frame"><div class="o-wrap">%s</div><figcaption>Option A at 390 pixels. The navigation sits above the page. Folding it into a menu button is already agreed for the redraw.</figcaption></figure>' % approved
          + '</div>')
     b = ('<h3 class="e-h">%sA lighter step toward the current app</h3><div class="e-frames">' % tag('B')
@@ -255,7 +255,7 @@ def chosen(done=0, phone=False, opened=False):
 
 def proposed():
     points = logo.ul([
-        'The owner chose option B on December 22, 2026, with three things removed: the "0 of 3 done" label, the two cards under the list, and the "About this page" card.',
+        'The owner chose this from three options on December 22, 2026, and approved it the same day.',
         'What is left: the title, the Set up heading with its "?", and the three numbered steps. One button is filled.',
         'The step to do has a thicker purple outline and the one filled button. It carries no tag. A screen reader hears it named as the current step.',
         'A finished step shows the word Done with a tick, and a Change button.',
@@ -277,10 +277,10 @@ def proposed():
             + '<figure class="e-fig o-frame">%s<figcaption>The form behind "Name your household". Its navigation is drawn in the earlier style and is redrawn with the other mockups.</figcaption></figure>'
             % entry.frame(entry.step(1), 'Name your household', entry.STEP1, 'Save and continue', [('Save and continue', 'step 2'), ('Cancel', 'Home, with nothing saved')], CHOSEN_PAGE)
             + '</div><h3 class="e-h">Where each button leads</h3>' + entry.ways_out(CHOSEN_PAGE)
-            + '<h3 class="e-h">What this would change elsewhere</h3>' + logo.rec([
-                ('Entering your information', 'Its drawing of Home with one step done shows a greeting, a progress bar, a count of steps, the Next tag and a help line under each step. It would be redrawn to match, and its wording "marked Next" would change to "the current step".'),
-                ('Entering your information, the walk', 'It says a canceled step returns to Home where the earlier steps are ticked. That still holds. Its wording about the progress bar would go.'),
+            + '<h3 class="e-h">What it changed elsewhere</h3>' + logo.rec([
+                ('Entering your information', 'Its drawing of Home with one step done is redrawn to match, and its wording now says "the current step".'),
                 ('Home once set up', 'Nothing. It replaces this screen when setup ends, as before.'),
                 ('Sign-in', 'Nothing. Its welcome screen still leads to step 1.'),
-                ('The approved mockup below', 'It stays as the approved screen until the owner approves this one.'),
+                ('The screen as it was', 'Kept as option A on <a href="home-first-visit-options.html">the options page</a>.'),
+                ('Still to do', 'The help line under the field on each form could move behind a "?". It belongs with the redraw of those forms.'),
             ]))
