@@ -117,10 +117,10 @@ def actions():
 
 def scope():
     return logo.rec([
-        ('Drawn now', 'Home with every kind of data present, wide and on a phone, and one note open.'),
-        ('Next on this record', 'Home with some of it missing, such as savings but no goal. Then Home with many savings and goals.'),
-        ('After that', 'How a person closes a saving or a goal from Home, and gets back.'),
-        ('Not on this record', 'The Savings, Goals and Settings pages, and exporting or deleting a household\'s records. Question Q31 asks whether they come before any building.'),
+        ('Drawn', 'Home with every kind of data present, wide and on a phone, and one note open.'),
+        ('Not drawn', 'Home with some of it missing, and Home with many savings and goals. They wait with the record.'),
+        ('Also waiting', 'How a person closes a saving or a goal from Home, and gets back.'),
+        ('Not on this record', 'The Savings, Goals and Settings pages, and exporting or deleting a household\'s records. The owner chose to build first.'),
     ])
 
 

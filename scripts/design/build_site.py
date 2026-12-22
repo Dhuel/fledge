@@ -430,14 +430,14 @@ PAGES = [
          + blk('Data this step uses', dt_ie, '%d items' % n_ie)
          + history('d8', [('<li>Now: added', '<li>Added'), ('</ol>', '<li>The list is cut to a household, a saving and a goal, to match the first version.</li><li>Now: three entry screens are drawn, with an error and a phone layout, their measurements and their contrast.</li><li>Now: the three questions are answered. Saving a step opens the next one, and the navigation folds into a menu on a phone, as in the current app.</li><li>Home with every step ticked was drawn, wide and on a phone, after the owner asked to see it. The folded navigation and the phone padding were accepted.</li><li>Now: the owner found that the ticked list was a dead end. Setup now ends on Home once set up, and the whole first visit is walked through step by step.</li><li>The owner accepted the flow, the three side paths, and the tiles and their order.</li><li>Three gaps were closed. A saving picks its goal on its own form, a goal can be skipped, and buttons outside setup say Save.</li><li>Approved by the owner, with a goal made optional. Removing and exporting wait for the Settings, Savings and Goals pages.</li></ol>')], entry.questions())),
     dict(k='d5', path='screens/4-home-set-up.html', group='Screens', code='D5', title='4. Home once set up',
-         status=('Decided', 'd-done'), outcome='First state approved. Its later states are being drawn on the next record', decided='December 21, 2026', css=entry.CSS,
+         status=('Decided', 'd-done'), outcome='First state approved: one saving and one goal, or no goal yet', decided='December 21, 2026', css=entry.CSS,
          body=record([
              ('Where it sits', 'Fourth. It is where the third setup step leads, and what a person sees on every visit after.'),
              ('Decision', '<b>Home once set up, in its first state.</b> Approved by the owner on December 21, 2026, with the entry screens. The approval covers one saving and one goal, or no goal yet.'),
              ('Why it was drawn now', 'The owner pointed out that setup ended on a finished list with nothing to do. The end of setup is this screen, so the two are designed as one flow.'),
              ('Close to the current app', 'The current app opens with what to do, then a row of key figures, then its sections. This screen follows that order. Only the layout is followed.'),
              ('Earlier drawing', 'Withdrawn on December 21, 2026. It showed an invented household with invented figures, and Fledge does not show made-up data. The new drawing marks each place a real value appears.'),
-             ('Still to draw', 'What Home shows with everything entered is drawn on <a href="5-home-filled.html">the next record</a>. The pages for Savings, Goals and Settings are not designed yet.'),
+             ('Still to draw', 'Home with everything entered has a first drawing on <a href="5-home-filled.html">the next record</a>, which the owner parked until after the first build. The pages for Savings, Goals and Settings are not designed yet.'),
          ]) + blk('Mockups', entry.home_mockups(), '4 drawings: wide, phone, with no goal, and a later visit', True, 'mockups')
          + blk('What a person can do here', entry.home_actions(), 'every action, with where it leads', True, 'actions')
          + blk('Measurements', entry.home_measurements(), '9 measurements', True, 'measurements')
@@ -445,21 +445,22 @@ PAGES = [
          + blk('Data this step uses', dt_hs, '%d items' % n_hs)
          + blk('How it got here', '<ol><li>A filled-in Home drawn with an invented household and invented figures.</li><li>That drawing was withdrawn, and the data list was cut to savings and goals.</li><li>The first state was drawn with the entry screens, after the owner found that setup ended on a dead end.</li><li>The owner accepted the tiles, their order and the filled button. A state with no goal is added, and Open goal became Edit goal so that no button leads to a page that is not drawn.</li><li>Now: approved by the owner in its first state.</li></ol>' + OPT_HEAD + entry.home_questions(), '5 versions, oldest first', False)),
     dict(k='d14', path='screens/5-home-filled.html', group='Screens', code='D14', title='5. Home with everything entered',
-         status=('For review', 'd-park'), outcome='Home with several savings and goals. First drawing ready for the owner', decided='', when='Opened: December 22, 2026', css=entry.CSS + filled.CSS,
+         status=('Parked', 'd-park'), outcome='Parked by the owner until after the first build. Three drawings kept', decided='', when='Parked: December 22, 2026', css=entry.CSS + filled.CSS,
          body=record([
              ('Where it sits', 'Fifth. It is the same Home as the fourth screen, later on, when a household has entered everything it can.'),
              ('Why it is drawn now', 'The owner asked on December 22, 2026, to see how Home looks with all its data before anything is built.'),
              ('What can be entered', 'A household name, any number of savings and any number of goals. A saving may count toward one goal or none. A goal may have several savings or none. Nothing else is collected in the first version.'),
              ('Close to the current app', 'What to do first, then a row of key figures, then the sections. Only the layout is followed.'),
-             ('Not decided yet', 'This record is open. Three questions wait for the owner, under Open questions.'),
+             ('Parked', 'The owner looked at the first drawing on December 22, 2026, and set this record aside until after the first build. The owner found what it displays too different from the current app. The drawings are kept as they were. Nothing here is approved.'),
+             ('What happens first', 'Sign-in is built, landing on the first-visit Home. That Home is reworked to sit closer to the current app.'),
          ]) + blk('Mockups', filled.mockups(), '3 drawings: wide, phone, and with a note open', True, 'mockups')
          + blk('What this record covers', filled.scope(), 'drawn now, next and later', True, 'scope')
          + blk('What a person can do here', filled.actions(), 'every action, with where it leads', True, 'actions')
          + blk('Measurements', filled.measurements(), '5 measurements', True, 'measurements')
          + blk('Contrast', filled.contrast(), '7 pairings measured', True, 'contrast')
-         + blk('Open questions', filled.questions(), '3 questions for the owner', True, 'questions')
+         + blk('Questions, parked', filled.questions(), '3 questions, set aside with the record', False, 'questions')
          + blk('Data this step uses', dt_fl, '%d items' % n_fl)
-         + blk('How it got here', '<ol><li>Home once set up was approved in its first state: one saving and one goal, or no goal yet.</li><li>Now: the owner asked to see Home with everything entered before building. The full state is drawn, wide and on a phone, with one note open.</li></ol>', '2 versions, oldest first', False)),
+         + blk('How it got here', '<ol><li>Home once set up was approved in its first state: one saving and one goal, or no goal yet.</li><li>The owner asked to see Home with everything entered before building. The full state was drawn, wide and on a phone, with one note open.</li><li>Now: parked by the owner until after the first build. The remaining states are not drawn.</li></ol>', '3 versions, oldest first', False)),
     dict(k='d7', path='process/stages-and-folders.html', group='Process', code='D7', title='Development stages and folders',
          status=('Decided', 'd-done'), outcome='Six stages. Code lives in the framework\'s usual place', decided='December 21, 2026', css='',
          body=record([
@@ -467,7 +468,7 @@ PAGES = [
              ('Why', 'Each stage has one clear point at which it is done. Review stays separate because a different agent does it.'),
              ('Where the code lives', 'In the usual place for the framework (Q6, option a). Decided December 21, 2026. Tools work without special setup, and the numbered folders still show the whole process.'),
              ('What depends on it', 'The numbered folders, the step records in 00_Process, and the check that stops a feature skipping a step.'),
-         ]) + blk('Where the stages come from', '<p style="margin:0">The stages come from how the first app was built (specify, build, check in layers, approve, release, learn), with Design placed first. Only <b>00_Process</b> and <b>01_Design</b> exist so far. A stage folder is created when the first feature reaches it.</p>')
+         ]) + blk('Where the stages come from', '<p style="margin:0">The stages come from how the first app was built (specify, build, check in layers, approve, release, learn), with Design placed first. <b>00_Process</b>, <b>01_Design</b> and <b>02_Specification</b> exist so far. A stage folder is created when the first feature reaches it.</p>')
          + history('d7', [('<li>Now: the six stages', '<li>The six stages'), ('</ol>', '<li>Now: the code lives in the framework\'s usual place, which settles the last open question here.</li></ol>')], grab('d7', QGRID).replace('Where does the app\'s code live?</h3>', 'Where does the app\'s code live? <span class="d-badge d-done">Decided: a</span></h3>'))),
     dict(k='sprints', path='process/sprints.html', group='Process', code='D9', title='Two-week sprints',
          status=('Decided', 'd-done'), outcome='Sprints of 14 days, numbered from 000. Sprint 000 is closed; sprint 001 starts December 22, 2026', decided='December 19, 2026', css='',
@@ -737,7 +738,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Three questions on <a href="screens/5-home-filled.html#questions">Home with everything entered</a>: what is designed before building, the "?" on each tile, and the states a goal shows. The <a href="screens/1-sign-in.html">sign-in</a> specification is approved, and its build is on hold for this design, by the owner's choice.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">How the first-visit <a href="screens/2-home-first-visit.html">Home</a> should change to sit closer to the current app. The <a href="screens/1-sign-in.html">sign-in</a> build may start. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked until after it.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>
@@ -768,7 +769,8 @@ index = '''<!DOCTYPE html>
 <li><b>Build script moved into the repository.</b> The pages are built by a script in the scripts folder, and a check stops a page being edited by hand.</li>
 <li><b>Bare app built and merged.</b> One page in Next.js that passes every check, on December 22, 2026.</li>
 <li><b>Sign-in specification approved.</b> Better Auth chosen, with 33 requirements and 25 tests in words.</li>
-<li><b>Building put on hold for the Home design.</b> The owner asked to see Home with everything entered before anything is built. Its first drawings are ready for review.</li>
+<li><b>Home with everything entered drawn, then parked.</b> The owner asked to see it before building, looked at the first drawing, and set it aside until after the first build.</li>
+<li><b>Sign-in build cleared to start.</b> It lands on the first-visit Home, which is reworked to sit closer to the current app.</li>
 </ol></div></details>
 %s
 </div>

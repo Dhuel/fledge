@@ -88,7 +88,7 @@ Every design decision is recorded with its mockups, the options considered and t
 | [Home on a first visit](https://dhuel.github.io/fledge/01_Design/screens/2-home-first-visit.html) | The setup screen a new person sees, and its three setup steps |
 | [Entering your information](https://dhuel.github.io/fledge/01_Design/screens/3-information-entry.html) | What a household, a saving and a goal need to collect |
 | [Home once set up](https://dhuel.github.io/fledge/01_Design/screens/4-home-set-up.html) | What the Home page shows once savings and goals exist |
-| [Home with everything entered](https://dhuel.github.io/fledge/01_Design/screens/5-home-filled.html) | Home with several savings and goals. Open, with the first drawing ready |
+| [Home with everything entered](https://dhuel.github.io/fledge/01_Design/screens/5-home-filled.html) | Home with several savings and goals. Parked until after the first build |
 | [Development stages and folders](https://dhuel.github.io/fledge/01_Design/process/stages-and-folders.html) | Why the work runs in six stages |
 | [Two-week sprints](https://dhuel.github.io/fledge/01_Design/process/sprints.html) | How the work is planned and reviewed |
 | [License and what stays private](https://dhuel.github.io/fledge/01_Design/process/license.html) | Why the MIT license, what it covers and what it leaves out |
