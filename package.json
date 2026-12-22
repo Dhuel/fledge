@@ -16,9 +16,11 @@
     "stages": "node scripts/stages.mjs status",
     "build:process": "node scripts/build-process-page.mjs",
     "build:readme": "node scripts/readme-status.mjs",
+    "build:design": "python scripts/design/build_site.py",
+    "check:built": "python scripts/design/build_site.py --check",
     "check:readme": "node scripts/readme-status.mjs --check",
     "check:design": "node scripts/check-design.mjs",
-    "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:design && npm test",
+    "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:built && npm run check:design && npm test",
     "hooks": "git config core.hooksPath .githooks"
   }
 }

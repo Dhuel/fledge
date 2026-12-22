@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Name and logo options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.card{background:#fff;border:1px solid #d9e0ea;border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{background:#f1f5f9;border-radius:8px;padding:18px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tile svg{width:84px;height:84px}
+.cap{font-size:12.5px;line-height:1.4;color:#667085;text-align:center}
+.bar{display:flex;align-items:center;gap:10px;border:1px solid #d9e0ea;border-radius:6px;padding:10px 14px;background:#fff}
+.bar svg{width:24px;height:24px;flex:none}
+.wm{font-family:Inter,sans-serif;font-weight:600;font-size:17px;color:#172033}
+.nav{margin-left:auto;display:flex;gap:16px;font-size:13px;color:#667085}
+.fav{display:flex;align-items:center;gap:8px;background:#e2e8f0;border-radius:8px 8px 0 0;padding:8px 12px;font-size:12px;color:#475467;width:max-content}
+.fav svg{width:16px;height:16px}
+.meta{font-size:13px;line-height:1.5;color:#667085;margin:0}
+.name{font-family:Inter,sans-serif;font-weight:600;font-size:40px;line-height:1.1;color:#172033;margin:0}
+.tag{font-size:16px;line-height:1.45;color:#475467;margin:0}
+.pick{font-size:12px;font-weight:600;color:#0f766e;background:#ccfbf1;border-radius:999px;padding:4px 10px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1460px; box-sizing: border-box; padding: 56px; background: #f6f8fb; font-family: Inter, sans-serif; color: #172033; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 900px">
+<h1 style="margin: 0; font-family: Inter, sans-serif; font-weight: 600; font-size: 48px; line-height: 1.1">Four growth names, three marks each</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #475467">Each card shows the name, a one-line promise, three logo ideas, and the first idea at real size in the app header and a browser tab. A mark that fails at 16 pixels is out, however good it looks large.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+
+<div class="card">
+<div style="display: flex; align-items: center; gap: 12px"><h2 class="name">Growth Rings</h2><span class="pick">Suggested</span></div>
+<p class="tag">One ring a year. Money that grows on the record.</p>
+<div class="marks">
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="3.5" role="img" aria-label="Off-center rings"><circle cx="32" cy="32" r="27"/><circle cx="30.5" cy="33.5" r="18.5"/><circle cx="29" cy="35" r="10"/><circle cx="28.5" cy="35.5" r="3" fill="#0f766e" stroke="none"/></svg><span class="cap">A. Trunk slice: rings sit off-center, as in real wood</span></div>
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" role="img" aria-label="Rings forming a G"><path d="M50.4 13.6 A26 26 0 1 0 58 32 H32"/><path d="M43.3 20.7 A16 16 0 1 0 47.5 36"/></svg><span class="cap">B. Rings that read as a G</span></div>
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" role="img" aria-label="Quarter rings rising"><path d="M8 42 A14 14 0 0 1 22 56"/><path d="M8 27 A29 29 0 0 1 37 56"/><path d="M8 12 A44 44 0 0 1 52 56"/><circle cx="9" cy="55" r="3.5" fill="#0f766e" stroke="none"/></svg><span class="cap">C. Quarter slice: each year's arc is wider</span></div>
+</div>
+<div class="bar"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="5" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle cx="30.5" cy="33.5" r="16"/><circle cx="29" cy="35" r="5" fill="#0f766e" stroke="none"/></svg><span class="wm">Growth Rings</span><span class="nav"><span>Spending</span><span>Holdings</span><span>Goal</span></span></div>
+<div class="fav"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="7" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle cx="30" cy="34" r="11"/></svg>Home · Growth Rings</div>
+<p class="meta"><strong>Why:</strong> growth and record-keeping in one picture, and it matches the Goal page's year-by-year view. <strong>Watch for:</strong> two words.</p>
+</div>
+
+<div class="card">
+<h2 class="name">Taproot</h2>
+<p class="tag">Put the deep root down first. Then grow.</p>
+<div class="marks">
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sprout above ground, root below"><path d="M10 30 H54"/><path d="M32 30 V58"/><path d="M32 40 L22 48"/><path d="M32 46 L42 54"/><path d="M32 30 V18"/><path d="M32 20 C32 10 41 6 48 7 C49 15 43 21 32 20 Z" fill="#0f766e"/></svg><span class="cap">A. Small leaf, long root: most of the work is unseen</span></div>
+<div class="tile"><svg viewBox="0 0 64 64" fill="#0f766e" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" role="img" aria-label="Letter T with a root stem"><rect x="12" y="10" width="40" height="7" rx="2" stroke="none"/><path d="M27.5 16 H36.5 L33 58 H31 Z" stroke="none"/><path d="M30 36 L21 44" fill="none"/><path d="M34 42 L42 49" fill="none"/></svg><span class="cap">B. A letter T whose stem tapers into a root</span></div>
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" role="img" aria-label="Round badge with root"><circle cx="32" cy="32" r="27"/><path d="M7 28 H57"/><path d="M32 28 V52"/><path d="M32 36 L24 43"/><path d="M32 41 L40 48"/><path d="M32 28 C32 20 27 15 21 15 C21 22 25 28 32 28 Z" fill="#0f766e"/></svg><span class="cap">C. Round badge: ground line, leaf and root</span></div>
+</div>
+<div class="bar"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M8 30 H56"/><path d="M32 30 V58"/><path d="M32 42 L21 51"/><path d="M32 30 V20"/><path d="M32 22 C32 10 42 5 50 6 C51 16 44 23 32 22 Z" fill="#0f766e"/></svg><span class="wm">Taproot</span><span class="nav"><span>Spending</span><span>Holdings</span><span>Goal</span></span></div>
+<div class="fav"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M8 30 H56"/><path d="M32 30 V58"/><path d="M32 24 C32 10 42 5 52 6 C52 18 44 25 32 24 Z" fill="#0f766e"/></svg>Home · Taproot</div>
+<p class="meta"><strong>Why:</strong> one short word, and it fits the reserve-first order the app follows. <strong>Watch for:</strong> a common word that other companies are likely to use.</p>
+</div>
+
+<div class="card">
+<h2 class="name">Perennial</h2>
+<p class="tag">Comes back every year. So should your plan.</p>
+<div class="marks">
+<div class="tile"><svg viewBox="0 0 64 64" fill="#0f766e" role="img" aria-label="Four petals, one per season"><path d="M32 31 C24 24 24 12 32 5 C40 12 40 24 32 31 Z"/><path d="M33 32 C40 24 52 24 59 32 C52 40 40 40 33 32 Z" opacity="0.7"/><path d="M32 33 C40 40 40 52 32 59 C24 52 24 40 32 33 Z" opacity="0.45"/><path d="M31 32 C24 40 12 40 5 32 C12 24 24 24 31 32 Z" opacity="0.25"/></svg><span class="cap">A. Four petals, one per season, the newest darkest</span></div>
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="4.5" stroke-linecap="round" role="img" aria-label="A yearly loop ending in a leaf"><path d="M45 12.5 A24 24 0 1 0 55.5 27"/><path d="M45 12.5 C50 9 57 10 60 15 C57 21 50 22 45 18 Z" fill="#0f766e" stroke="none"/></svg><span class="cap">B. A year's loop that ends in a new leaf</span></div>
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" role="img" aria-label="Letter P with a leaf bowl"><path d="M22 10 V56"/><path d="M22 12 C40 6 52 16 47 28 C40 38 30 37 22 34 Z" fill="#0f766e" stroke="none"/></svg><span class="cap">C. A letter P whose bowl is a leaf</span></div>
+</div>
+<div class="bar"><svg viewBox="0 0 64 64" fill="#0f766e" aria-hidden="true"><path d="M32 31 C24 24 24 12 32 5 C40 12 40 24 32 31 Z"/><path d="M33 32 C40 24 52 24 59 32 C52 40 40 40 33 32 Z" opacity="0.7"/><path d="M32 33 C40 40 40 52 32 59 C24 52 24 40 32 33 Z" opacity="0.45"/><path d="M31 32 C24 40 12 40 5 32 C12 24 24 24 31 32 Z" opacity="0.25"/></svg><span class="wm">Perennial</span><span class="nav"><span>Spending</span><span>Holdings</span><span>Goal</span></span></div>
+<div class="fav"><svg viewBox="0 0 64 64" fill="#0f766e" aria-hidden="true"><path d="M32 31 C22 24 22 12 32 3 C42 12 42 24 32 31 Z"/><path d="M33 32 C40 22 52 22 61 32 C52 42 40 42 33 32 Z" opacity="0.7"/><path d="M32 33 C42 40 42 52 32 61 C22 52 22 40 32 33 Z" opacity="0.45"/><path d="M31 32 C24 42 12 42 3 32 C12 22 24 22 31 32 Z" opacity="0.3"/></svg>Home · Perennial</div>
+<p class="meta"><strong>Why:</strong> patient, long-term, friendly. <strong>Watch for:</strong> a common word, and finance firms are likely to use it already.</p>
+</div>
+
+<div class="card">
+<h2 class="name">Tilth</h2>
+<p class="tag">Well-worked ground. Growth follows the upkeep.</p>
+<div class="marks">
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" role="img" aria-label="Furrows with a sprout"><path d="M8 40 Q32 30 56 40"/><path d="M8 48 Q32 38 56 48"/><path d="M8 56 Q32 46 56 56"/><path d="M32 34 V20"/><path d="M32 22 C32 13 39 9 46 10 C46 18 41 23 32 22 Z" fill="#0f766e"/><path d="M32 26 C32 19 26 15 20 16 C20 22 24 27 32 26 Z" fill="#0f766e"/></svg><span class="cap">A. Furrows with one sprout</span></div>
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" role="img" aria-label="Lowercase t as a sprout"><path d="M30 10 V44 Q30 55 42 55"/><path d="M30 26 C24 18 15 19 11 24 C15 31 24 32 30 26 Z" fill="#0f766e" stroke="none"/><path d="M30 22 C36 14 45 15 49 20 C45 27 36 28 30 22 Z" fill="#0f766e" stroke="none"/></svg><span class="cap">B. A small t whose crossbar is two leaves</span></div>
+<div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" role="img" aria-label="Square plot with rows"><rect x="6" y="6" width="52" height="52" rx="10"/><path d="M16 46 L34 16"/><path d="M28 48 L46 18"/><path d="M40 50 L50 33"/><circle cx="19" cy="20" r="3.5" fill="#0f766e" stroke="none"/></svg><span class="cap">C. A garden plot seen from above, one seed</span></div>
+</div>
+<div class="bar"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M6 44 Q32 32 58 44"/><path d="M6 56 Q32 44 58 56"/><path d="M32 36 V22"/><path d="M32 24 C32 12 41 7 50 8 C50 18 44 25 32 24 Z" fill="#0f766e"/></svg><span class="wm">Tilth</span><span class="nav"><span>Spending</span><span>Holdings</span><span>Goal</span></span></div>
+<div class="fav"><svg viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M6 52 Q32 38 58 52"/><path d="M32 40 C32 20 44 8 56 8 C56 26 48 40 32 40 Z" fill="#0f766e"/></svg>Home · Tilth</div>
+<p class="meta"><strong>Why:</strong> short, unusual and easy to own. <strong>Watch for:</strong> most people will need the word explained.</p>
+</div>
+
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; border-top: 1px solid #d9e0ea; padding-top: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 420px"><h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 20px">Shared look for all four</h2><p class="meta">The current app's colors and Inter type, unchanged.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: #475467">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="width: 96px; height: 56px; border-radius: 10px; background: #24324a"></span>Navy<br>#24324a</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="width: 96px; height: 56px; border-radius: 10px; background: #0f766e"></span>Teal<br>#0f766e</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="width: 96px; height: 56px; border-radius: 10px; background: #99d5cf"></span>Light teal<br>#99d5cf</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="width: 96px; height: 56px; border-radius: 10px; background: #f6f8fb; border: 1px solid #d9e0ea; box-sizing: border-box"></span>Canvas<br>#f6f8fb</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="width: 96px; height: 56px; border-radius: 10px; background: #172033"></span>Ink<br>#172033</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="width: 96px; height: 56px; border-radius: 10px; background: #b45309"></span>Needs a look<br>#b45309</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1460}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

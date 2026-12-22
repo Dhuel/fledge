@@ -13,6 +13,8 @@ Design is the first stage. Nothing is built until its design is agreed here.
 | [`process/`](process/) | Records for the development stages, the sprints and how design work is done. |
 | [`design.css`](design.css) | The styles the hub and every record share. |
 
+The pages are built by [`scripts/design/build_site.py`](../scripts/design/build_site.py) from the records in [`00_Process`](../00_Process/) and the sources beside the script. They are never edited by hand. Rebuild them with `npm run build:design`.
+
 Each record holds the mockups, the options considered, the decision and its reason, what depends on it, and how it changed along the way. A later change of mind starts from that record.
 
 ## What "ready" means

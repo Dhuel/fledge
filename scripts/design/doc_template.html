@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fledge design hub</title>
+<meta name="claude:search" content="One working document for the public app's UI and UX decisions. It lists each open decision with its options and a suggested answer, shows every name, logo mark and color option side by side, and holds the home page and sign-in mockups with made-up data. Sections collapse as decisions are made and each keeps its own history of changes. Also called a design decision log or mockup review page.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#172033;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:20px}
+.d-wrap{max-width:1360px;margin:0 auto;padding:24px 16px 64px}
+.d-wrap a{color:#0f766e;font-weight:600}
+h1{margin:0;font-size:30px;line-height:36px;font-weight:600}
+.d-muted{color:#667085;font-weight:400;font-size:14px}
+.d-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid #d9e0ea;padding-bottom:16px;margin-bottom:16px}
+.d-btnrow{display:flex;gap:8px}
+.d-b{min-height:44px;border:1px solid #d9e0ea;border-radius:6px;background:#fff;color:#172033;font:inherit;font-weight:600;padding:0 12px;cursor:pointer}
+.d-b:focus-visible,summary:focus-visible,.d-wrap a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.d-badge{display:inline-flex;align-items:center;min-height:24px;border:1px solid;border-radius:6px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.d-open{border-color:rgba(180,83,9,.35);background:rgba(180,83,9,.1);color:#b45309}
+.d-done{border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.1);color:#15803d}
+.d-info{border-color:rgba(37,99,235,.35);background:rgba(37,99,235,.1);color:#2563eb}
+.d-park{border-color:#d9e0ea;background:#fff;color:#475467}
+.d-tablebox{overflow-x:auto;border:1px solid #d9e0ea;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid #d9e0ea}
+th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#667085;font-weight:600}
+.d-sec{border:1px solid #d9e0ea;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:16px}
+.d-sec>summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px;cursor:pointer;list-style:none;min-height:44px}
+.d-sec>summary::-webkit-details-marker{display:none}
+.d-sec>summary::after{content:"Show";margin-left:auto;font-size:12px;font-weight:600;color:#667085}
+.d-sec[open]>summary::after{content:"Hide"}
+.d-sec>summary h2{margin:0;font-size:18px;line-height:28px;font-weight:600}
+.d-body{border-top:1px solid #d9e0ea;padding:16px;display:flex;flex-direction:column;gap:16px}
+.d-num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:24px;border-radius:6px;background:#24324a;color:#fff;font-size:12px;font-weight:600;padding:0 6px}
+.d-ask{border:1px solid rgba(15,118,110,.2);background:rgba(15,118,110,.05);border-radius:8px;padding:12px 16px}
+.d-ask p{margin:0 0 4px}
+.d-ask p:last-child{margin:0}
+.d-eyebrow{font-size:12px;line-height:16px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:#0f766e}
+.d-h3{margin:8px 0 0;font-size:16px;line-height:24px;font-weight:600}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.d-card{border:1px solid #d9e0ea;border-radius:8px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.d-cardhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.d-cardhead h4{margin:0;font-size:24px;line-height:30px;font-weight:600}
+.d-tag{margin:0;color:#475467}
+.d-marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.d-tile{background:#f1f5f9;border-radius:8px;padding:10px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:14px;color:#667085;text-align:center}
+.d-tile svg{width:56px;height:56px}
+.d-tile b{color:#172033;font-weight:600}
+.d-chosen{outline:2px solid #15803d;background:#ecfdf5}
+.d-lock{display:flex;align-items:center;gap:12px;margin-top:auto}
+.d-bt{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;background:#24324a}
+.d-bt svg{width:24px;height:24px}
+.d-wm{font-size:14px;font-weight:600}
+.d-note{margin:0;font-size:12px;line-height:16px;color:#b45309}
+.d-n-ok{color:#15803d}
+.d-n-used,.d-n-out{color:#b42318}
+.d-risk{border-color:rgba(180,35,24,.35);background:rgba(180,35,24,.1);color:#b42318}
+.d-pal{border:1px solid #d9e0ea;border-radius:8px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.d-pal h3{margin:0;font-size:16px;line-height:24px;font-weight:600;display:flex;align-items:center;gap:8px}
+.d-btn{display:inline-flex;align-items:center;min-height:36px;border-radius:6px;padding:0 12px;font-size:14px;font-weight:600;color:#fff}
+.d-sws{display:flex;gap:6px}
+.d-sws span{flex:1;height:28px;border-radius:6px}
+.d-bars{display:flex;align-items:flex-end;gap:4px;height:36px;margin-left:auto}
+.d-bars span{width:10px;border-radius:2px 2px 0 0}
+.d-frame{border:1px solid #d9e0ea;border-radius:8px;overflow:hidden;background:#f6f8fb}
+.d-frame a{pointer-events:none}
+.d-strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.d-strip .d-frame{flex:none}
+.d-pt{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#b45309;color:#fff;font-size:11px;line-height:1;font-weight:600;letter-spacing:0;vertical-align:middle;margin-left:4px;flex:none}
+.d-points{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.d-points li{display:flex;gap:8px;align-items:flex-start}
+.d-points .d-pt{margin:0}
+.d-q{border:1px solid #d9e0ea;border-radius:8px;padding:12px}
+.d-q h4{margin:0 0 6px;font-size:14px;line-height:20px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.d-q ul{margin:0;padding-left:18px}
+.d-q p{margin:6px 0 0}
+.d-iter{border:1px dashed #d9e0ea;border-radius:8px;background:#f8fafc}
+.d-iter>summary{padding:10px 12px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.d-iter ol{margin:0;padding:0 12px 12px 32px}
+.d-iter li{margin-top:6px}
+.d-iter q{color:#475467}
+.d-cycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.d-cycle li{border:1px solid #d9e0ea;border-radius:8px;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.d-cycle li.d-here{border-color:#0f766e;box-shadow:0 0 0 1px #0f766e}
+.d-cycle b{font-size:14px;font-weight:600}
+.d-cycle span{font-size:12px;line-height:16px;color:#667085}
+.d-yes{color:#15803d;font-weight:600}
+.d-no{color:#b45309;font-weight:600}
+.d-na{color:#667085}
+.d-data{margin:0}
+.d-data caption{text-align:left;font-weight:600;padding:0 0 6px;color:#172033}
+{{MOCK_CSS}}
+</style>
+</head>
+<body>
+<div class="d-wrap">
+
+<div class="d-top">
+<div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">Every design, option and decision in one place. Last changed December 19, 2026. All data is made up.</p><p style="margin:4px 0 0"><a href="../00_Process/index.html">Process: where every feature stands</a></p></div>
+<div class="d-btnrow"><button class="d-b" type="button" id="open-all">Open all</button><button class="d-b" type="button" id="close-all">Close all</button></div>
+</div>
+
+<h2 style="margin:0 0 4px;font-size:18px;line-height:28px;font-weight:600">Where this sits in the development cycle <span class="d-badge d-done">Confirmed</span></h2>
+<p class="d-muted" style="margin:0 0 8px">Each stage has a numbered folder. A feature moves on only when its stage is confirmed. Design is first, so this document tracks what every feature still needs before it can leave.</p>
+<ol class="d-cycle">
+<li class="d-here"><b>01 Design</b><span>Mockups, options, decisions.</span><span><b>Done when:</b> all six steps below are marked complete.</span><span class="d-badge d-info" style="align-self:flex-start">We are here</span></li>
+<li><b>02 Specification</b><span>Requirements, acceptance tests in words, permission rules, data model.</span><span><b>Done when:</b> the owner approves the specification.</span></li>
+<li><b>03 Build</b><span>Tests first, then the code that passes them.</span><span><b>Done when:</b> tests and automated checks pass.</span></li>
+<li><b>04 Review</b><span>A second agent reviews; the built screen is held against the numbered mockup.</span><span><b>Done when:</b> the owner approves it.</span></li>
+<li><b>05 Release</b><span>Release notes and the release checklist.</span><span><b>Done when:</b> it is live and watched.</span></li>
+<li><b>06 Learn</b><span>What went wrong or well, fed back into Design.</span><span><b>Done when:</b> the lesson is written down.</span></li>
+</ol>
+
+<div class="d-tablebox"><table>
+<thead><tr><th>No.</th><th>Decision</th><th>Status</th><th>Suggested answer</th><th>Decided</th></tr></thead>
+<tbody>
+<tr><td><span class="d-num">D1</span></td><td><a href="#d1">Name</a></td><td><span class="d-badge d-done">Decided</span></td><td>Fledge (N3)</td><td>Fledge, December 19, 2026</td></tr>
+<tr><td><span class="d-num">D2</span></td><td><a href="#d1">Logo mark</a></td><td><span class="d-badge d-done">Decided</span></td><td>The feather (N3A)</td><td>Egg in the nest (N3B), December 19, 2026. Not the suggestion</td></tr>
+<tr><td><span class="d-num">D3</span></td><td><a href="#d3">Colors</a></td><td><span class="d-badge d-open">Open</span></td><td>C1, navy and teal</td><td>Not yet</td></tr>
+<tr><td><span class="d-num">D6</span></td><td><a href="#d6">1. Sign-in screens</a></td><td><span class="d-badge d-open">Draft, first in order</span></td><td>None yet</td><td>Not yet</td></tr>
+<tr><td><span class="d-num">D4</span></td><td><a href="#d4">2. Home on a first visit: setup</a></td><td><span class="d-badge d-open">Open, 4 questions</span></td><td>See Q1 to Q4</td><td>Not yet</td></tr>
+<tr><td><span class="d-num">D8</span></td><td><a href="#d8">3. Entering your information</a></td><td><span class="d-badge d-open">Not drawn yet</span></td><td>None yet</td><td>Not yet</td></tr>
+<tr><td><span class="d-num">D5</span></td><td><a href="#d5">4. Home once set up</a></td><td><span class="d-badge d-park">Draft for later</span></td><td>None yet</td><td>Not yet</td></tr>
+<tr><td><span class="d-num">D7</span></td><td><a href="#d7">Development stages and folders</a></td><td><span class="d-badge d-open">1 of 2 decided</span></td><td>Six stages; code stays in the usual place</td><td>Six stages confirmed, December 19, 2026. Where code lives: not yet</td></tr>
+</tbody></table></div>
+
+<h2 style="margin:16px 0 4px;font-size:18px;line-height:28px;font-weight:600">Stage gate: what each feature still needs</h2>
+<p class="d-muted" style="margin:0 0 8px">A feature moves to the next stage only when every step is marked complete. This table is drawn from the recorded steps in <b>00_Process/features.json</b>, and a check refuses any commit that skips one. The four screens are numbered in the order a person meets them, and each follows the one before it through every stage.</p>
+<div class="d-tablebox"><table>
+<thead><tr><th>Feature</th><th>Stage</th><th>Mockup agreed</th><th>Questions answered</th><th>Standards listed</th><th>Who may see and change it</th><th>How data is stored</th><th>Owner approves</th><th>Can move on</th></tr></thead>
+<tbody>
+{{SIGNOFF}}
+</tbody></table></div>
+<p class="d-muted" style="margin:8px 0 0">How this page works: every option stays on this one page. Each section shows the current version first, then how it got there. When a decision is made, the answer goes in the table and the section heading, and the section is closed.</p>
+
+<details class="d-sec" id="d1">
+<summary><span class="d-num">D1</span><span class="d-num">D2</span><h2>Name and logo mark</h2><span class="d-badge d-done">Decided</span><span class="d-muted">Fledge, egg in the nest (N3B)</span></summary>
+<div class="d-body">
+<div class="d-ask"><p class="d-eyebrow">Decided December 19, 2026</p><p><b>Fledge, with the egg in the nest (N3B).</b></p><p>Still to do before anything public carries the name: a trademark search. Only a web search for same-named finance products has been done.</p></div>
+{{NAMES}}
+<details class="d-iter"><summary>How this section got here (10 versions)</summary><ol>
+<li>Four names as a text list: Workings, Tieout, Sumhearth, Steadtally. Feedback: try something about growth.</li>
+<li>Four growth names as a text list. Feedback: the name is part of the design, so show each name with possible logos.</li>
+<li>Round 1: Growth Rings, Taproot, Perennial, Tilth, three marks each, in a green look. Feedback: none of these felt right; show more options, and drop the web address notes.</li>
+<li>Round 2: Sprig, Fledge, Tendril, Acre, Accrue, Nestwise, two marks each. Accrue, Nestwise and Fledge became the top picks. The brief widened from plants to growth in money and to saving.</li>
+<li>Round 3: all names on one board, with six savings and money names that had one mark each. Feedback: the new names need three marks too.</li>
+<li>Round 4: three marks for each new name, on its own board. Feedback: everything must be on one page to compare.</li>
+<li>One grid of all 16 names, coded N1 to N16, marks coded A to C. Sprig, Tendril and Acre still have two marks. Accrue and Nestwise were found to be in use, so every other name was searched too.</li>
+<li>Every name grouped by what the search found. Eight more were already used in finance, and all ten were ruled out.</li>
+<li>Six names in play, ten ruled out. The choice: N3B.</li>
+<li>Now: decided. Fledge, with the egg in the nest. The mark is applied to every mockup on this page.</li>
+</ol></details>
+</div>
+</details>
+
+<details class="d-sec" open id="d3">
+<summary><span class="d-num">D3</span><h2>Colors</h2><span class="d-badge d-open">Open</span><span class="d-muted">6 options</span></summary>
+<div class="d-body">
+<div class="d-ask"><p class="d-eyebrow">Question</p><p><b>Which color pair?</b> Each option shows the brand tile, a small chart, a button, a link and its four colors. Shown with the chosen name and mark.</p><p><b>Suggested answer:</b> C1. It is the current app's look, so no screen needs recoloring. Pick another if the public app should look different from the private one.</p></div>
+{{PALETTES}}
+<details class="d-iter"><summary>How this section got here (3 versions)</summary><ol>
+<li>A new green look with a different heading font, drawn without checking the existing app. Feedback: it does not match the current app at all.</li>
+<li>The current app's navy, teal and Inter type, read from its code.</li>
+<li>Now: six pairs to choose from, after a request for different color combinations.</li>
+</ol></details>
+</div>
+</details>
+
+<details class="d-sec" open id="d6">
+<summary><span class="d-num">D6</span><h2>1. Sign-in screens</h2><span class="d-badge d-open">Draft, first in order</span><span class="d-muted">a person signs in before they see Home</span></summary>
+<div class="d-body">
+<p style="margin:0">Sign-in comes first, because nobody reaches Home without it. Five drafts exist: sign in, second step, accept an invitation, recover access, page refused. None is agreed yet.</p>
+{{DATA:sign-in}}
+{{SIGNIN}}
+{{SMALL}}
+<details class="d-iter"><summary>How this section got here (4 versions)</summary><ol>
+<li>A split sign-in page with a headline, a paragraph and three bullet points. Feedback: too much text for everyday users.</li>
+<li>Text cut on all five screens.</li>
+<li>Redrawn as a plain card in the current app's look. Then set aside while the first Home was drawn.</li>
+<li>Now: brought back and placed first in the order. Sign-in must be settled before Home, and the data each screen uses is listed.</li>
+</ol></details>
+</div>
+</details>
+
+<details class="d-sec" open id="d4">
+<summary><span class="d-num">D4</span><h2>2. Home on a first visit: setup</h2><span class="d-badge d-open">Open, 4 questions</span></summary>
+<div class="d-body">
+<ul class="d-points">
+<li><span class="d-pt">1</span><span>A setup list takes the place of "Do now" until something is saved.</span></li>
+<li><span class="d-pt">2</span><span>One step is marked as next and has the only filled button.</span></li>
+<li><span class="d-pt">3</span><span>Menu items carry "Set up" until their step is done.</span></li>
+<li><span class="d-pt">4</span><span>Sample data is one click away.</span></li>
+<li><span class="d-pt">5</span><span>Empty sections show no figures, so nothing reads as a real $0.00.</span></li>
+</ul>
+{{HOME_NEW}}
+<div class="d-grid">
+<div class="d-q"><h4><span class="d-num">Q1</span>Where are household details asked?</h4><ul><li><b>a.</b> At sign-up. Home starts at "1 of 4 done", as drawn.</li><li><b>b.</b> As step 1 on Home. Sign-up is shorter and Home starts at 0 of 4.</li></ul><p><b>Suggested:</b> b. The person reaches the app sooner.</p></div>
+<div class="d-q"><h4><span class="d-num">Q2</span>How do accounts and holdings get in?</h4><ul><li><b>a.</b> Typed in.</li><li><b>b.</b> File upload.</li><li><b>c.</b> Both.</li></ul><p><b>Suggested:</b> a first, b later. Typing needs no file formats. No broker connection in version 1 either way.</p></div>
+<div class="d-q"><h4><span class="d-num">Q3</span>What order are the steps in?</h4><ul><li><b>a.</b> Accounts, goal, spending, as drawn. Quickest first result.</li><li><b>b.</b> Spending, accounts, goal. Matches a monthly routine that starts with cash.</li></ul><p><b>Suggested:</b> a, with no step locked, so b is still possible for anyone who prefers it.</p></div>
+<div class="d-q"><h4><span class="d-num">Q4</span>When does a page open?</h4><ul><li><b>a.</b> As soon as its own step is done, as drawn.</li><li><b>b.</b> Only after all four steps.</li></ul><p><b>Suggested:</b> a.</p></div>
+</div>
+{{DATA:home-first-visit}}
+<details class="d-iter"><summary>How this section got here (4 versions)</summary><ol>
+<li>A filled-in Home with a top menu, a new look and explainer text. Feedback: too much text.</li>
+<li>The same Home with the text cut.</li>
+<li>Redrawn on the current app's layout: side menu, Do now, Coming up, First actions. It still assumed a household with years of records.</li>
+<li>Now: a first-visit Home. Feedback: Home must start the way a new person sees it, so setup comes first. The steps follow an earlier plan for new users and the four pages chosen for the first public version.</li>
+</ol></details>
+</div>
+</details>
+
+<details class="d-sec" open id="d8">
+<summary><span class="d-num">D8</span><h2>3. Entering your information</h2><span class="d-badge d-open">Not drawn yet</span><span class="d-muted">the screens behind the four setup steps</span></summary>
+<div class="d-body">
+<p style="margin:0">Each setup step on the first-visit Home opens a screen where the person enters their information. These screens are not drawn yet. The list below is what they would need to collect, taken from what the later Home shows.</p>
+{{DATA:information-entry}}
+<details class="d-iter"><summary>How this section got here (1 version)</summary><ol>
+<li>Now: added as its own step between the first-visit Home and the filled-in Home.</li>
+</ol></details>
+</div>
+</details>
+
+<details class="d-sec" id="d5">
+<summary><span class="d-num">D5</span><h2>4. Home once set up</h2><span class="d-badge d-park">Draft for later</span><span class="d-muted">what the first-visit Home becomes</span></summary>
+<div class="d-body">
+<p style="margin:0">Where the first three steps lead. Nothing to decide here until they are settled. Every figure is made up and the parts add up to the totals.</p>
+{{DATA:home-set-up}}
+{{HOME}}
+</div>
+</details>
+
+<details class="d-sec" open id="d7">
+<summary><span class="d-num">D7</span><h2>Development stages and folders</h2><span class="d-badge d-open">1 of 2 decided</span><span class="d-muted">six stages confirmed; where code lives is open</span></summary>
+<div class="d-body">
+<p style="margin:0">The six stages at the top of this page come from how the first app was built (specify, build, check in layers, approve, release, learn), with Design placed first. Only <b>00_Process</b> and <b>01_Design</b> exist so far. A stage folder is created when the first feature reaches it.</p>
+<div class="d-grid">
+<div class="d-q"><h4><span class="d-num">Q5</span>Are these the right stages? <span class="d-badge d-done">Decided: a</span></h4><ul><li><b>a.</b> Six stages as shown: Design, Specification, Build, Review, Release, Learn.</li><li><b>b.</b> Fewer: fold Review into Build, and Learn into Release.</li><li><b>c.</b> Different names or order.</li></ul><p><b>Suggested:</b> a. Each stage has one clear "done when", and Review stays separate because a different agent does it.</p></div>
+<div class="d-q"><h4><span class="d-num">Q6</span>Where does the app's code live?</h4><ul><li><b>a.</b> In the usual place for the framework. The numbered folders hold each stage's records for a feature.</li><li><b>b.</b> Inside <b>03_Build</b>. Everything is under a stage folder, but hosting and tools need extra setup to find it.</li></ul><p><b>Suggested:</b> a. Tools work without special setup, and the numbered folders still show the whole process.</p></div>
+</div>
+<details class="d-iter"><summary>How this section got here (2 versions)</summary><ol>
+<li>First draft. Design is the first stage and has the first folder. One stage leads into the next once its needed parts are confirmed.</li>
+<li>Now: the six stages are confirmed, and each one has steps that must be marked complete before a feature moves on. The steps are recorded per feature and a check enforces them.</li>
+</ol></details>
+</div>
+</details>
+
+<details class="d-sec" id="process">
+<summary><h2>How we are working</h2><span class="d-muted">rules for this document</span></summary>
+<div class="d-body">
+<ul style="margin:0;padding-left:18px">
+<li>One document. New options are added to their section here, never as a separate page.</li>
+<li>Each question comes with its options, what each changes, and a suggested answer.</li>
+<li>Screens start from the current app and use as little text as they can.</li>
+<li>Nothing is removed. Earlier versions are listed under each section; the drawings for versions before this page are in the project's history.</li>
+<li>Nothing is built until its decision is recorded here.</li>
+<li>Design first. Each item is settled as a mockup. Before it is built, it also lists the standards it must meet, who may see and change it, and how its data is stored.</li>
+</ul>
+<details class="d-iter"><summary>How this document got here (3 versions)</summary><ol>
+<li>A design board that gained a new frame every round, plus separate copies of each screen. Feedback: options spread over many pages cannot be compared; use one document that tracks the decisions.</li>
+<li>This page. Each section now carries the improvements and decisions that led to its current version.</li>
+<li>Now: design first, with closer attention per feature to standards, permissions and data storage than the first app had. Those per-feature notes are not written yet.</li>
+</ol></details>
+</div>
+</details>
+
+</div>
+<script>
+(function () {
+  var secs = document.querySelectorAll('details.d-sec');
+  function setAll(open) { secs.forEach(function (d) { d.open = open; }); }
+  document.getElementById('open-all').addEventListener('click', function () { setAll(true); });
+  document.getElementById('close-all').addEventListener('click', function () { setAll(false); });
+  function openTarget() {
+    var el = location.hash && document.querySelector(location.hash);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  addEventListener('hashchange', openTarget);
+  openTarget();
+})();
+</script>
+</body>
+</html>

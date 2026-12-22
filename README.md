@@ -104,6 +104,7 @@ The pages are rebuilt from [`01_Design`](01_Design/) and [`00_Process`](00_Proce
 | A stage gate that stops a feature moving on with steps still open | `scripts/stages.mjs`, [`00_Process`](00_Process/) |
 | Wording checked for clarity before every commit | `scripts/check-text.mjs`, [the writing checklist](docs/WRITING.md) |
 | A README status table built from the records, and checked before every commit | `scripts/readme-status.mjs` |
+| Design pages built by a script, and checked against it before every commit | `scripts/design/`, [`01_Design`](01_Design/) |
 | Design pages checked for described drawings and correct contrast figures | `scripts/check-design.mjs`, [the design standards](https://dhuel.github.io/fledge/01_Design/process/working-rules.html#standards) |
 | Issue forms and a pull request checklist | `.github/` |
 | Automatic dependency updates | `.github/dependabot.yml` |

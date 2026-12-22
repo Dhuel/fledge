@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home, first visit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0f766e}a:hover{color:#0b5a54}
+a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.grp{margin:0;padding:0 12px;font-size:12px;line-height:16px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:#667085}
+.nav{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:6px;font-size:14px;font-weight:600;color:#667085;text-decoration:none}
+.nav svg{width:16px;height:16px;flex:none}
+.nav.on{background:#f1f5f9;color:#172033}
+.pill{margin-left:auto;border:1px solid #cbd5e1;background:#f1f5f9;color:#1e293b;border-radius:6px;padding:2px 6px;font-size:11px;line-height:16px;font-weight:600}
+.badge{display:inline-flex;align-items:center;min-height:24px;box-sizing:border-box;border:1px solid;border-radius:6px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.b-good{border-color:rgba(21,128,61,.35);background:rgba(21,128,61,.1);color:#15803d}
+.b-info{border-color:rgba(37,99,235,.35);background:rgba(37,99,235,.1);color:#2563eb}
+.b-neutral{border-color:#d9e0ea;background:#fff;color:#172033}
+.h2{margin:0;font-size:16px;line-height:24px;font-weight:600;color:#172033}
+.item{border:1px solid #d9e0ea;border-radius:6px;background:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.item p{margin:0}
+.t{font-size:14px;line-height:20px;font-weight:600}
+.fine{font-size:12px;line-height:20px;color:#667085}
+.act{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:1px solid #d9e0ea;border-radius:6px;background:#fff;padding:8px 12px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;color:#172033}
+.act.pri{border-color:#0f766e;background:#0f766e;color:#fff}
+.sec{border:1px solid #d9e0ea;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.empty{border:1px dashed #d9e0ea;border-radius:6px;background:#f6f8fb;padding:24px 12px;font-size:14px;line-height:20px;color:#667085;display:flex;align-items:center;gap:12px}
+.empty svg{width:20px;height:20px;flex:none}
+</style>
+</helmet>
+<div style="min-height: 900px; display: flex; flex-wrap: wrap; align-items: stretch; background: #f6f8fb; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033">
+
+<div style="flex: 1 0 256px; max-width: 100%; box-sizing: border-box; background: #ffffff; border-right: 1px solid #d9e0ea; padding: 20px 16px; display: flex; flex-direction: column; gap: 24px">
+<a href="HomeNew.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><span style="width: 40px; height: 40px; border-radius: 8px; background: #24324a; display: flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true" style="width: 24px; height: 24px"><rect x="8" y="38" width="13" height="20" rx="3" opacity="0.55"/><rect x="26" y="26" width="13" height="32" rx="3" opacity="0.8"/><rect x="44" y="10" width="13" height="48" rx="3"/></svg></span><span style="display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #172033">Accrue</span><span style="font-size: 12px; line-height: 16px; color: #667085">Savings and goals</span></span></a>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 4px">
+<p class="grp">Start</p>
+<a class="nav on" href="HomeNew.dc.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 3 L21 11 V21 H15 V14 H9 V21 H3 Z"/></svg>Home</a>
+<p class="grp" style="border-top: 1px solid #d9e0ea; padding-top: 16px; margin-top: 16px">Money</p>
+<a class="nav" href="#s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4 H21 V20 H3 Z M3 10 H21 M3 15 H21 M9 4 V20"/></svg>Savings<span class="pill">Set up</span></a>
+<a class="nav" href="#s3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Goals<span class="pill">Set up</span></a>
+<p class="grp" style="border-top: 1px solid #d9e0ea; padding-top: 16px; margin-top: 16px">Support</p>
+<a class="nav" href="#settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2 V5 M12 19 V22 M2 12 H5 M19 12 H22 M5 5 L7 7 M17 17 L19 19 M19 5 L17 7 M7 17 L5 19"/></svg>Settings</a>
+</nav>
+</div>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div style="background: rgba(255,255,255,.95); border-bottom: 1px solid #d9e0ea; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; font-size: 14px; font-weight: 600"><span><span style="border: 1px dashed #94a3b8; border-radius: 4px; padding: 0 6px; color: #475467; font-weight: 500; white-space: nowrap">name from Google</span></span><a class="act" href="SignIn.dc.html" style="padding: 4px 12px">Sign out</a></div>
+<div style="padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="border-bottom: 1px solid #d9e0ea; padding-bottom: 16px"><h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 600">Welcome, <span style="border: 1px dashed #94a3b8; border-radius: 4px; padding: 0 6px; color: #475467; font-weight: 500; white-space: nowrap">first name</span></h1><p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #667085">Three steps. Each one switches on a page.</p></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600">Set up</h2><span class="badge b-info">0 of 3 done</span></div>
+<div role="img" aria-label="Setup progress: 0 of 3 steps done" style="display: flex; gap: 4px; height: 8px"><span style="flex: 1; border-radius: 4px; background: #d9e0ea"></span><span style="flex: 1; border-radius: 4px; background: #d9e0ea"></span><span style="flex: 1; border-radius: 4px; background: #d9e0ea"></span></div>
+
+<div class="item" id="s1" style="border-color: #0f766e; box-shadow: 0 0 0 1px #0f766e"><div style="flex: 1 1 260px; min-width: 0"><p class="t">1. Name your household</p><p class="fine">Shown at the top of every page.</p></div><span class="badge b-info">Next</span><a class="act pri" href="#s1" style="flex: 0 1 224px">Name your household</a></div>
+
+<div class="item" id="s2"><div style="flex: 1 1 260px; min-width: 0"><p class="t">2. Add your first saving</p><p class="fine">A name and an amount. Switches on Savings.</p></div><a class="act" href="#s2" style="flex: 0 1 224px">Add a saving</a></div>
+
+<div class="item" id="s3"><div style="flex: 1 1 260px; min-width: 0"><p class="t">3. Set your first goal</p><p class="fine">A name, a target and a date. Switches on Goals.</p></div><a class="act" href="#s3" style="flex: 0 1 224px">Set a goal</a></div>
+</div>
+
+<div class="sec" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><h2 class="h2">Total saved</h2><span class="badge b-neutral">Waiting on step 2</span></div>
+<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="#667085" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20 V12 M10 20 V8 M16 20 V14 M22 20 H2"/></svg>Nothing to show yet. No figure appears here until it comes from your own records.</div>
+</div>
+
+<div class="sec" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><h2 class="h2">Goals</h2><span class="badge b-neutral">Waiting on step 3</span></div>
+<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 L10 17 L19 7"/></svg>Each goal and how far along it is appear here.</div>
+</div>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accept an invitation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0f766e}a:hover{color:#24324a}
+a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 480px; height: 660px; box-sizing: border-box; padding: 40px; background: #f6f8fb; font-family: Inter, sans-serif; color: #172033; display: flex; flex-direction: column; gap: 24px"><div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 8px; background: #24324a; display: flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="5" aria-hidden="true" style="width: 22px; height: 22px"><circle cx="32" cy="32" r="27"/><circle cx="30.5" cy="33.5" r="16"/><circle cx="29" cy="35" r="5" fill="#ffffff" stroke="none"/></svg></span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #172033">Growth Rings</span></div><div style="background: #ffffff; border: 1px solid #d9e0ea; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.05); padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-family: Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 32px">Welcome to <span style="border: 1px dashed #94a3b8; border-radius: 4px; padding: 0 6px; color: #475467; font-weight: 500; white-space: nowrap">household name</span></h1><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #667085">Signed in as <span style="border: 1px dashed #94a3b8; border-radius: 4px; padding: 0 6px; color: #475467; font-weight: 500; white-space: nowrap">name from Google</span></p></div>
+<div style="background: #f1f5f9; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 600">In this household you can</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4; color: #475467">
+<li style="display: flex; gap: 8px"><svg viewBox="0 0 20 20" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M4 10.5 L8 14.5 L16 5.5"/></svg>See its savings and goals</li>
+<li style="display: flex; gap: 8px"><svg viewBox="0 0 20 20" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M4 10.5 L8 14.5 L16 5.5"/></svg>Add and change savings and goals</li>
+<li style="display: flex; gap: 8px"><svg viewBox="0 0 20 20" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M4 10.5 L8 14.5 L16 5.5"/></svg>Every change is recorded with your name and the date</li>
+</ul>
+</div>
+<a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 6px; background: #0f766e; color: #ffffff; font-weight: 600; font-size: 14px; text-decoration: none">Continue</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px">Not you? Sign out</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":660}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
