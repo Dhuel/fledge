@@ -15,7 +15,9 @@
     "check:stages": "node scripts/stages.mjs check && node scripts/sprints.mjs check",
     "stages": "node scripts/stages.mjs status",
     "build:process": "node scripts/build-process-page.mjs",
-    "check": "npm run check:files && npm run check:text && npm run check:stages && npm test",
+    "build:readme": "node scripts/readme-status.mjs",
+    "check:readme": "node scripts/readme-status.mjs --check",
+    "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm test",
     "hooks": "git config core.hooksPath .githooks"
   }
 }

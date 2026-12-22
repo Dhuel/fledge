@@ -28,6 +28,7 @@ A script cannot tell whether a sentence is true. Before committing, read the cha
 
 - [ ] Every statement about what Fledge does is true today, or says plainly that it is planned.
 - [ ] Every status, number and name was checked against its source, not written from memory.
+- [ ] The README still describes the project as it is after this change. Its status table is checked automatically. Its other sections are read by hand.
 - [ ] Nothing says a feature is live, released or in production without the owner's word.
 - [ ] No real person's name, account, amount or address appears. No invented person or figure appears either: a drawing marks where a real value goes.
 - [ ] A new reader would understand it without knowing the project's internal terms.

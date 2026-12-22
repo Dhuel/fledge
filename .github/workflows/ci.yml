@@ -31,6 +31,8 @@ jobs:
         run: node scripts/sprints.mjs check
       - name: Process page matches the records
         run: node scripts/build-process-page.mjs --check
+      - name: README status matches the records
+        run: node scripts/readme-status.mjs --check
       - name: Tests
         run: npm test
 

@@ -9,7 +9,8 @@ Thank you for your interest in Fledge. Fledge is open source under the [MIT Lice
 3. **Write the test first.** Commit the new test marked `todo`, so the history shows it came before the code and the checks still pass. Then write the code and remove the mark in the same commit.
 4. **Check before every commit.** The hooks run by themselves once they are turned on. They are never skipped.
 5. **Mark each step complete.** A feature moves to its next stage only when every step is marked. See [the process](00_Process/README.md).
-6. **Review.** A reviewer who did not write the code checks it, and the owner approves each release.
+6. **Keep the README current.** Its status table is rebuilt from the records with `npm run build:readme`. Read the other sections of the README against the change before each commit.
+7. **Review.** A reviewer who did not write the code checks it, and the owner approves each release.
 
 ## Set up
 
@@ -32,6 +33,7 @@ npm run check
 | File check | Secrets, personal folder paths, email addresses, data files and files over 1 MB |
 | Wording check | Long sentences, filler words, unfinished text and mixed spelling |
 | Stage check | A feature moving to the next stage with steps still open |
+| README check | A status table in the README that no longer matches the records |
 | Tests | Any change that breaks a tested rule |
 
 The same checks run on GitHub for every push and pull request, along with a secret scan of the full history.

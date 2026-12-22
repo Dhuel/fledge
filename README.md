@@ -10,17 +10,24 @@ It holds no financial records, by design. Fledge never shows invented figures: y
 
 ## Status
 
-Fledge is in the design stage. There is no app code here yet.
+Fledge is in the design stage. There is no app code here yet. The table shows each part of the first version, the stage it is in, and how many of that stage's steps are complete.
 
-| Area | Status |
-|---|---|
-| Name and logo | Decided |
-| Colors | Decided |
-| Home page and first-time setup | In design |
-| Database and services | In design |
-| Sign-in | In design |
-| Savings and goals | In design |
-| Spending and holdings | Later |
+<!-- status:start -->
+| Area | Stage | Progress |
+|---|---|---|
+| Name and logo | Design | All 6 steps complete |
+| Colors | Design | All 6 steps complete |
+| Database | Design | All 6 steps complete |
+| Services | Design | All 6 steps complete |
+| Sign-in screens | Design | All 6 steps complete |
+| Home on a first visit | Design | All 6 steps complete |
+| Entering your information | Design | 2 of 6 steps complete |
+| Home once set up | Design | 1 of 6 steps complete |
+<!-- status:end -->
+
+The first version covers savings and goals. Spending and holdings come later.
+
+The table is built from [the process records](00_Process/), and a check stops a commit when the two differ.
 
 ## What to expect
 
@@ -74,7 +81,7 @@ Every design decision is recorded with its mockups, the options considered and t
 | [Database](https://dhuel.github.io/fledge/01_Design/foundations/database.html) | Why hosted Postgres on Neon, and the providers compared |
 | [Services](https://dhuel.github.io/fledge/01_Design/foundations/services.html) | Why Next.js on Vercel, and how the app is run |
 | [Sign-in screens](https://dhuel.github.io/fledge/01_Design/screens/1-sign-in.html) | Sign in with Google, and the four screens it needs |
-| [Home on a first visit](https://dhuel.github.io/fledge/01_Design/screens/2-home-first-visit.html) | The setup screen a new person sees, with its open questions |
+| [Home on a first visit](https://dhuel.github.io/fledge/01_Design/screens/2-home-first-visit.html) | The setup screen a new person sees, and its three setup steps |
 | [Entering your information](https://dhuel.github.io/fledge/01_Design/screens/3-information-entry.html) | What a household, a saving and a goal need to collect |
 | [Home once set up](https://dhuel.github.io/fledge/01_Design/screens/4-home-set-up.html) | What the Home page shows once savings and goals exist |
 | [Development stages and folders](https://dhuel.github.io/fledge/01_Design/process/stages-and-folders.html) | Why the work runs in six stages |
@@ -94,6 +101,7 @@ The pages are rebuilt from [`01_Design`](01_Design/) and [`00_Process`](00_Proce
 | A secret scan of the full history on every push | `.github/workflows/ci.yml` |
 | A stage gate that stops a feature moving on with steps still open | `scripts/stages.mjs`, [`00_Process`](00_Process/) |
 | Wording checked for clarity before every commit | `scripts/check-text.mjs`, [the writing checklist](docs/WRITING.md) |
+| A README status table built from the records, and checked before every commit | `scripts/readme-status.mjs` |
 | Issue forms and a pull request checklist | `.github/` |
 | Automatic dependency updates | `.github/dependabot.yml` |
 | How to work on the project, and how to report a security problem | [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) |
