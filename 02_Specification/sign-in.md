@@ -4,10 +4,10 @@
 |---|---|
 | Feature | Sign-in screens |
 | Design record | [1. Sign-in screens](../01_Design/screens/1-sign-in.html), approved December 21, 2026 |
-| State | Written December 22, 2026, and revised the same day after a first reading. Waiting for the owner's approval |
+| State | Approved by the owner on December 22, 2026 |
 | Sprint | 001, Data and sign-in |
 
-This page says what sign-in does, how it is tested, who may do what, and what is stored. Nothing is built until the owner approves it.
+This page says what sign-in does, how it is tested, who may do what, and what is stored. The owner approved it on December 22, 2026, so the Build stage may begin.
 
 ## 1. What was already decided
 
@@ -21,6 +21,8 @@ This page says what sign-in does, how it is tested, who may do what, and what is
 | Addresses are added to the invitation list by a command the owner runs. A screen is designed in a later sprint. | Decisions ledger, December 22, 2026 |
 | The network address and browser description are not kept with a session. | Decisions ledger, December 22, 2026 |
 | An address taken off the list can no longer sign in, and its open sessions end. | Decisions ledger, December 22, 2026 |
+| A refusal record is kept for 30 days. | Decisions ledger, December 22, 2026 |
+| An address Google has not confirmed sees one changed line on the refused screen. | Decisions ledger, December 22, 2026 |
 | The list starts with the owner's own address only, for testing. | Decisions ledger, December 22, 2026 |
 
 ## 2. The library
@@ -60,14 +62,14 @@ Each requirement has a number, so a test and a line of code can point back to it
 | R6 | An address that is not on the list is not let in. No person record and no session are made. |
 | R7 | Each refusal is recorded with the address, the time and the reason. |
 | R25 | An address that Google reports as not verified is refused, even if it is on the list. The refusal is recorded with that reason. |
-| R26 | A refusal record is removed 30 days after it was made, by a job that runs every day. Question Q29 asks about the period. |
+| R26 | A refusal record is removed 30 days after it was made, by a job that runs every day. |
 
 ### Where a person lands
 
 | No. | Requirement |
 |---|---|
 | R8 | A refused person sees the screen "This Google account is not on the invitation list", with the address Google gave. |
-| R27 | A person refused under R25 sees the same screen with one changed line: "Google has not confirmed this email address." This line is an addition to the approved mockup. |
+| R27 | A person refused under R25 sees the same screen with one changed line: "Google has not confirmed this email address." It is drawn on the sign-in design record. |
 | R9 | On a first sign-in to a household with no name, the person sees "Welcome to Fledge" and goes on to name it. |
 | R10 | On a first sign-in to a household that has a name, the person sees "Welcome to" and that name, then continues to Home. |
 | R11 | On every later sign-in the person goes straight to Home. |
@@ -232,29 +234,30 @@ The owner creates the Google credentials. Sign-in cannot be tried against the re
 - A screen for the administrator to manage the invitation list. The first version uses commands, by R29 and R30.
 - Exporting and deleting a person's records. These wait for the Settings page.
 
-## 9. Questions for the owner
-
-Answered on December 22, 2026:
-
-| No. | Question | Answer |
-|---|---|---|
-| Q26 | How are addresses added to the invitation list in the first version? | a. By a command the owner runs. A screen is designed in a later sprint. |
-| Q27 | Is the network address and browser description kept with each session? | a. No. |
-| Q28 | What happens when an address is taken off the invitation list? | a. The person can no longer sign in, and their open sessions end. |
-
-Still open:
-
-| No. | Question | Options | Suggested |
-|---|---|---|---|
-| Q29 | How long is a refusal record kept? | a. 30 days. b. 90 days. c. Not kept at all. | a. It matches how long backup copies are kept, and is long enough to see a pattern of attempts. |
-| Q30 | Is the changed line in R27 accepted on the refused screen? | a. Yes. b. No, show the usual screen. | a. The screen then says why, which the design standards ask for. |
-
-## 10. Steps to finish Specification
+## 9. Steps to finish Specification
 
 | Step | State |
 |---|---|
-| Requirements written | Written, in part 3 |
-| Acceptance tests described in words | Written, in part 4 |
-| Access rules written | Written, in part 5 |
-| Data model written | Written, in part 6 |
-| Owner approves the specification | Waiting |
+| Requirements written | Done December 22, 2026, in part 3 |
+| Acceptance tests described in words | Done December 22, 2026, in part 4 |
+| Access rules written | Done December 22, 2026, in part 5 |
+| Data model written | Done December 22, 2026, in part 6 |
+| Owner approves the specification | Done December 22, 2026 |
+
+## 10. How it got here
+
+1. A first version was written with 24 requirements and 15 tests.
+2. A first reading found five gaps: unverified addresses, how long refusals are kept, who the administrator is, five requirements without a test, and how Google's tokens are kept out.
+3. The second version closed them, with 33 requirements and 25 tests. The owner approved it.
+
+Options considered, with the one chosen:
+
+| No. | Question | Options | Chosen |
+|---|---|---|---|
+| Q24 | Which sign-in library? | a. Better Auth. b. Auth.js version 5. c. Code written for Fledge alone. | a |
+| Q25 | How long may a session go unused before it ends? | a. 7 days. b. 30 days. | a |
+| Q26 | How are addresses added to the invitation list in the first version? | a. By a command the owner runs, with a screen designed in a later sprint. b. Design a screen for it first. | a |
+| Q27 | Is the network address and browser description kept with each session? | a. No. b. Yes, to show where a person is signed in later. | a |
+| Q28 | What happens when an address is taken off the invitation list? | a. The person can no longer sign in, and their open sessions end. b. People who have already signed in keep their access. | a |
+| Q29 | How long is a refusal record kept? | a. 30 days. b. 90 days. c. Not kept at all. | a |
+| Q30 | Is the changed line accepted on the refused screen for an unverified address? | a. Yes. b. No, show the usual screen. | a |

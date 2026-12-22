@@ -51,6 +51,7 @@ LEADS = {
     'Welcome': ('Welcome, starting a household', [('Name your household', 'setup step 1'), ('Not you? Sign out', 'the sign-in screen')]),
     'Invite': ('Welcome, joining a household', [('Continue', 'Home'), ('Not you? Sign out', 'the sign-in screen')]),
     'Refused': ('Not on the invitation list', [('Use another account', 'Google sign-in'), ('Sign out', 'the sign-in screen')]),
+    'Unverified': ('Address not confirmed by Google', [('Use another account', 'Google sign-in'), ('Sign out', 'the sign-in screen')]),
     'HomeNew': ('Home on a first visit', [('Name your household', 'setup step 1'), ('Add a saving', 'setup step 2'), ('Set a goal', 'setup step 3'), ('Sign out', 'the sign-in screen')]),
 }
 
@@ -225,7 +226,7 @@ css_new, home_new = mock('HomeNew', [
     ('name from Google</span></span>', 'name from Google</span>' + pt % 5 + '</span>'),
 ])
 css_si, si = mock('SignIn')
-small = [mock(s) for s in ('Welcome', 'Invite', 'Refused')]
+small = [mock(s) for s in ('Welcome', 'Invite', 'Refused', 'Unverified')]
 css_small = '\n'.join(c for c, _ in small)
 small_html = '<div class="d-strip">' + ''.join(h for _, h in small) + '</div>'
 
@@ -371,10 +372,11 @@ PAGES = [
              ('Built to be repeatable', 'The database tables are created by a versioned script, and the settings sit in one short list. Running a second copy later stays possible.'),
              ('What hosting it takes on', 'Everyone\'s records sit in one database. A privacy notice is published before the first invited person signs in. Every screen\'s design accounts for exporting and deleting a person\'s records.'),
              ('How sign-in is provided', 'By a library inside the app, with sign-in data kept in Fledge\'s own database. Decided December 21, 2026. No second company holds the accounts, and the database and sign-in stay separate choices. A sign-in provider and sign-in bundled with the database were the options not chosen.'),
-             ('Still open', 'Which library, chosen when the sign-in specification is written, and which environments exist.'),
+             ('Sign-in library', 'Better Auth, chosen December 22, 2026, when the sign-in specification was written.'),
+             ('Still open', 'Which environments exist.'),
              ('What depends on it', 'The Build stage of every feature.'),
-         ]) + blk('Still to settle', '<ul style="margin:0;padding-left:18px"><li>Which sign-in library is used. It is chosen when the sign-in specification is written.</li><li>Which environments exist: development, test and live.</li></ul>', '2 points')
-         + blk('How it got here', '<ol><li>Added as a tracked feature, so the choice passes the same Design steps as a screen.</li><li>Next.js on Vercel chosen in sprint planning, as a website with no self-hosting for now.</li><li>Sign-in is provided by a library inside the app, after Neon was chosen for the database.</li><li>Now: the design is approved. Every Design step is complete.</li></ol>', '4 versions, oldest first', False)),
+         ]) + blk('Still to settle', '<ul style="margin:0;padding-left:18px"><li>Which environments exist: development, test and live.</li></ul>', '1 point')
+         + blk('How it got here', '<ol><li>Added as a tracked feature, so the choice passes the same Design steps as a screen.</li><li>Next.js on Vercel chosen in sprint planning, as a website with no self-hosting for now.</li><li>Sign-in is provided by a library inside the app, after Neon was chosen for the database.</li><li>Better Auth chosen as the sign-in library, when the sign-in specification was written.</li><li>Now: the design is approved. Every Design step is complete.</li></ol>', '4 versions, oldest first', False)),
     dict(k='d6', path='screens/1-sign-in.html', group='Screens', code='D6', title='1. Sign-in screens',
          status=('Decided', 'd-done'), outcome='Sign in with Google only. 4 screens agreed', decided='December 21, 2026', css=css_si + '\n' + css_small,
          body=record([
@@ -383,15 +385,16 @@ PAGES = [
              ('Who can sign in', 'Only people on the invitation list. The owner adds an address and tells the person. Fledge sends no email in the first version.'),
              ('Households', 'A household can have several people. Everyone in it can add and change its savings and goals, and each change is recorded with a name and a date.'),
              ('Two kinds of arrival', 'The first person in a household sees a welcome to Fledge and goes on to name the household. A person who joins later sees a welcome to that household by name, and is not asked to name it.'),
-             ('How it is provided', 'By a library inside the app. Sign-in data is kept in Fledge\'s own database.'),
-             ('Still open', 'The library is chosen when the specification is written.'),
+             ('How it is provided', 'By the Better Auth library, inside the app. Sign-in data is kept in Fledge\'s own database. Chosen December 22, 2026.'),
+             ('Specification', 'Approved December 22, 2026. It is kept in <a href="https://github.com/Dhuel/fledge/blob/main/02_Specification/sign-in.md">02 Specification</a>, with 33 requirements and 25 tests in words.'),
+             ('Added by the specification', 'An address Google has not confirmed is refused. Its screen is the refused screen with one changed line, drawn last below. The heading stays the same, so the screen does not reveal whether that address is on the list.'),
              ('Where its data is kept', 'In the people, invitations and household_members tables, drawn on the Database record.'),
              ('What depends on it', 'Home on a first visit, which follows this through every stage.'),
              ('What would reopen it', 'Inviting people who have no Google account, or letting members invite each other, which needs invitation emails.'),
-         ]) + blk('Mockups', si + small_html, '4 screens: sign in, first arrival, later arrival, not invited. A dashed box marks where a real value appears')
-         + blk('Ways out of each screen', leads_rows(['SignIn', 'Welcome', 'Invite', 'Refused']), '4 screens, each with where its buttons lead', True, 'ways')
+         ]) + blk('Mockups', si + small_html, '4 screens: sign in, first arrival, later arrival, not invited. The fifth drawing is the refused screen for an address Google has not confirmed. A dashed box marks where a real value appears')
+         + blk('Ways out of each screen', leads_rows(['SignIn', 'Welcome', 'Invite', 'Refused', 'Unverified']), '5 drawings, each with where its buttons lead', True, 'ways')
          + blk('Data this step uses', dt_si, '%d items' % n_si)
-         + history('d6', [('<li>Now: brought back', '<li>Brought back'), ('</ol>', '<li>Narrowed to Google sign-in. The second-step and recover-access screens are retired, and invented names are replaced by labelled boxes.</li><li>The welcome screen is split in two. The first person names the household, so their welcome cannot show a name that does not exist yet.</li><li>Now: the four screens are agreed and the design is approved. The specification is next.</li></ol>')])),
+         + history('d6', [('<li>Now: brought back', '<li>Brought back'), ('</ol>', '<li>Narrowed to Google sign-in. The second-step and recover-access screens are retired, and invented names are replaced by labelled boxes.</li><li>The welcome screen is split in two. The first person names the household, so their welcome cannot show a name that does not exist yet.</li><li>The four screens are agreed and the design is approved.</li><li>Now: the specification is approved. It adds one line to the refused screen, for an address Google has not confirmed.</li></ol>')])),
     dict(k='d4', path='screens/2-home-first-visit.html', group='Screens', code='D4', title='2. Home on a first visit: setup',
          status=('Decided', 'd-done'), outcome='Three setup steps for savings and goals. Screen agreed', decided='December 21, 2026', css=css_new,
          body=record([
@@ -715,7 +718,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Nothing is waiting on the owner. Next to come for approval: the <a href="screens/1-sign-in.html#steps">sign-in</a> specification, once it is written.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Nothing is waiting on the owner. The <a href="screens/1-sign-in.html">sign-in</a> specification is approved, and sign-in is built next.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>

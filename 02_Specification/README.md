@@ -13,4 +13,4 @@ Nothing is built until the owner approves the specification. The Build stage the
 
 | Feature | Specification | State |
 |---|---|---|
-| Sign-in screens | [sign-in.md](sign-in.md) | Waiting for the owner's approval |
+| Sign-in screens | [sign-in.md](sign-in.md) | Approved December 22, 2026 |

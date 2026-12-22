@@ -89,7 +89,7 @@ QUESTIONS = ('<div class="d-grid">'
     '</div>')
 ASSUMED = ul([
     '<b>One currency for each household</b>, set to US dollars for now. No currency choice is shown in the first version.',
-    '<b>The sign-in library adds its own tables</b> for signed-in sessions. Those are designed when the library is chosen.',
+    '<b>The sign-in library adds its own tables</b> for sessions, linked accounts and short-lived values. They are listed in the sign-in specification.',
 ])
 
 DELETE = ul([

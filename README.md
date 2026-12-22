@@ -20,7 +20,7 @@ Fledge is in the design stage. The app is a bare start: one page, with no sign-i
 | Logo usage | Design | All 7 steps complete |
 | Database | Design | All 7 steps complete |
 | Services | Design | All 7 steps complete |
-| Sign-in screens | Specification | 0 of 5 steps complete |
+| Sign-in screens | Specification | All 5 steps complete |
 | Home on a first visit | Design | All 7 steps complete |
 | Entering your information | Design | All 7 steps complete |
 | Home once set up | Design | All 7 steps complete |
