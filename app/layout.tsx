@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-int
 
 export const metadata: Metadata = {
   title: 'Fledge',
-  description: 'Household money in one place. Fledge is not open for sign-in yet.',
+  description: 'Household savings and goals in one place. Fledge is open by invitation.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

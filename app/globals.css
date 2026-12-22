@@ -1,11 +1,18 @@
-/* The approved colors, from 01_Design/brand/colors.html. */
+/* The approved colors, from 01_Design/brand/colors.html. The measurements follow the drawings
+   on 01_Design/screens/1-sign-in.html. */
 :root {
   --navy: #24324a;
   --purple: #7e22ce;
+  --purple-dark: #6b21a8;
   --page: #f6f8fb;
   --text: #172033;
+  --muted: #667085;
+  --soft: #475467;
   --card: #ffffff;
   --line: #d9e0ea;
+  --note: #f1f5f9;
+  --blue: #2563eb;
+  --amber: #b45309;
 }
 
 *,
@@ -27,31 +34,41 @@ body {
   line-height: 20px;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--navy);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 
-/* A screen with no navigation: the logo is centered above the card, 24 pixels from it. */
+/* A screen with no navigation: the logo sits above the card, 24 pixels from it. */
 .page {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding: 20px 16px;
+  padding: 48px 16px;
 }
 
-/* The tile with the name: 12 pixels apart, and a link area at least 44 pixels tall. */
+/* The card is 400 pixels wide on a desktop, and fills a phone screen less 16 pixels each side. */
+.column {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.column.centered {
+  align-items: center;
+}
+
+/* The tile with the name, 12 pixels apart. */
 .logo {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  border-radius: 8px;
-  color: var(--text);
-  text-decoration: none;
 }
 
 .tile {
@@ -69,19 +86,28 @@ a:focus-visible {
   display: block;
 }
 
+.names {
+  display: flex;
+  flex-direction: column;
+}
+
 .name {
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
 }
 
+.line {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
 .card {
   width: 100%;
-  max-width: 448px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  gap: 18px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--card);
@@ -89,18 +115,76 @@ a:focus-visible {
   padding: 24px;
 }
 
+.card.wide {
+  gap: 16px;
+}
+
 .card h1 {
   margin: 0;
   font-size: 24px;
-  line-height: 30px;
+  line-height: 32px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .card p {
   margin: 0;
 }
 
-.label {
+.card form {
+  margin: 0;
+  display: flex;
+}
+
+/* The sign-in screen: a larger heading, with a note that Fledge is by invitation. */
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.heading h1 {
+  font-size: 30px;
+  line-height: 36px;
+}
+
+.pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  border-radius: 6px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--blue);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* A heading with one line under it. */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.intro p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* The household name on Home: white on navy, the pair for a label. */
+.intro .label {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
@@ -113,20 +197,134 @@ a:focus-visible {
   padding: 2px 8px;
 }
 
-/* Purple means an action or a link. */
-.action {
+/* The tinted box inside a card. */
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 8px;
+  background: var(--note);
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 16px;
+}
+
+.note.tight {
+  gap: 4px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.noteTitle {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.note ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note li {
+  display: flex;
+  gap: 8px;
+}
+
+.check {
+  flex: none;
+  color: var(--purple);
+}
+
+.lock {
+  display: block;
+  color: var(--amber);
+}
+
+.value {
+  font-weight: 500;
+}
+
+/* Every button and link is at least 44 pixels tall (R23). */
+.button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 10px;
   min-height: 44px;
-  margin-top: 4px;
+  border: 1px solid transparent;
   border-radius: 6px;
-  background: var(--purple);
-  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 600;
   text-decoration: none;
   padding: 0 16px;
+  cursor: pointer;
 }
 
-.action:hover {
+.button.full {
+  width: 100%;
+}
+
+/* Purple means an action or a link. */
+.button.primary {
+  background: var(--purple);
+  color: #ffffff;
+}
+
+.button.primary:hover {
+  background: var(--purple-dark);
+}
+
+.button.outline {
+  border-color: var(--line);
+  background: #ffffff;
+  color: var(--text);
+}
+
+.button.outline:hover {
+  border-color: var(--muted);
+}
+
+.letter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  color: var(--purple);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
   text-decoration: underline;
+  padding: 0;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--navy);
+}
+
+.link.strong {
+  font-weight: 600;
 }

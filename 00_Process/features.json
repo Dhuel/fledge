@@ -241,6 +241,12 @@
             "done": "2026-12-22",
             "note": "Approved by the owner"
           }
+        },
+        "03_Build": {
+          "tests-written-first": {
+            "done": "2026-12-22",
+            "note": "25 acceptance tests committed first, marked as not done, in commit b5f1bce"
+          }
         }
       },
       "group": "Screens",

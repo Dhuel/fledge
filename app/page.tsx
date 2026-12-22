@@ -1,37 +1,29 @@
-import Link from 'next/link';
+import type { Metadata } from 'next';
+import { getPool } from '@/lib/db.ts';
+import { householdOf } from '@/lib/households.ts';
+import { requirePerson } from '@/lib/session.ts';
+import { Logo, SignOut } from './parts.tsx';
 
-const DESIGN_HUB = 'https://dhuel.github.io/fledge/01_Design/';
+export const metadata: Metadata = { title: 'Home | Fledge' };
 
-// The logo tile, from the logo usage record: a white mark on a purple tile of 40 pixels,
-// with the mark in a 22 pixel box, drawn from the centered master on its 64 unit grid.
-function LogoTile() {
-  return (
-    <span className="tile">
-      <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="#ffffff" strokeWidth="6" strokeLinecap="round">
-          <path d="M8 30 A24 24 0 0 0 56 30" />
-          <ellipse cx="32" cy="20" rx="10" ry="13" fill="#ffffff" stroke="none" />
-        </g>
-      </svg>
-    </span>
-  );
-}
-
-export default function Home() {
+// Home, as far as the sign-in specification covers it: a page that needs a session (R13),
+// shows who is signed in and their household's name once it has one (R24), and lets them sign out (R15).
+// What Home shows on a first visit waits for its own specification, so nothing else is here.
+export default async function Home() {
+  const person = await requirePerson();
+  const household = await householdOf(getPool(), person.id);
   return (
     <main className="page">
-      <Link href="/" className="logo">
-        <LogoTile />
-        <span className="name">Fledge</span>
-      </Link>
-      <div className="card">
-        <p className="label">Not open yet</p>
-        <h1>Fledge is being built</h1>
-        <p>Fledge will show your household&apos;s savings and goals in one place. Every figure will be one you entered.</p>
-        <p>Fledge is not open for sign-in yet. The design is public, and you can read it as it takes shape.</p>
-        <a className="action" href={DESIGN_HUB}>
-          See the design so far
-        </a>
+      <div className="column">
+        <Logo />
+        <div className="card">
+          <div className="intro">
+            {household?.name ? <p className="label">{household.name}</p> : null}
+            <h1>Home</h1>
+            <p>Signed in as {person.name}</p>
+          </div>
+          <SignOut label="Sign out" />
+        </div>
       </div>
     </main>
   );

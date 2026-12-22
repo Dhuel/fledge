@@ -64,7 +64,7 @@ async function household(name, memberEmail) {
   return { id, personId };
 }
 
-test('T12: a person in one household gets nothing of another household from the database (access rules)', { todo: true }, async () => {
+test('T12: a person in one household gets nothing of another household from the database (access rules)', async () => {
   const mine = await household('Test Household A', 'member.a@test.example');
   const theirs = await household('Test Household B', 'member.b@test.example');
   await asApp(mine.personId, async (client) => {
@@ -81,7 +81,7 @@ test('T12: a person in one household gets nothing of another household from the 
   });
 });
 
-test('T12: the app\'s database account cannot switch the household rules off, or read the invitation list (access rules)', { todo: true }, async () => {
+test('T12: the app\'s database account cannot switch the household rules off, or read the invitation list (access rules)', async () => {
   const mine = await household('Test Household C', 'member.c@test.example');
   await household('Test Household D', 'member.d@test.example');
   for (const attempt of ['alter table households disable row level security', 'alter table households owner to current_user', 'drop policy members_read_their_households on households', "insert into households (name) values ('Test Household E')", "update households set name = 'x'", 'delete from household_members']) {
@@ -102,7 +102,7 @@ test('T12: the app\'s database account cannot switch the household rules off, or
   assert.deepEqual({ bypass, superuser }, { bypass: false, superuser: false });
 });
 
-test('T12: the app reads a person\'s household through the same rules (access rules)', { todo: true }, async () => {
+test('T12: the app reads a person\'s household through the same rules (access rules)', async () => {
   const mine = await household('Test Household F', 'member.f@test.example');
   const { householdOf } = await import('../lib/households.ts');
   assert.deepEqual(await householdOf(ready().app, mine.personId), { id: mine.id, name: 'Test Household F' });
@@ -120,7 +120,7 @@ async function loadedAuth(baseURL) {
   return loadAuth();
 }
 
-test('T20: over a secure connection the session cookie is closed to page scripts and sent securely only (R17)', { todo: true }, async () => {
+test('T20: over a secure connection the session cookie is closed to page scripts and sent securely only (R17)', async () => {
   const base = 'https://fledge.test';
   const auth = await loadedAuth(base);
   const [{ id: householdId }] = await rows('insert into households default values returning id');
@@ -146,7 +146,7 @@ test('T20: over a secure connection the session cookie is closed to page scripts
   assert.deepEqual([...new Set(asked)], ['https://oauth2.googleapis.com/token'], 'only the stand-in was asked, and only for the token');
 });
 
-test('T21: usage reporting is off and password sign-in is off (R1, R20)', { todo: true }, async () => {
+test('T21: usage reporting is off and password sign-in is off (R1, R20)', async () => {
   const auth = await loadedAuth('https://fledge.test');
   assert.equal(auth.options.telemetry.enabled, false, 'usage reporting is set off by name');
   assert.notEqual(auth.options.emailAndPassword?.enabled, true, 'password sign-in is off');
@@ -157,7 +157,7 @@ test('T21: usage reporting is off and password sign-in is off (R1, R20)', { todo
   assert.notEqual(auth.options.session.cookieCache?.enabled, true, 'a session is checked in the database every time (R30)');
 });
 
-test('T21: the app refuses to start sign-in with a setting missing (R21)', { todo: true }, async () => {
+test('T21: the app refuses to start sign-in with a setting missing (R21)', async () => {
   await loadedAuth('https://fledge.test');
   const { loadAuth } = await import('../lib/auth.ts');
   for (const name of ['DATABASE_URL', 'BETTER_AUTH_URL', 'BETTER_AUTH_SECRET', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']) {
@@ -168,7 +168,7 @@ test('T21: the app refuses to start sign-in with a setting missing (R21)', { tod
   }
 });
 
-test('T24: the command that adds an address, asking for a new household (R29)', { todo: true }, async () => {
+test('T24: the command that adds an address, asking for a new household (R29)', async () => {
   const result = await runCommand(['add', '--new-household'], 'Twenty-Four@Test.Example');
   assert.equal(result.code, 0, result.out);
   const [invitation] = await rows('select * from invitations where lower(email) = $1', ['twenty-four@test.example']);
@@ -178,7 +178,7 @@ test('T24: the command that adds an address, asking for a new household (R29)', 
   assert.deepEqual(home, { name: null }, 'the household exists with no name');
 });
 
-test('T24: the command that adds an address to a household that has a name (R29)', { todo: true }, async () => {
+test('T24: the command that adds an address to a household that has a name (R29)', async () => {
   const [{ id }] = await rows('insert into households (name) values ($1) returning id', ['Test Household Named']);
   const result = await runCommand(['add', '--household', 'Test Household Named'], 'joins.named@test.example');
   assert.equal(result.code, 0, result.out);
@@ -194,7 +194,7 @@ test('T24: the command that adds an address to a household that has a name (R29)
   assert.equal((await rows('select count(*)::int as n from invitations where email like $1', ['%.named@test.example']))[0].n, 1);
 });
 
-test('T23: the command that removes an address ends its sessions and deletes nothing else (R30, R31)', { todo: true }, async () => {
+test('T23: the command that removes an address ends its sessions and deletes nothing else (R30, R31)', async () => {
   const mine = await household('Test Household Removed', 'removed@test.example');
   await rows('insert into invitations (email, household_id, accepted_at) values ($1, $2, now())', ['removed@test.example', mine.id]);
   await rows("insert into sessions (person_id, token, expires_at) values ($1, $2, now() + interval '7 days'), ($1, $3, now() + interval '7 days')", [mine.personId, randomBytes(16).toString('hex'), randomBytes(16).toString('hex')]);
@@ -209,7 +209,7 @@ test('T23: the command that removes an address ends its sessions and deletes not
   assert.notEqual(again.code, 0, 'removing an address that is not on the list says so');
 });
 
-test('T24: the commands take the address from the keyboard, never from the command line (R32)', { todo: true }, async () => {
+test('T24: the commands take the address from the keyboard, never from the command line (R32)', async () => {
   const result = await runCommand(['add', '--new-household', 'on.the.line@test.example'], '');
   assert.notEqual(result.code, 0);
   assert.deepEqual(await rows('select * from invitations where email = $1', ['on.the.line@test.example']), []);
@@ -217,7 +217,7 @@ test('T24: the commands take the address from the keyboard, never from the comma
   assert.doesNotMatch(source, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, 'the script holds no address');
 });
 
-test('the versioned script applies once, and a second run changes nothing', { todo: true }, async () => {
+test('the versioned script applies once, and a second run changes nothing', async () => {
   const { applyVersions, versionFiles } = await import('../scripts/db-apply.mjs');
   assert.ok(versionFiles().includes('001-sign-in.sql'));
   const client = await ready().owner.connect();
@@ -231,7 +231,7 @@ const repositoryFiles = () => execFileSync('git', ['ls-files', '-co', '--exclude
 const isBinary = (file) => /\.(png|jpg|jpeg|gif|webp|ico|woff2?)$/i.test(file);
 const scan = () => repositoryFiles().filter((f) => !isBinary(f) && statSync(f).size < 1024 * 1024 && f !== 'package-lock.json').flatMap((f) => checkFile(f, readFileSync(f, 'utf8')));
 
-test('T15: the repository holds no secret, and the settings file holds names only (R21)', { todo: true }, () => {
+test('T15: the repository holds no secret, and the settings file holds names only (R21)', () => {
   assert.deepEqual(scan().filter((p) => p.kind !== 'email address'), []);
   const lines = readFileSync('.env.example', 'utf8').split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#'));
   for (const line of lines) assert.match(line, /^[A-Z][A-Z0-9_]*=$/, 'a name with no value');
@@ -239,7 +239,7 @@ test('T15: the repository holds no secret, and the settings file holds names onl
   assert.equal(repositoryFiles().some((f) => /(^|\/)\.env(\.(?!example$)[^/]*)?$/.test(f)), false, 'no settings file with values is tracked');
 });
 
-test('T25: the only email addresses in the repository are plain test addresses (R32)', { todo: true }, () => {
+test('T25: the only email addresses in the repository are plain test addresses (R32)', () => {
   const PLAIN = /@(example\.(com|org|net)|([a-z0-9-]+\.)+example)$/i;
   // Two addresses that belong to services, not to people: the ones git hosting and commit credits use.
   const SERVICE = /@(users\.noreply\.github\.com|anthropic\.com)$/i;

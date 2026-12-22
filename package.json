@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Household money in one place. A bare app, not open for sign-in yet.",
+  "description": "Household savings and goals in one place. Sign-in is built, and no hosted copy is open yet.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "next dev",
@@ -28,7 +28,9 @@
     "check:design": "node scripts/check-design.mjs",
     "check:widths": "node scripts/check-widths.mjs",
     "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:built && npm run check:design && npm run check:widths && npm test && npm run typecheck && npm run lint && npm run build && npm run test:app",
-    "hooks": "git config core.hooksPath .githooks"
+    "hooks": "git config core.hooksPath .githooks",
+    "db:apply": "node scripts/db-apply.mjs",
+    "invitations": "node scripts/invitations.mjs"
   },
   "dependencies": {
     "better-auth": "1.7.31",

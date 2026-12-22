@@ -141,7 +141,7 @@ after(async () => { if (app) await app.stop(); });
 const ready = () => { if (failure) throw failure; return { pages, measured }; };
 const at = (id, width) => ready().measured.find((m) => m.id === id && m.width === width);
 
-test('T14: each screen says what its drawing says (R22)', { todo: true }, () => {
+test('T14: each screen says what its drawing says (R22)', () => {
   for (const screen of SCREENS.filter((s) => s.source)) {
     const page = ready().pages[screen.id];
     assert.equal(page.status, 200, screen.id);
@@ -149,7 +149,7 @@ test('T14: each screen says what its drawing says (R22)', { todo: true }, () => 
   }
 });
 
-test('T14: no screen scrolls sideways at 1440 or at 390 pixels (R22)', { todo: true }, () => {
+test('T14: no screen scrolls sideways at 1440 or at 390 pixels (R22)', () => {
   for (const screen of SCREENS) for (const width of WIDTHS) {
     const m = at(screen.id, width);
     assert.ok(m, `${screen.id} was not opened at ${width} pixels`);
@@ -158,7 +158,7 @@ test('T14: no screen scrolls sideways at 1440 or at 390 pixels (R22)', { todo: t
   }
 });
 
-test('T14: every button and link is at least 44 pixels tall, and a filled or outlined one has side padding (R23)', { todo: true }, () => {
+test('T14: every button and link is at least 44 pixels tall, and a filled or outlined one has side padding (R23)', () => {
   for (const screen of SCREENS) for (const width of WIDTHS) {
     const m = at(screen.id, width);
     assert.ok(m.controls.length > 0, `${screen.id} has a way out`);
@@ -169,7 +169,7 @@ test('T14: every button and link is at least 44 pixels tall, and a filled or out
   }
 });
 
-test('T14: no text is smaller than 12 pixels (R23)', { todo: true }, () => {
+test('T14: no text is smaller than 12 pixels (R23)', () => {
   for (const screen of SCREENS) for (const width of WIDTHS) {
     const m = at(screen.id, width);
     assert.ok(m.sizes.length > 0);
@@ -177,7 +177,7 @@ test('T14: no text is smaller than 12 pixels (R23)', { todo: true }, () => {
   }
 });
 
-test('T14: the measurements of each screen match its drawing (R22)', { todo: true }, () => {
+test('T14: the measurements of each screen match its drawing (R22)', () => {
   for (const screen of SCREENS.filter((s) => s.source)) for (const width of WIDTHS) {
     const m = at(screen.id, width);
     assert.equal(m.h1Size, screen.source === 'SignIn' ? 30 : 24, `${screen.id}: heading size`);
@@ -192,7 +192,7 @@ test('T14: the measurements of each screen match its drawing (R22)', { todo: tru
   }
 });
 
-test('every screen is in English, names itself in the browser tab and fits a phone', { todo: true }, () => {
+test('every screen is in English, names itself in the browser tab and fits a phone', () => {
   for (const screen of SCREENS) {
     const { html } = ready().pages[screen.id];
     assert.match(html, /<html[^>]*\blang="en"/, screen.id);
@@ -202,13 +202,13 @@ test('every screen is in English, names itself in the browser tab and fits a pho
   }
 });
 
-test('the wording of every screen passes the wording check', { todo: true }, () => {
+test('the wording of every screen passes the wording check', () => {
   for (const screen of SCREENS) {
     assert.deepEqual(checkText(`${screen.id}.html`, ready().pages[screen.id].html), [], screen.id);
   }
 });
 
-test('no screen shows a figure, and none claims more than is built', { todo: true }, () => {
+test('no screen shows a figure, and none claims more than is built', () => {
   for (const screen of SCREENS) {
     const text = visibleText(bodyOf(ready().pages[screen.id].html));
     assert.doesNotMatch(text, /[$€£]|\d/, screen.id);

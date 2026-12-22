@@ -14,7 +14,7 @@ Thank you for your interest in Fledge. Fledge is open source under the [MIT Lice
 
 ## Set up
 
-Fledge needs Node.js 22 or later, and Python 3 for the script that builds the design pages, and Chrome, Chromium or Edge for the check that opens them.
+Fledge needs Node.js 22.18 or later, and Python 3 for the script that builds the design pages, and Chrome, Chromium or Edge for the check that opens them.
 
 After cloning, install the app's packages. This needs a connection to the internet:
 
@@ -34,7 +34,9 @@ Run the app on your computer. It opens at `http://localhost:3000`:
 npm run dev
 ```
 
-The app needs no settings yet. The ones to come are in [the settings list](docs/SETTINGS.md).
+The app needs five settings and a Postgres database before it will sign anyone in. They are in [the settings list](docs/SETTINGS.md).
+
+The tests need neither. They start a throwaway Postgres database on your computer and use a stand-in for Google. The first `npm ci` fetches that database, which is about 110 MB.
 
 Run everything by hand at any time:
 
@@ -53,10 +55,10 @@ npm run check
 | Build check | A design page that was edited by hand, or that no longer matches the script that builds it |
 | Design check | A drawing with no text description, or a contrast figure that does not match its two colors. A drawn screen with no way out, or a button that opens a screen the page neither draws nor names |
 | Width check | A design page that scrolls sideways at desktop or phone width |
-| Tests | Any change that breaks a tested rule |
+| Tests | Any change that breaks a tested rule. The sign-in tests also start the throwaway database |
 | Type check | App code that uses a value in a way its type does not allow |
 | Lint | App code that breaks the rules Next.js sets for its apps |
 | Build | An app that cannot be built for release. The build fetches the Inter typeface, so it needs a connection to the internet |
-| App tests | A built page that no longer shows what its tests expect |
+| App tests | A built page that no longer shows what its tests expect. Whole sign-ins run against the built app, and each screen is opened in a browser at 1440 and 390 pixels |
 
 The same checks run on GitHub for every push and pull request, along with a secret scan of the full history.

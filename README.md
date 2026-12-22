@@ -10,7 +10,7 @@ It holds no financial records, by design. Fledge never shows invented figures: y
 
 ## Status
 
-Fledge is in the design stage. The app is a bare start: one page, with no sign-in and no data yet. The table shows each part of the first version, the stage it is in, and how many of that stage's steps are complete.
+Most of Fledge is in the design stage. Sign-in is built and tested against a stand-in for Google, and it waits for review. No hosted copy is open yet. The table shows each part of the first version, the stage it is in, and how many of that stage's steps are complete.
 
 <!-- status:start -->
 | Area | Stage | Progress |
@@ -20,7 +20,7 @@ Fledge is in the design stage. The app is a bare start: one page, with no sign-i
 | Logo usage | Design | All 7 steps complete |
 | Database | Design | All 7 steps complete |
 | Services | Design | All 7 steps complete |
-| Sign-in screens | Build | 0 of 3 steps complete |
+| Sign-in screens | Build | 1 of 3 steps complete |
 | Home on a first visit | Design | All 7 steps complete |
 | Entering your information | Design | All 7 steps complete |
 | Home once set up | Design | All 7 steps complete |
@@ -64,8 +64,10 @@ Work moves through stages, and each stage has its own numbered folder. The numbe
 | `04_Review` | Review | Not started yet. The second review, and the built screen checked against its mockup |
 | `05_Release` | Release | Not started yet. Release notes and the release checklist |
 | `06_Learn` | Learn | Not started yet. What each feature taught, fed back into Design |
-| [`app`](app/) | Build | The app, in the place Next.js expects it. So far it is one page, with no sign-in and no data |
-| [`scripts`](scripts/) | All stages | The checks that run before each commit, and the stage gate |
+| [`app`](app/) | Build | The app, in the place Next.js expects it. So far it is the sign-in screens and a Home page that shows who is signed in |
+| [`lib`](lib/) | Build | The app's code that is not a screen: sign-in, sessions and the household rules |
+| [`db`](db/) | Build | The versioned scripts that make the database tables |
+| [`scripts`](scripts/) | All stages | The checks that run before each commit, the stage gate, and the owner's commands for the database and the invitation list |
 | [`tests`](tests/) | Build | The tests, written before the code they cover |
 | [`.github`](.github/) | Review and Release | The automated checks on GitHub, the issue forms and the pull request checklist |
 | [`docs`](docs/) | All stages | The writing checklist, and the list of settings a running copy needs |
@@ -104,6 +106,8 @@ The pages are rebuilt from [`01_Design`](01_Design/) and [`00_Process`](00_Proce
 |---|---|
 | Tests written first, and run on every commit and every push | `tests/`, `.githooks/pre-commit`, `.github/workflows/ci.yml` |
 | The app type checked, linted, built and tested before every commit and every push | `app/`, `tests/app/`, `package.json` |
+| Sign-in tested end to end with a stand-in for Google and a throwaway database, so no test uses a real account | `tests/helpers/`, `tests/app/sign-in.test.mjs` |
+| Each household's rows kept apart by rules inside the database, and tested there | `db/versions/`, `tests/sign-in.test.mjs` |
 | Settings listed in one place, with names only and no values | [the settings list](docs/SETTINGS.md), `.env.example` |
 | Checks that keep secrets, personal details and data files out | `scripts/check-files.mjs` |
 | A secret scan of the full history on every push | `.github/workflows/ci.yml` |

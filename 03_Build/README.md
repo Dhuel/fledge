@@ -8,4 +8,4 @@ The code itself is not kept in this folder. The app is in [`app`](../app/) and [
 
 | Feature | Build record | State |
 |---|---|---|
-| Sign-in screens | [sign-in.md](sign-in.md) | Tests written. The code is not written yet |
+| Sign-in screens | [sign-in.md](sign-in.md) | Built December 22, 2026. Waiting for review |

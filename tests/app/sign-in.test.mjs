@@ -28,7 +28,7 @@ const refusalsOf = (email) => ready().rows('select * from refused_sign_ins where
 
 const HEADING_REFUSED = 'This Google account is not on the invitation list';
 
-test('T1: an invited address signs in for the first time (R3, R4, R12)', { todo: true }, async () => {
+test('T1: an invited address signs in for the first time (R3, R4, R12)', async () => {
   const who = person('one');
   const invitation = await ready().invite(who.email);
   const visitor = app.visitor();
@@ -45,7 +45,7 @@ test('T1: an invited address signs in for the first time (R3, R4, R12)', { todo:
   assert.ok(stored.accepted_at, 'the invitation is marked accepted');
 });
 
-test('T2: the same address signs in again (R5, R11)', { todo: true }, async () => {
+test('T2: the same address signs in again (R5, R11)', async () => {
   const who = person('two');
   await ready().invite(who.email);
   await app.visitor().signIn(who);
@@ -61,7 +61,7 @@ test('T2: the same address signs in again (R5, R11)', { todo: true }, async () =
   assert.equal(people[0].name, 'Test Person two, renamed', 'the name is updated');
 });
 
-test('T3: an address that is not on the list is refused (R6, R7, R8)', { todo: true }, async () => {
+test('T3: an address that is not on the list is refused (R6, R7, R8)', async () => {
   const who = person('three');
   const visitor = ready().visitor();
   const { landed } = await visitor.signIn(who);
@@ -79,7 +79,7 @@ test('T3: an address that is not on the list is refused (R6, R7, R8)', { todo: t
   assert.equal((await visitor.open('/')).path, '/sign-in', 'and Home stays closed');
 });
 
-test('T4: capital letters in the address make no difference (R3)', { todo: true }, async () => {
+test('T4: capital letters in the address make no difference (R3)', async () => {
   await ready().invite('Capital.Four@Test.Example');
   const invitedWithCapitals = await app.visitor().signIn(person('capital.four'));
   assert.equal(invitedWithCapitals.landed.path, '/welcome');
@@ -89,7 +89,7 @@ test('T4: capital letters in the address make no difference (R3)', { todo: true 
   assert.equal((await peopleWith('lower.four@test.example')).length, 1);
 });
 
-test('T5: the first person in a household with no name is welcomed to Fledge (R9)', { todo: true }, async () => {
+test('T5: the first person in a household with no name is welcomed to Fledge (R9)', async () => {
   const who = person('five');
   await ready().invite(who.email, { new: true });
   const { landed } = await app.visitor().signIn(who);
@@ -100,7 +100,7 @@ test('T5: the first person in a household with no name is welcomed to Fledge (R9
   assert.doesNotMatch(landed.html, />Continue</);
 });
 
-test('T6: a person joining a household that has a name is welcomed to it (R10)', { todo: true }, async () => {
+test('T6: a person joining a household that has a name is welcomed to it (R10)', async () => {
   const first = person('six');
   const { householdId } = await ready().invite(first.email, { new: true });
   await app.rows('update households set name = $2 where id = $1', [householdId, 'Test Household Six']);
@@ -115,7 +115,7 @@ test('T6: a person joining a household that has a name is welcomed to it (R10)',
   assert.equal(members.length, 1, 'only the person who signed in has joined so far');
 });
 
-test('T7: a visitor with no session is sent to the sign-in screen (R13)', { todo: true }, async () => {
+test('T7: a visitor with no session is sent to the sign-in screen (R13)', async () => {
   for (const path of ['/', '/welcome', '/a-page-that-does-not-exist']) {
     const visitor = ready().visitor();
     const first = await visitor.request(path);
@@ -130,7 +130,7 @@ test('T7: a visitor with no session is sent to the sign-in screen (R13)', { todo
   assert.equal((await forged.open('/')).path, '/sign-in', 'a made-up cookie is not a session');
 });
 
-test('T8: "Sign out" ends the session at once (R15)', { todo: true }, async () => {
+test('T8: "Sign out" ends the session at once (R15)', async () => {
   const who = person('eight');
   await ready().invite(who.email);
   const visitor = app.visitor();
@@ -146,7 +146,7 @@ test('T8: "Sign out" ends the session at once (R15)', { todo: true }, async () =
   assert.equal((await visitor.open('/')).path, '/sign-in');
 });
 
-test('T8: "Not you? Sign out" on the welcome screen does the same (R15)', { todo: true }, async () => {
+test('T8: "Not you? Sign out" on the welcome screen does the same (R15)', async () => {
   const who = person('eight.welcome');
   await ready().invite(who.email);
   const visitor = app.visitor();
@@ -156,7 +156,7 @@ test('T8: "Not you? Sign out" on the welcome screen does the same (R15)', { todo
   assert.equal((await visitor.open('/welcome')).path, '/sign-in');
 });
 
-test('T8: "Sign out" on the refused screen returns to the sign-in screen (R15)', { todo: true }, async () => {
+test('T8: "Sign out" on the refused screen returns to the sign-in screen (R15)', async () => {
   const visitor = ready().visitor();
   const { landed } = await visitor.signIn(person('eight.refused'));
   assert.match(landed.html, /<form\b[^>]*action="\/sign-out"[^>]*>[\s\S]*?Sign out[\s\S]*?<\/form>/);
@@ -165,7 +165,7 @@ test('T8: "Sign out" on the refused screen returns to the sign-in screen (R15)',
   assert.equal((await visitor.open('/not-invited')).path, '/sign-in', 'the refused screen no longer shows the address');
 });
 
-test('T9: a session last used 8 days ago has ended (R14)', { todo: true }, async () => {
+test('T9: a session last used 8 days ago has ended (R14)', async () => {
   const who = person('nine');
   await ready().invite(who.email);
   const visitor = app.visitor();
@@ -176,7 +176,7 @@ test('T9: a session last used 8 days ago has ended (R14)', { todo: true }, async
   assert.equal((await visitor.open('/')).path, '/sign-in');
 });
 
-test('T10: a session last used 6 days ago is open, and using it gives 7 more days (R14)', { todo: true }, async () => {
+test('T10: a session last used 6 days ago is open, and using it gives 7 more days (R14)', async () => {
   const who = person('ten');
   await ready().invite(who.email);
   const visitor = app.visitor();
@@ -192,7 +192,7 @@ test('T10: a session last used 6 days ago is open, and using it gives 7 more day
   assert.ok(home.setCookie.some((line) => /session_token=/.test(line) && /Max-Age=604800/i.test(line)), 'and the cookie is renewed for 7 days');
 });
 
-test('T11: nothing from Google is kept but the name, the address and the account identifier (R18, R19, R28)', { todo: true }, async () => {
+test('T11: nothing from Google is kept but the name, the address and the account identifier (R18, R19, R28)', async () => {
   const who = person('eleven');
   await ready().invite(who.email);
   await app.visitor().signIn(who);
@@ -219,16 +219,25 @@ test('T11: nothing from Google is kept but the name, the address and the account
   }
 });
 
-test('T13: signing in or signing up with a password is refused (R1)', { todo: true }, async () => {
+test('T13: signing in or signing up with a password is refused (R1)', async () => {
   const who = person('thirteen');
   await ready().invite(who.email);
   // Made up for this run. It is never a real password.
   const typed = randomBytes(12).toString('hex');
+  const send = (visitor, path) => visitor.request(path, { method: 'POST', headers: { origin: app.origin, 'content-type': 'application/json' }, body: JSON.stringify({ email: who.email, password: typed, name: who.name }) });
+  const other = person('thirteen.signed-in');
+  await app.invite(other.email);
+  const signedIn = app.visitor();
+  await signedIn.signIn(other);
   for (const path of ['/api/auth/sign-up/email', '/api/auth/sign-in/email']) {
+    // With no session, the request is turned away to the sign-in screen like any other (R13).
     const visitor = app.visitor();
-    const reply = await visitor.request(path, { method: 'POST', headers: { origin: app.origin, 'content-type': 'application/json' }, body: JSON.stringify({ email: who.email, password: typed, name: who.name }) });
-    assert.ok(reply.status >= 400 && reply.status < 500, `${path} is refused, found ${reply.status}`);
+    const reply = await send(visitor, path);
+    assert.equal(reply.status, 307, `${path} is turned away`);
+    assert.equal(new URL(reply.headers.get('location'), app.origin).pathname, '/sign-in');
     assert.equal(visitor.hasSession(), false);
+    // With a session, it reaches the app, and the app has no such address.
+    assert.equal((await send(signedIn, path)).status, 404, `${path} does not exist`);
   }
   assert.deepEqual(await peopleWith(who.email), []);
   const signIn = await app.visitor().open('/sign-in');
@@ -236,7 +245,7 @@ test('T13: signing in or signing up with a password is refused (R1)', { todo: tr
   assert.match(signIn.text, /Sign in with Google/);
 });
 
-test('T16: an invited address that Google has not verified is refused (R25, R27)', { todo: true }, async () => {
+test('T16: an invited address that Google has not verified is refused (R25, R27)', async () => {
   const who = person('sixteen', { email_verified: false });
   await ready().invite(who.email);
   const visitor = app.visitor();
@@ -255,7 +264,7 @@ test('T16: an invited address that Google has not verified is refused (R25, R27)
   assert.equal(refusals[0].reason, 'not_verified');
 });
 
-test('T17: the daily job removes a refusal record after 30 days (R26)', { todo: true }, async () => {
+test('T17: the daily job removes a refusal record after 30 days (R26)', async () => {
   await ready().rows("insert into refused_sign_ins (email, reason, refused_at) values ('old.seventeen@test.example', 'not_on_list', now() - interval '31 days'), ('new.seventeen@test.example', 'not_on_list', now() - interval '29 days')");
   const reply = await fetch(app.origin + '/api/jobs/remove-old-refusals');
   assert.equal(reply.status, 200);
@@ -268,7 +277,7 @@ test('T17: the daily job removes a refusal record after 30 days (R26)', { todo: 
   assert.match(job.schedule, /^\d+ \d+ \* \* \*$/, 'it runs once every day');
 });
 
-test('T18: the sign-in button asks Google for the basic profile and the address only (R2)', { todo: true }, async () => {
+test('T18: the sign-in button asks Google for the basic profile and the address only (R2)', async () => {
   const signIn = await ready().visitor().open('/sign-in');
   assert.match(signIn.html, /<form\b[^>]*action="\/sign-in\/google"[^>]*method="post"|<form\b[^>]*method="post"[^>]*action="\/sign-in\/google"/i);
   const { status, google } = await app.visitor().pressSignIn();
@@ -282,7 +291,7 @@ test('T18: the sign-in button asks Google for the basic profile and the address 
   assert.equal(google.searchParams.get('prompt'), null);
 });
 
-test('T19: "Use another account" asks Google to show the account chooser (R16)', { todo: true }, async () => {
+test('T19: "Use another account" asks Google to show the account chooser (R16)', async () => {
   const visitor = ready().visitor();
   const { landed } = await visitor.signIn(person('nineteen'));
   const form = landed.html.match(/<form\b[^>]*action="\/sign-in\/google"[^>]*>[\s\S]*?<\/form>/i)?.[0] ?? '';
@@ -296,7 +305,7 @@ test('T19: "Use another account" asks Google to show the account chooser (R16)',
   assert.deepEqual(google.searchParams.get('scope').split(' ').sort(), ['email', 'openid', 'profile']);
 });
 
-test('T22: the screens show the name and address the stand-in gave, and nothing fixed (R24)', { todo: true }, async () => {
+test('T22: the screens show the name and address the stand-in gave, and nothing fixed (R24)', async () => {
   for (const key of ['twenty-two.a', 'twenty-two.b']) {
     const who = person(key, { name: `Name For ${key}` });
     await ready().invite(who.email);
@@ -312,7 +321,7 @@ test('T22: the screens show the name and address the stand-in gave, and nothing 
   assert.ok(landed.text.includes('Signed in as Twenty-Two.Refused@Test.Example'), 'the refused screen shows the address as Google gave it');
 });
 
-test('T23: taking an address off the list ends its sessions and deletes nothing else (R30, R31)', { todo: true }, async () => {
+test('T23: taking an address off the list ends its sessions and deletes nothing else (R30, R31)', async () => {
   const who = person('twenty-three');
   const { householdId } = await ready().invite(who.email);
   await app.rows('update households set name = $2 where id = $1', [householdId, 'Test Household Twenty-Three']);
@@ -332,7 +341,7 @@ test('T23: taking an address off the list ends its sessions and deletes nothing 
   assert.equal((await app.rows('select 1 from household_members where household_id = $1 and person_id = $2', [householdId, stored.id])).length, 1);
 });
 
-test('Home shows the name from Google and the household name once it exists, and nothing else (R24)', { todo: true }, async () => {
+test('Home shows the name from Google and the household name once it exists, and nothing else (R24)', async () => {
   const who = person('home');
   const { householdId } = await ready().invite(who.email);
   const visitor = app.visitor();
