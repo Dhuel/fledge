@@ -80,3 +80,11 @@ Four questions were put together, each with a suggested answer. The answer to al
 - **The repeated rows are removed from the sprint 001 order of work.**
 - **The owner creates the database account.** The project is then set up together. No password or connection detail is written in any file.
 - **This page is kept.**
+
+### The bare app and the sign-in library
+
+Three questions were put together on December 22, 2026. The answer was: "yes merge bare-app, Better Auth, 7 days"
+
+- **The bare app is merged into the main branch.** It is one page, built with Next.js, that passes every check.
+- **Sign-in uses the Better Auth library.** Auth.js version 5 and code written for Fledge alone were the options not chosen. Three points are confirmed before the specification is approved: password sign-in stays off, the exact tables it adds, and that its usage reporting can be switched off. If one fails, the choice returns to the owner.
+- **A session ends after 7 days without use.** 30 days was the option not chosen.

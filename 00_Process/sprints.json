@@ -73,7 +73,8 @@
         },
         {
           "title": "Services: design approved, and a bare app that passes the checks",
-          "feature": "services"
+          "feature": "services",
+          "done": "2026-12-22"
         },
         {
           "title": "Sign-in: design and specification approved",
