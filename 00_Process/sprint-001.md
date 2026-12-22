@@ -90,7 +90,7 @@ The designs for Services, Database, Sign-in and the first-visit Home were all ap
 
 - **The owner's Google sign-in credentials.** Sign-in cannot be built or tested until the owner creates them. They are not needed for the specification.
 - **A privacy notice is owed** before the first invited person signs in.
-- **The database password is reset before the tables are applied.** It was shown on a screen in a private conversation while the database was being set up. The database is empty, so nothing is at risk, and the owner resets the password before any table or record goes in. This step is still open. Removing the first connection did not change the password.
+- **The database password is reset before the tables are applied.** It was shown on a screen in a private conversation while the database was being set up. The database is empty, so nothing is at risk, and the owner resets the password before any table or record goes in. The owner reset it on December 22, 2026, so this step is closed on the owner's word. Applying the tables is still its own step, asked for separately once the database is connected to Fledge.
 - **The database is connected to the right project.** The owner created it on December 21, 2026. It is connected to Fledge once the app has a project with the hosting provider, in this order: remove the first connection, set up the Fledge project, connect the database to it. The owner removed the first connection on December 22, 2026. The other two steps are open.
 
 ## Lessons so far
