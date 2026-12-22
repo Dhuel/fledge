@@ -297,7 +297,7 @@ dt_hs, n_hs = data_table('home-set-up')
 h_proc = hist('process')
 h_proc = h_proc.replace('</ol>', '<li>Now: the hub became a short index, and each decision moved to its own page. Feedback: the index should summarize and link, and each decision needs its own record.</li></ol>')
 h_proc = h_proc.replace('<li>This page. Each section', '<li>One long page. Each section').replace('<li>Now: design first', '<li>Design first')
-h_proc = h_proc.replace('<li>Now: the hub became', '<li>The hub became').replace('</ol>', '<li>Each feature\'s record shows its Design steps, and the standards, access rules and storage notes are written for the features in sprint 001.</li><li>Ten standards for every design were added, drawn from the logo usage guideline.</li><li>The owner approved the standards, and two of their four checks were built.</li><li>All four checks were built. The script that builds these pages lives in the repository.</li><li>The owner added an eleventh standard, no dead-end screens, after a drawn screen led nowhere.</li><li>Now: the eleventh standard has its check, and every drawn screen lists its ways out.</li></ol>')
+h_proc = h_proc.replace('<li>Now: the hub became', '<li>The hub became').replace('</ol>', '<li>Each feature\'s record shows its Design steps, and the standards, access rules and storage notes are written for the features in sprint 001.</li><li>Ten standards for every design were added, drawn from the logo usage guideline.</li><li>The owner approved the standards, and two of their four checks were built.</li><li>All four checks were built. The script that builds these pages lives in the repository.</li><li>The owner added an eleventh standard, no dead-end screens, after a drawn screen led nowhere.</li><li>The eleventh standard has its check, and every drawn screen lists its ways out.</li><li>Now: pictures made only for a review are deleted once seen and answered.</li></ol>')
 
 
 SPRINT_Q = ('<div class="d-grid">'
@@ -486,6 +486,7 @@ PAGES = [
                   '<li>A question is shown only while it is open. Once it is answered, the section states the result. The question moves, with its options and the reason, to How it got here.</li>'
                   '<li>Screens start from the current app and use as little text as they can.</li>'
                   '<li>Nothing is removed. Earlier versions are listed at the foot of each page.</li>'
+                  '<li>A picture made only for a review is deleted once it has been seen and answered. The drawings on a record are part of the record, and stay.</li>'
                   '<li>Nothing is built until its decision is recorded.</li>'
                   '<li>Design first. Before an item is built, it also lists the standards it must meet, who may see and change it, and how its data is stored.</li>'
                   '</ul>')
@@ -515,7 +516,7 @@ PAGES = [
                    ('What the first run found', 'The process page scrolled sideways on a phone. It was fixed the same day.'),
                    ('Ways out', 'Every drawn screen lists at least one action and where it leads. This is the check for standard 11.'),
                ]), '11 standards', True, 'standards')
-         + blk('How it got here', h_proc, '10 versions, oldest first', False)),
+         + blk('How it got here', h_proc, '11 versions, oldest first', False)),
 ]
 
 _sp = json.load(open(os.path.join(proc, 'sprints.json'), encoding='utf-8'))

@@ -65,6 +65,8 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 
 - **Entering your information and Home once set up are approved. A goal is not needed to finish setup. Removing and exporting wait for the Settings, Savings and Goals pages.** "yes to all four, approve screens 3 and 4"
 
+- **Pictures made for a review are deleted once they have been seen and answered.** "delete images after you see and provide feedback on them. set that as a standard steering". It covers screenshots and captures made for a review. It does not cover drawings and files that are part of a record in this repository.
+
 ### The database account
 
 - **The owner created the database on Neon, through the hosting provider, on the free plan.** "added it". It holds nothing yet. It is connected to Fledge once the app has a project there, and no connection detail is written in this repository.
