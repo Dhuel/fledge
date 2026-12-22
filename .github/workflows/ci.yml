@@ -37,6 +37,8 @@ jobs:
         run: python3 scripts/design/build_site.py --check
       - name: Design pages meet the design standards
         run: node scripts/check-design.mjs
+      - name: Design pages fit a desktop and a phone screen
+        run: node scripts/check-widths.mjs
       - name: Tests
         run: npm test
 

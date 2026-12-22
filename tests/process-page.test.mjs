@@ -53,3 +53,8 @@ test('the page is a complete document with a title', () => {
   assert.ok(page.startsWith('<!DOCTYPE html>'));
   assert.match(page, /<title>[^<]+<\/title>/);
 });
+
+test('no column has a fixed width wider than a phone screen', () => {
+  const fixed = [...page.matchAll(/minmax\((\d+)px,/g)].map((m) => Number(m[1]));
+  assert.deepEqual(fixed.filter((px) => px > 358), []);
+});

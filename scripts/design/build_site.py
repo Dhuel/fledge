@@ -278,7 +278,7 @@ dt_hs, n_hs = data_table('home-set-up')
 h_proc = hist('process')
 h_proc = h_proc.replace('</ol>', '<li>Now: the hub became a short index, and each decision moved to its own page. Feedback: the index should summarize and link, and each decision needs its own record.</li></ol>')
 h_proc = h_proc.replace('<li>This page. Each section', '<li>One long page. Each section').replace('<li>Now: design first', '<li>Design first')
-h_proc = h_proc.replace('<li>Now: the hub became', '<li>The hub became').replace('</ol>', '<li>Each feature\'s record shows its Design steps, and the standards, access rules and storage notes are written for the features in sprint 001.</li><li>Ten standards for every design were added, drawn from the logo usage guideline.</li><li>Now: the owner approved the standards, and two of their four checks are built.</li></ol>')
+h_proc = h_proc.replace('<li>Now: the hub became', '<li>The hub became').replace('</ol>', '<li>Each feature\'s record shows its Design steps, and the standards, access rules and storage notes are written for the features in sprint 001.</li><li>Ten standards for every design were added, drawn from the logo usage guideline.</li><li>The owner approved the standards, and two of their four checks were built.</li><li>Now: all four checks are built. The script that builds these pages lives in the repository.</li></ol>')
 
 
 SPRINT_Q = ('<div class="d-grid">'
@@ -468,14 +468,15 @@ PAGES = [
                    ('What stays the same', 'The owner still approves each design before it counts as done.'),
                ])
                + '<h3 style="margin:16px 0 8px;font-size:16px;line-height:24px;font-weight:600">Checks for these standards</h3>'
-               '<p style="margin:0 0 8px">The owner asked for four checks. Two run before every commit now. Two need a browser, and are built when the script that builds these pages moves into the repository.</p>'
+               '<p style="margin:0 0 8px">The owner asked for four checks. All four are built. The first three run before every commit and again on GitHub.</p>'
                + record([
-                   ('Built', 'Every drawing on a design page has a text description.'),
-                   ('Built', 'Every stated contrast figure is recalculated from its two colors and must match.'),
-                   ('To build', 'Every design page is opened at phone width and must not scroll sideways.'),
-                   ('To build', 'A new Design step in the stage gate: checked at desktop and phone widths.'),
+                   ('Described drawings', 'Every drawing on a design page has a text description.'),
+                   ('Contrast', 'Every stated contrast figure is recalculated from its two colors and must match.'),
+                   ('Two widths', 'Every design page is opened at desktop width and at phone width, and must not scroll sideways.'),
+                   ('A Design step', 'A feature cannot leave Design until its page is recorded as checked at desktop and phone widths.'),
+                   ('What the first run found', 'The process page scrolled sideways on a phone. It was fixed the same day.'),
                ]), '10 standards, approved December 21, 2026', True, 'standards')
-         + blk('How it got here', h_proc, '7 versions, oldest first', False)),
+         + blk('How it got here', h_proc, '8 versions, oldest first', False)),
 ]
 
 _sp = json.load(open(os.path.join(proc, 'sprints.json'), encoding='utf-8'))
@@ -557,6 +558,7 @@ def sprint_badge(k):
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 EXTRA_CSS = '''
 .d-crumb{margin:0 0 12px;font-size:13px}
+@media (max-width:760px){#steps table{min-width:0}#steps td,#steps th{padding-left:8px;padding-right:8px}}
 .d-rec{margin:0;border:1px solid #d9e0ea;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .d-rec>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;padding:10px 16px;border-top:1px solid #d9e0ea}
 .d-rec>div:first-child{border-top:0}
@@ -695,7 +697,7 @@ index = '''<!DOCTYPE html>
 <li><b>Logo construction decided.</b> The drawing is centered in its grid, the tile keeps its proportions, and sizes under 24 pixels get their own drawing.</li>
 <li><b>Logo usage joined sprint 001.</b> It is tracked as its own feature, with the name and logo mark left as approved.</li>
 <li><b>Logo usage approved.</b> Seven sections, each agreed in turn. Seven of nine features have finished Design.</li>
-<li><b>Standards set for every design.</b> Measured, shown in pictures, checked against published guidance and at two screen widths. Two checks enforce them.</li>
+<li><b>Standards set for every design.</b> Measured, shown in pictures, checked against published guidance and at two screen widths. Four checks enforce them.</li>
 <li><b>Build script moved into the repository.</b> The pages are built by a script in the scripts folder, and a check stops a page being edited by hand.</li>
 </ol></div></details>
 %s

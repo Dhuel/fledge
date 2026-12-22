@@ -558,7 +558,6 @@ CSS = '''
 .l-stage{border:1px solid #d9e0ea;border-radius:6px;min-height:104px;display:flex;align-items:center;justify-content:center;padding:12px}
 .l-cons{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .l-meas{margin:0;padding-left:18px;color:#475467;font-size:13px;line-height:20px}
-@media (max-width:760px){#steps table{min-width:0}#steps td,#steps th{padding-left:8px;padding-right:8px}}
 .l-ok{border-color:rgba(21,128,61,.5)}
 .l-ok>b{color:#15803d}
 .l-bad{border-color:rgba(180,83,9,.5)}

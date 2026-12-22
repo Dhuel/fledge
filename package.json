@@ -20,7 +20,8 @@
     "check:built": "python scripts/design/build_site.py --check",
     "check:readme": "node scripts/readme-status.mjs --check",
     "check:design": "node scripts/check-design.mjs",
-    "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:built && npm run check:design && npm test",
+    "check:widths": "node scripts/check-widths.mjs",
+    "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:built && npm run check:design && npm run check:widths && npm test",
     "hooks": "git config core.hooksPath .githooks"
   }
 }

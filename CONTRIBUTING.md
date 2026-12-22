@@ -14,7 +14,7 @@ Thank you for your interest in Fledge. Fledge is open source under the [MIT Lice
 
 ## Set up
 
-Fledge needs Node.js 22 or later, and Python 3 for the script that builds the design pages. After cloning, turn the checks on once:
+Fledge needs Node.js 22 or later, and Python 3 for the script that builds the design pages, and Chrome, Chromium or Edge for the check that opens them. After cloning, turn the checks on once:
 
 ```
 npm run hooks
@@ -36,6 +36,7 @@ npm run check
 | README check | A status table in the README that no longer matches the records |
 | Build check | A design page that was edited by hand, or that no longer matches the script that builds it |
 | Design check | A drawing with no text description, or a contrast figure that does not match its two colors |
+| Width check | A design page that scrolls sideways at desktop or phone width |
 | Tests | Any change that breaks a tested rule |
 
 The same checks run on GitHub for every push and pull request, along with a secret scan of the full history.

@@ -6,7 +6,7 @@ Every feature moves through the same six stages, in order. It moves on only when
 
 | Stage | What happens | Steps that must be complete |
 |---|---|---|
-| 01 Design | Mockups, options and decisions | Mockup agreed. Open questions answered. Standards listed. Access defined. Data storage defined. Owner approves. |
+| 01 Design | Mockups, options and decisions | Mockup agreed. Open questions answered. Standards listed. Access defined. Data storage defined. Checked at desktop and phone widths. Owner approves. |
 | 02 Specification | The design is written up as requirements | Requirements written. Acceptance tests described. Access rules written. Data model written. Owner approves. |
 | 03 Build | Tests first, then the code that passes them | Tests written before the code. Tests pass. Automated checks pass. |
 | 04 Review | The work is checked by someone who did not write it | Second review done. Built screen matches the mockup. Owner approves. |

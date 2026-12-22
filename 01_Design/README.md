@@ -26,8 +26,9 @@ A feature leaves Design when all of these are confirmed:
 - [ ] The standards it must meet are listed.
 - [ ] Who may see and change it is defined.
 - [ ] How its data is stored is defined.
+- [ ] Its page is checked at desktop and phone widths.
 
-The owner's approval is the sixth and last step. Each step is recorded in [`00_Process/features.json`](../00_Process/features.json), and a feature cannot move on until all six are marked complete.
+The owner's approval is the seventh and last step. Each step is recorded in [`00_Process/features.json`](../00_Process/features.json), and a feature cannot move on until all seven are marked complete.
 
 ## Why the folders are numbered
 

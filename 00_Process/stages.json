@@ -9,6 +9,7 @@
         { "id": "standards-listed", "label": "Standards listed" },
         { "id": "access-defined", "label": "Who may see and change it is defined" },
         { "id": "data-defined", "label": "How its data is stored is defined" },
+        { "id": "widths-checked", "label": "Checked at desktop and phone widths" },
         { "id": "owner-approved", "label": "Owner approves the design" }
       ]
     },

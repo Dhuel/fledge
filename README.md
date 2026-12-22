@@ -15,15 +15,15 @@ Fledge is in the design stage. There is no app code here yet. The table shows ea
 <!-- status:start -->
 | Area | Stage | Progress |
 |---|---|---|
-| Name and logo | Design | All 6 steps complete |
-| Colors | Design | All 6 steps complete |
-| Logo usage | Design | All 6 steps complete |
-| Database | Design | All 6 steps complete |
-| Services | Design | All 6 steps complete |
-| Sign-in screens | Design | All 6 steps complete |
-| Home on a first visit | Design | All 6 steps complete |
-| Entering your information | Design | 2 of 6 steps complete |
-| Home once set up | Design | 1 of 6 steps complete |
+| Name and logo | Design | All 7 steps complete |
+| Colors | Design | All 7 steps complete |
+| Logo usage | Design | All 7 steps complete |
+| Database | Design | All 7 steps complete |
+| Services | Design | All 7 steps complete |
+| Sign-in screens | Design | All 7 steps complete |
+| Home on a first visit | Design | All 7 steps complete |
+| Entering your information | Design | 2 of 7 steps complete |
+| Home once set up | Design | 1 of 7 steps complete |
 <!-- status:end -->
 
 The first version covers savings and goals. Spending and holdings come later.
@@ -105,6 +105,7 @@ The pages are rebuilt from [`01_Design`](01_Design/) and [`00_Process`](00_Proce
 | Wording checked for clarity before every commit | `scripts/check-text.mjs`, [the writing checklist](docs/WRITING.md) |
 | A README status table built from the records, and checked before every commit | `scripts/readme-status.mjs` |
 | Design pages built by a script, and checked against it before every commit | `scripts/design/`, [`01_Design`](01_Design/) |
+| Design pages opened at desktop and phone widths, and stopped if one scrolls sideways | `scripts/check-widths.mjs` |
 | Design pages checked for described drawings and correct contrast figures | `scripts/check-design.mjs`, [the design standards](https://dhuel.github.io/fledge/01_Design/process/working-rules.html#standards) |
 | Issue forms and a pull request checklist | `.github/` |
 | Automatic dependency updates | `.github/dependabot.yml` |

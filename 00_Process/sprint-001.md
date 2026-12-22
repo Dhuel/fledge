@@ -11,7 +11,7 @@ December 22, 2026 to January 4, 2027.
 | Database | Set up empty on Neon, from the approved design |
 | Services | Design approved, and a bare app that passes the checks |
 | Sign-in | Design approved, then specification approved |
-| First-visit Home | Design approved, all six steps |
+| First-visit Home | Design approved, every step |
 | Build script | The script that builds the design pages lives in this repository |
 | Approvals | The owner approves the name and the colors |
 | Logo usage | The guideline for drawing, sizing and placing the logo is approved |

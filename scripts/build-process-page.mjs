@@ -38,10 +38,10 @@ p{margin:4px 0 0}
 table{border-collapse:collapse;width:100%;min-width:640px}
 th,td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid #d9e0ea}
 th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#667085;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
 .card{border:1px solid #d9e0ea;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:16px;display:flex;flex-direction:column;gap:8px}
 .card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
-.grid.wide{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr))}
 .bar{display:flex;gap:3px;height:8px}
 .bar span{flex:1;border-radius:4px;background:#d9e0ea}
 .bar span.on{background:#7e22ce}
