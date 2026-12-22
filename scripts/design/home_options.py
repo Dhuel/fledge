@@ -68,12 +68,12 @@ def svg(name):
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % ICON[name]
 
 
-def navs(tall=False):
+def navs(tall=False, done=0):
     """The grouped navigation: a small heading for each group, an icon for each link, and a label on a page not yet switched on."""
     out = []
     for head, names in GROUPS:
         links = ''.join('<span class="nav%s"%s>%s%s%s</span>' % (' on' if n == 'Home' else '', ' style="min-height:%dpx"' % FIELD_H if tall else '', svg(n), n,
-                                                               '<span class="pill">Set up</span>' if n in ('Savings', 'Goals') else '') for n in names)
+                                                               '<span class="pill">Set up</span>' if (n == 'Savings' and done < 2) or n == 'Goals' else '') for n in names)
         out.append('<div class="grp"><span class="gh">%s</span>%s</div>' % (head, links))
     return ''.join(out)
 
@@ -83,15 +83,15 @@ def q(opened=False):
     return '<span class="q%s" role="img" aria-label="More about setup"><i>?</i>%s</span>' % (' open' if opened else '', tip)
 
 
-def shell(body, name, leads, phone=False):
+def shell(body, name, leads, phone=False, page=None, done=0):
     """The app frame for options B and C: grouped navigation with icons when wide, and the menu drawn open on a phone."""
-    side = '<div class="side">%s%s</div>' % (logo.lockup_html(), navs())
+    side = '<div class="side">%s%s</div>' % (logo.lockup_html(), navs(done=done))
     top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV_UP)
     panel = ('<div class="panel">%s<div class="who">%s<span class="btn" style="min-height:%dpx;padding:4px 12px">Sign out</span></div></div>'
-             % (navs(tall=True), ph('name from Google'), FIELD_H)) if phone else ''
+             % (navs(tall=True, done=done), ph('name from Google'), FIELD_H)) if phone else ''
     bar = '<div class="bar">%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % ph('name from Google')
     return ('<div class="d-frame"%s inert><div class="mk-entry opt%s">%s%s%s<div class="main">%s<div class="body">%s</div></div></div></div>'
-            % (entry.attrs(PAGE_NO, name, leads + [('Savings or Goals in the navigation', 'the setup step that switches that page on'), ('Settings in the navigation', 'Settings'), entry.OUT_SIGN]),
+            % (entry.attrs(page or PAGE_NO, name, leads + [('Savings or Goals in the navigation', 'that page once its step is done, and the step itself before then'), ('Settings in the navigation', 'Settings'), entry.OUT_SIGN]),
                ' phone' if phone else '', top if phone else '', panel, '' if phone else side, '' if phone else bar, body))
 
 
@@ -218,5 +218,61 @@ def question():
         ['Keep the approved screen. Only the agreed redraw is done: the centered logo and the folded phone menu.',
          'The lighter step: the title alone, plain numbered rows, help folded away, shorter cards.',
          'The fuller step: a notice bar, a strip of first actions and a card of key figures.'],
-        'a or b. The approved screen already follows the current app in its width, its grouped navigation and its title. B only trims its text. '
-        'C looks most like the current app, but most of it is empty until a person has entered something. It suits Home after setup better than a first visit.') + '</div>'
+        'b, on December 22, 2026, with three things removed: the count of steps, the two cards under the list, and the About card. The suggestion was a or b. The approved screen already follows the current app in its width, its grouped navigation and its title. B only trims its text. '
+        'C looks most like the current app, but most of it is empty until a person has entered something. It suits Home after setup better than a first visit.', 'b') + '</div>'
+
+
+# ---------------------------------------------------------------- the option the owner chose: B, with three things removed
+
+CHOSEN_PAGE = '2'
+CHOSEN_HELP = 'Each step switches on a page: step 2 Savings, step 3 Goals. A saved step can be changed.'
+
+
+def chosen(done=0, phone=False, opened=False):
+    """The chosen first-visit Home: the title, the Set up heading with its "?", and three numbered rows. Nothing else."""
+    out = []
+    for i, title in enumerate(STEP_TITLES):
+        action = STEPS[i][0]
+        if i < done:
+            out.append('<div class="item"><div class="txt"><p class="tt">%d. %s</p></div><span class="good">%sDone</span><span class="btn">Change</span></div>' % (i + 1, title, entry.TICK))
+        elif i == done:
+            out.append('<div class="item nx"><div class="txt"><p class="tt">%d. %s</p></div><span class="info">Next</span><span class="btn pri">%s</span></div>' % (i + 1, title, action))
+        else:
+            out.append('<div class="item"><div class="txt"><p class="tt">%d. %s</p></div><span class="btn">%s</span></div>' % (i + 1, title, action))
+    tip = '<span class="tipf"><span>%s</span><span class="btn">Close</span></span>' % CHOSEN_HELP if opened else ''
+    mark = '<span class="q%s" role="img" aria-label="More about setup"><i>?</i>%s</span>' % (' open' if opened else '', tip)
+    body = ('<div class="full"><div class="head"><h3 class="w">Home</h3></div>'
+            '<div class="setup"><div class="sethead"><span style="display:flex;align-items:center;gap:4px">Set up%s</span></div>%s</div></div>' % (mark, ''.join(out)))
+    leads = [('Change', 'that step, opened with its saved values')] if done else []
+    for i in range(done, 3):
+        where = 'setup step %d' % (i + 1)
+        leads.append((STEPS[i][0], where))
+    leads.append(('Close', 'the same Home, with the note closed') if opened else ('The ?', 'the same Home, with a short note floating over it'))
+    name = ('Home on a first visit, as chosen' if done == 0 else 'Home with %d of 3 steps done, as chosen' % done)
+    name += (', on a phone with the menu open' if phone else '') + (', with the note open' if opened else '')
+    return shell(body, name, leads, phone, CHOSEN_PAGE, done)
+
+
+def proposed():
+    points = logo.ul([
+        'The owner chose option B on December 22, 2026, with three things removed: the "0 of 3 done" label, the two cards under the list, and the "About this page" card.',
+        'What is left: the title, the Set up heading with its "?", and the three numbered steps. One button is filled.',
+        'The word Next marks the step to do. A finished step shows the word Done with a tick, and a Change button.',
+        'All explanation sits behind the "?". Its note floats over the page and moves nothing.',
+        'The space under the list is empty on a wide screen. It is drawn as it will look, and nothing is added to fill it.',
+        'When the third step is saved or skipped, this screen is replaced by <a href="4-home-set-up.html">Home once set up</a>. There is no state with all three steps ticked.',
+    ])
+    return (points + '<div class="e-frames">'
+            + '<figure class="e-fig o-frame">%s<figcaption>The first visit, on a wide screen. Step 1 is marked Next and holds the filled button.</figcaption></figure>' % chosen()
+            + '<figure class="e-fig o-frame">%s<figcaption>With the "?" open. Two short sentences, and a Close button.</figcaption></figure>' % chosen(opened=True)
+            + '<figure class="e-fig o-frame">%s<figcaption>After step 1. It shows Done and can be changed. Step 2 is marked Next.</figcaption></figure>' % chosen(done=1)
+            + '<figure class="e-fig o-frame">%s<figcaption>After step 2. Savings is switched on, so its label is gone from the navigation. Step 3 is marked Next. Saving or skipping it opens Home once set up.</figcaption></figure>' % chosen(done=2)
+            + '<figure class="e-fig o-frame">%s<figcaption>On a phone, 390 pixels wide, with the menu open. Each button takes the full width under its step.</figcaption></figure>' % chosen(phone=True)
+            + '</div><h3 class="e-h">Where each button leads</h3>' + entry.ways_out(CHOSEN_PAGE)
+            + '<h3 class="e-h">What this would change elsewhere</h3>' + logo.rec([
+                ('Entering your information', 'Its drawing of Home with one step done shows a greeting, a progress bar, a count of steps and a help line under each step. It would be redrawn to match.'),
+                ('Entering your information, the walk', 'It says a canceled step returns to Home where the earlier steps are ticked. That still holds. Its wording about the progress bar would go.'),
+                ('Home once set up', 'Nothing. It replaces this screen when setup ends, as before.'),
+                ('Sign-in', 'Nothing. Its welcome screen still leads to step 1.'),
+                ('The approved mockup below', 'It stays as the approved screen until the owner approves this one.'),
+            ]))

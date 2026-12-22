@@ -399,7 +399,7 @@ PAGES = [
          + blk('Data this step uses', dt_si, '%d items' % n_si)
          + history('d6', [('<li>Now: brought back', '<li>Brought back'), ('</ol>', '<li>Narrowed to Google sign-in. The second-step and recover-access screens are retired, and invented names are replaced by labelled boxes.</li><li>The welcome screen is split in two. The first person names the household, so their welcome cannot show a name that does not exist yet.</li><li>The four screens are agreed and the design is approved.</li><li>Now: the specification is approved. It adds a refused screen for an address Google has not confirmed.</li><li>That screen gains a next step, and the "Use another account" button gains side padding on both refused screens.</li></ol>')])),
     dict(k='d4', path='screens/2-home-first-visit.html', group='Screens', code='D4', title='2. Home on a first visit: setup',
-         status=('Decided', 'd-done'), outcome='Three setup steps for savings and goals. Screen agreed', decided='December 21, 2026', css=css_new,
+         status=('Decided', 'd-done'), outcome='Three setup steps for savings and goals. Screen agreed. A simpler drawing is proposed', decided='December 21, 2026', css=css_new + '\n' + entry.CSS + opts.CSS,
          body=record([
              ('Decision', '<b>Three setup steps:</b> name the household, add a first saving, set a first goal. Each step switches on its page. Decided December 21, 2026.'),
              ('First version', 'Savings and goals, plus the settings they need. There is no connection to bank or broker accounts yet. A person types in their own figures.'),
@@ -409,7 +409,9 @@ PAGES = [
              ('No invented data', 'Fledge never shows made-up figures, and there is no sample household. An empty section stays empty until real figures exist.'),
              ('Where its data is kept', 'In the households, savings and goals tables, drawn on the Database record.'),
              ('What depends on it', 'The entry screens, which are the screens behind its three setup steps.'),
-         ]) + blk('Mockup', '<ul class="d-points">\n<li><span class="d-pt">1</span><span>A setup list leads the page until all three steps are done.</span></li>\n<li><span class="d-pt">2</span><span>One step is marked as next and has the only filled button.</span></li>\n<li><span class="d-pt">3</span><span>Menu items carry "Set up" until their step is done.</span></li>\n<li><span class="d-pt">4</span><span>Empty sections show no figures, so nothing reads as a real zero.</span></li>\n<li><span class="d-pt">5</span><span>A dashed box marks where a real value appears. Nothing on the drawing is invented.</span></li>\n</ul>' + home_new, 'numbered points match the notes above the screen')
+             ('Proposed change', 'A simpler drawing of this screen, chosen by the owner from three options on December 22, 2026. It waits for the owner\'s approval and is drawn first below. The approved mockup stays under it.'),
+         ]) + blk('Proposed replacement', opts.proposed(), '5 drawings, waiting for approval', True, 'proposed')
+         + blk('Mockup', '<ul class="d-points">\n<li><span class="d-pt">1</span><span>A setup list leads the page until all three steps are done.</span></li>\n<li><span class="d-pt">2</span><span>One step is marked as next and has the only filled button.</span></li>\n<li><span class="d-pt">3</span><span>Menu items carry "Set up" until their step is done.</span></li>\n<li><span class="d-pt">4</span><span>Empty sections show no figures, so nothing reads as a real zero.</span></li>\n<li><span class="d-pt">5</span><span>A dashed box marks where a real value appears. Nothing on the drawing is invented.</span></li>\n</ul>' + home_new, 'numbered points match the notes above the screen')
          + blk('Ways out of this screen', leads_rows(['HomeNew']), 'where each button leads', True, 'ways')
          + blk('Data this step uses', dt_hf, '%d items' % n_hf)
          + history('d4', [('<li>Now: a first-visit Home.', '<li>A first-visit Home.'), ('</ol>', '<li>Redrawn for savings and goals. The four earlier questions were written for accounts, holdings and spending, and are retired. The sample-data option and the invented household are removed.</li><li>Now: the redrawn screen is agreed and the design is approved.</li></ol>')])),
@@ -463,7 +465,7 @@ PAGES = [
          + blk('Data this step uses', dt_fl, '%d items' % n_fl)
          + blk('How it got here', '<ol><li>Home once set up was approved in its first state: one saving and one goal, or no goal yet.</li><li>The owner asked to see Home with everything entered before building. The full state was drawn, wide and on a phone, with one note open.</li><li>Now: parked by the owner until after the first build. The remaining states are not drawn.</li></ol>', '3 versions, oldest first', False)),
     dict(k='d15', path='screens/home-first-visit-options.html', group='Screens', code='D15', title='Home on a first visit: options',
-         status=('For review', 'd-park'), outcome='Three drawings to choose from: as approved, a lighter step, and a fuller step', decided='', when='Opened: December 22, 2026', css=css_new + '\n' + entry.CSS + opts.CSS,
+         status=('Chosen', 'd-park'), outcome='The owner chose option B with three things removed. It is drawn on the first-visit Home record', decided='', when='Chosen: December 22, 2026', css=css_new + '\n' + entry.CSS + opts.CSS,
          body=record([
              ('What this is', 'A review page. It holds options for the owner to choose from. Nothing on it is approved, and the approved record is not changed.'),
              ('Why', 'The owner found the first-visit Home "probably ok as is" but lacking beside the current app, in layout, look and what is shown, and asked for options.'),
@@ -474,8 +476,8 @@ PAGES = [
          + blk('Where each button leads', opts.actions(), 'the same three steps in every option', True, 'actions')
          + blk('Measurements', opts.measurements(), '7 measurements', True, 'measurements')
          + blk('Contrast', opts.contrast(), '9 pairings measured', True, 'contrast')
-         + blk('Open question', opts.question(), '1 question for the owner', True, 'questions')
-         + blk('How it got here', '<ol><li>The first-visit Home was approved on December 21, 2026.</li><li>A list of differences from the current app was offered as numbered points.</li><li>Now: the owner asked for drawn options in place of the list. Three are drawn.</li></ol>', '3 versions, oldest first', False)),
+         + blk('The question, answered', opts.question(), 'Q35: option B, with three things removed', False, 'questions')
+         + blk('How it got here', '<ol><li>The first-visit Home was approved on December 21, 2026.</li><li>A list of differences from the current app was offered as numbered points.</li><li>The owner asked for drawn options in place of the list. Three were drawn.</li><li>Now: the owner chose B without the count of steps, the two cards under the list and the About card. It is drawn on <a href="2-home-first-visit.html#proposed">the first-visit Home record</a> for approval.</li></ol>', '4 versions, oldest first', False)),
     dict(k='d7', path='process/stages-and-folders.html', group='Process', code='D7', title='Development stages and folders',
          status=('Decided', 'd-done'), outcome='Six stages. Code lives in the framework\'s usual place', decided='December 21, 2026', css='',
          body=record([
@@ -753,7 +755,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Which <a href="screens/home-first-visit-options.html">first-visit Home</a>: as approved, a lighter step toward the current app, or a fuller one. The <a href="screens/1-sign-in.html">sign-in</a> build may start. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked until after it.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Approval of the simpler <a href="screens/2-home-first-visit.html#proposed">first-visit Home</a>, chosen from three options. The <a href="screens/1-sign-in.html">sign-in</a> build may start. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked until after it.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>
