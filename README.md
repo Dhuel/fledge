@@ -112,7 +112,7 @@ The pages are rebuilt from [`01_Design`](01_Design/) and [`00_Process`](00_Proce
 | A README status table built from the records, and checked before every commit | `scripts/readme-status.mjs` |
 | Design pages built by a script, and checked against it before every commit | `scripts/design/`, [`01_Design`](01_Design/) |
 | Design pages opened at desktop and phone widths, and stopped if one scrolls sideways | `scripts/check-widths.mjs` |
-| Design pages checked for described drawings and correct contrast figures | `scripts/check-design.mjs`, [the design standards](https://dhuel.github.io/fledge/01_Design/process/working-rules.html#standards) |
+| Design pages checked for described drawings, correct contrast figures, a way out of every screen, and every opened screen shown or named | `scripts/check-design.mjs`, [the design standards](https://dhuel.github.io/fledge/01_Design/process/working-rules.html#standards) |
 | Issue forms and a pull request checklist | `.github/` |
 | Automatic dependency updates | `.github/dependabot.yml` |
 | How to work on the project, and how to report a security problem | [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) |

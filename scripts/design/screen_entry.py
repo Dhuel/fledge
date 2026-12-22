@@ -130,7 +130,7 @@ def ways_out(page):
 
 
 OUT_SIGN = ('Sign out', 'the sign-in screen')
-OUT_NAV = ('Home, Savings, Goals or Settings in the navigation', 'that page')
+OUT_NAV = ('The navigation', 'Home, Savings, Goals or Settings')
 
 
 def ph(text):

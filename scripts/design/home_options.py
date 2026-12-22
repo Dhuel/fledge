@@ -91,7 +91,7 @@ def shell(body, name, leads, phone=False, page=None, done=0):
              % (navs(tall=True, done=done), (ph('household name') if done else '') + ph('name from Google'), FIELD_H)) if phone else ''
     bar = '<div class="bar">%s%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % (ph('household name') if done else '', ph('name from Google'))
     return ('<div class="d-frame"%s inert><div class="mk-entry opt%s">%s%s%s<div class="main">%s<div class="body">%s</div></div></div></div>'
-            % (entry.attrs(page or PAGE_NO, name, leads + [('Savings or Goals in the navigation', 'that page once its step is done, and the step itself before then'), ('Settings in the navigation', 'Settings'), entry.OUT_SIGN]),
+            % (entry.attrs(page or PAGE_NO, name, leads + [('Savings or Goals in the navigation', 'Savings or Goals, once its step is done'), ('Settings in the navigation', 'Settings'), entry.OUT_SIGN]),
                ' phone' if phone else '', top if phone else '', panel, '' if phone else side, '' if phone else bar, body))
 
 
@@ -160,7 +160,7 @@ def mockups(approved):
     b = ('<h3 class="e-h">%sA lighter step toward the current app</h3><div class="e-frames">' % tag('B')
          + '<figure class="e-fig o-frame">%s<figcaption>Option B on a wide screen. The word Home alone as the title, plain numbered rows with each button in a column at the right, and the help folded behind the "?" and "About this page".</figcaption></figure>' % option_b()
          + '<figure class="e-fig o-frame">%s<figcaption>Option B with the "?" open. The note floats over the page and moves nothing.</figcaption></figure>' % option_b(opened=True)
-         + '<figure class="e-fig o-frame">%s<figcaption>Option B on a phone, 390 pixels wide, with the menu open.</figcaption></figure>' % option_b(phone=True)
+         + '<figure class="e-fig o-frame">%s<figcaption>Option B on a phone, 390 pixels wide, with the menu open. The menu leads to Savings or Goals, to Settings, and through Sign out to the sign-in screen. Each step button opens setup step 1, setup step 2 or setup step 3.</figcaption></figure>' % option_b(phone=True)
          + '</div>')
     c = ('<h3 class="e-h">%sA fuller step: layout, look and what is shown</h3><div class="e-frames">' % tag('C')
          + '<figure class="e-fig o-frame">%s<figcaption>Option C on a wide screen. A notice bar with the one filled button, a tinted strip of first actions, then a card of key figures that says none exists yet.</figcaption></figure>' % option_c()
@@ -270,11 +270,11 @@ def proposed():
             + '<figure class="e-fig o-frame">%s<figcaption>With the "?" open. Two short sentences, and a Close button.</figcaption></figure>' % chosen(opened=True)
             + '<figure class="e-fig o-frame">%s<figcaption>After step 1. It shows Done and can be changed, and the household name now shows in the top bar. Step 2 is the current step.</figcaption></figure>' % chosen(done=1)
             + '<figure class="e-fig o-frame">%s<figcaption>After step 2. Savings is switched on, so its label is gone from the navigation. Step 3 is the current step. Saving or skipping it on its form opens Home once set up.</figcaption></figure>' % chosen(done=2)
-            + '<figure class="e-fig o-frame">%s<figcaption>On a phone, 390 pixels wide, with the menu open. Each button takes the full width under its step.</figcaption></figure>' % chosen(phone=True)
+            + '<figure class="e-fig o-frame">%s<figcaption>On a phone, 390 pixels wide, with the menu open. Each button takes the full width under its step. The menu leads to Savings or Goals, to Settings, and through Sign out to the sign-in screen.</figcaption></figure>' % chosen(phone=True)
             + '</div><h3 class="e-h">Where a step\'s button leads</h3>'
             '<p style="margin:0">Each step opens its own form. This is the form behind step 1, as approved on <a href="3-information-entry.html#mockups">entering your information</a>. '
             '<b>Save and continue</b> saves the step and opens the next one. <b>Cancel</b> returns to Home with nothing saved. Step 3 also has <b>Skip for now</b>.</p><div class="e-frames">'
-            + '<figure class="e-fig o-frame">%s<figcaption>The form behind "Name your household". Its navigation is drawn in the earlier style and is redrawn with the other mockups.</figcaption></figure>'
+            + '<figure class="e-fig o-frame">%s<figcaption>The form behind "Name your household", which is setup step 1. Setup step 2 and setup step 3 have the same shape and are drawn on entering your information. Its navigation is in the earlier style and is redrawn with the other mockups.</figcaption></figure>'
             % entry.frame(entry.step(1), 'Name your household', entry.STEP1, 'Save and continue', [('Save and continue', 'step 2'), ('Cancel', 'Home, with nothing saved')], CHOSEN_PAGE)
             + '</div><h3 class="e-h">Where each button leads</h3>' + entry.ways_out(CHOSEN_PAGE)
             + '<h3 class="e-h">What it changed elsewhere</h3>' + logo.rec([

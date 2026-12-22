@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { contrastRatio, drawingProblems, contrastProblems, flowProblems } from '../scripts/check-design.mjs';
+import { contrastRatio, drawingProblems, contrastProblems, flowProblems, destinationName, destinationProblems } from '../scripts/check-design.mjs';
 
 test('black on white measures 21 to 1, and the order of the colors does not matter', () => {
   assert.equal(Math.round(contrastRatio('#000000', '#ffffff')), 21);
@@ -92,4 +92,34 @@ test('a way out needs both an action and where it leads', () => {
 
 test('only drawn screens are checked for ways out', () => {
   assert.deepEqual(flowProblems('<div class="d-framework">Not a screen</div><div class="card">A card</div>'), []);
+});
+
+test('where a way out leads is cut down to the name of the screen', () => {
+  assert.equal(destinationName('the same Home, with the note open'), 'home');
+  assert.equal(destinationName(' The sign-in screen '), 'sign-in screen');
+  assert.equal(destinationName('that step, opened with its saved values'), 'step');
+});
+
+test('a screen that a button opens must be drawn on the page or named in a caption', () => {
+  const page = '<div class="d-frame" data-screen="Home" data-leads="Add a saving = the saving form"></div>';
+  const problems = destinationProblems(page);
+  assert.equal(problems.length, 1);
+  assert.match(problems[0].message, /saving form/);
+});
+
+test('a screen drawn on the same page counts as shown', () => {
+  const page = '<div class="d-frame" data-screen="Home" data-leads="Add a saving = the saving form"></div>'
+    + '<div class="d-frame" data-screen="The saving form" data-leads="Cancel = Home"></div>';
+  assert.deepEqual(destinationProblems(page), []);
+});
+
+test('a screen named in a caption counts as named', () => {
+  const page = '<figure><div class="d-frame" data-screen="Home" data-leads="Sign out = the sign-in screen"></div>'
+    + '<figcaption>Sign out opens the <b>sign-in screen</b>.</figcaption></figure>';
+  assert.deepEqual(destinationProblems(page), []);
+});
+
+test('a missing screen is reported once for a page, however many buttons open it', () => {
+  const frame = '<div class="d-frame" data-screen="Home" data-leads="Sign out = the sign-in screen"></div>';
+  assert.equal(destinationProblems(frame + frame).length, 1);
 });

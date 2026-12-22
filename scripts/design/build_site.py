@@ -527,7 +527,7 @@ PAGES = [
                   '<li>Nothing is built until its decision is recorded.</li>'
                   '<li>Design first. Before an item is built, it also lists the standards it must meet, who may see and change it, and how its data is stored.</li>'
                   '</ul>')
-         + blk('Standards for every design', '<p style="margin:0 0 8px">Eleven standards. Ten were set after the <a href="../brand/logo-usage.html">logo usage</a> guideline was reviewed. That page is the worked example of each one, and the owner approved their wording on December 21, 2026. The owner added the eleventh the same day and approved it with its check.</p>'
+         + blk('Standards for every design', '<p style="margin:0 0 8px">Twelve standards. Ten were set after the <a href="../brand/logo-usage.html">logo usage</a> guideline was reviewed. That page is the worked example of each one, and the owner approved their wording on December 21, 2026. The owner added the eleventh the same day and approved it with its check. The twelfth was added on December 22, 2026.</p>'
                + record([
                    ('1. Measure it', 'Give every size in pixels and as a proportion. State the margins, the padding and the clear space.'),
                    ('2. Show it', 'Every rule and every measurement has a picture of the real thing in its real setting. Text alone is not enough.'),
@@ -540,11 +540,12 @@ PAGES = [
                    ('9. As much detail as clarity needs', 'Add detail where it answers a question a reader would ask. Leave out the rest.'),
                    ('10. Show results, not answered questions', 'A question shows only while it is open. Once it is answered, the section states the result. The question moves, with its options and the reason, to How it got here. The owner set this one separately, the same day.'),
                    ('11. No dead-end screens', 'Every screen has a reason for the person to be there, something to do and a way out. A flow is walked from end to end, from the person\'s side, before any screen in it is shown for approval. Set by the owner on December 21, 2026: "dont have dead end screens".'),
+                   ('12. Every button shows where it goes', 'A drawing whose button opens another screen shows that screen beside it, or names it in the caption. Approved by the owner on December 22, 2026, after two drawings left it unclear how a person carries on.'),
                    ('Source', 'Set by the owner on December 21, 2026. The owner asked for future designs to follow the principles of that guideline: "we want to try to be as clear and detailed as needed to show professionalism".'),
                    ('What stays the same', 'The owner still approves each design before it counts as done.'),
                ])
                + '<h3 style="margin:16px 0 8px;font-size:16px;line-height:24px;font-weight:600">Checks for these standards</h3>'
-               '<p style="margin:0 0 8px">The owner asked for five checks. All five are built. Four run before every commit and again on GitHub, and one is a step in the stage gate.</p>'
+               '<p style="margin:0 0 8px">The owner asked for five checks, and a sixth came with the twelfth standard. All six are built. Five run before every commit and again on GitHub, and one is a step in the stage gate.</p>'
                + record([
                    ('Described drawings', 'Every drawing on a design page has a text description.'),
                    ('Contrast', 'Every stated contrast figure is recalculated from its two colors and must match.'),
@@ -552,7 +553,9 @@ PAGES = [
                    ('A Design step', 'A feature cannot leave Design until its page is recorded as checked at desktop and phone widths.'),
                    ('What the first run found', 'The process page scrolled sideways on a phone. It was fixed the same day.'),
                    ('Ways out', 'Every drawn screen lists at least one action and where it leads. This is the check for standard 11.'),
-               ]), '11 standards', True, 'standards')
+                   ('Where buttons go', 'Every screen a button opens is drawn on the same page or named in a caption on it. This is the check for standard 12.'),
+                   ('What its first run found', 'Four records drawn before the standard do not name every screen their buttons open: sign-in, entering your information, Home once set up and the parked Home. They are listed for redrawing, and the check fails if a new page joins them.'),
+               ]), '12 standards', True, 'standards')
          + blk('How it got here', h_proc, '11 versions, oldest first', False)),
 ]
 
