@@ -389,7 +389,7 @@ PAGES = [
              ('Households', 'A household can have several people. Everyone in it can add and change its savings and goals, and each change is recorded with a name and a date.'),
              ('Two kinds of arrival', 'The first person in a household sees a welcome to Fledge and goes on to name the household. A person who joins later sees a welcome to that household by name, and is not asked to name it.'),
              ('How it is provided', 'By the Better Auth library, inside the app. Sign-in data is kept in Fledge\'s own database. Chosen December 22, 2026.'),
-             ('Specification', 'Approved December 22, 2026. It is kept in <a href="https://github.com/Dhuel/fledge/blob/main/02_Specification/sign-in.md">02 Specification</a>, with 33 requirements and 25 tests in words.'),
+             ('Specification', 'Approved December 22, 2026. It is kept in <a href="https://github.com/Dhuel/fledge/blob/main/02_Specification/sign-in.md">02 Specification</a>, with 34 requirements and 26 tests in words.'),
              ('Added by the specification', 'An address Google has not confirmed is refused. Its screen is the refused screen with two changed lines, drawn last below: what happened, and what to do next. The heading stays the same, so the screen does not reveal whether that address is on the list.'),
              ('Where its data is kept', 'In the people, invitations and household_members tables, drawn on the Database record.'),
              ('What depends on it', 'Home on a first visit, which follows this through every stage.'),

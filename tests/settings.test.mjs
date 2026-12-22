@@ -23,8 +23,8 @@ test('the settings list and .env.example name the same settings', () => {
   assert.deepEqual([...new Set(listedNames())].sort(), example);
 });
 
-test('the settings list names the five settings sign-in needs', () => {
-  assert.deepEqual([...new Set(listedNames())].sort(), ['BETTER_AUTH_SECRET', 'BETTER_AUTH_URL', 'DATABASE_URL', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']);
+test('the settings list names the five settings sign-in needs and the one the daily job needs', () => {
+  assert.deepEqual([...new Set(listedNames())].sort(), ['BETTER_AUTH_SECRET', 'BETTER_AUTH_URL', 'CRON_SECRET', 'DATABASE_URL', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']);
   assert.match(read('docs/SETTINGS.md'), /\/api\/auth\/callback\/google/, 'and the address Google sends people back to');
 });
 

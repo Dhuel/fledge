@@ -63,6 +63,7 @@ Each requirement has a number, so a test and a line of code can point back to it
 | R7 | Each refusal is recorded with the address, the time and the reason. |
 | R25 | An address that Google reports as not verified is refused, even if it is on the list. The refusal is recorded with that reason. |
 | R26 | A refusal record is removed 30 days after it was made, by a job that runs every day. |
+| R34 | The daily job runs only for a request that carries its secret. Without it the request is refused and nothing is removed. |
 
 ### Where a person lands
 
@@ -152,6 +153,7 @@ Each test is written in the Build stage before the code that passes it. Tests us
 | T23 | A signed-in person whose address the owner then removes | They open Home, then try to sign in again | They are sent to the sign-in screen, then refused. Their record and their household's records are still there | R30, R31 |
 | T24 | The command that adds an address | It is run with a test address and a new household | The address is on the list, and the household exists with no name | R29 |
 | T25 | The repository | It is searched for email addresses | Only plain test addresses are found | R32 |
+| T26 | A refusal record 31 days old | The daily job is asked to run without its secret, with a wrong one, with the setting missing, then with the right one | The first three requests are refused and the record stays. The last one removes it | R34 |
 
 Two requirements have no test of their own. R23 is checked with R22 in T14. R33 is a fact about the first list, which the owner sets by running the command once.
 
@@ -225,6 +227,7 @@ The names are listed here. No value is written in the repository.
 | `GOOGLE_CLIENT_SECRET` | The secret Google gives the app |
 | `BETTER_AUTH_SECRET` | The secret that signs the session cookie |
 | `BETTER_AUTH_URL` | The address of the site |
+| `CRON_SECRET` | The secret the hosting provider sends when it runs the daily job |
 
 The owner creates the Google credentials. Sign-in cannot be tried against the real Google until then. The tests do not need them.
 
@@ -250,6 +253,7 @@ The owner creates the Google credentials. Sign-in cannot be tried against the re
 2. A first reading found five gaps: unverified addresses, how long refusals are kept, who the administrator is, five requirements without a test, and how Google's tokens are kept out.
 3. The second version closed them, with 33 requirements and 25 tests. The owner approved it.
 4. The refused screen for an unconfirmed address gained a next step, so the person is told what to do.
+5. The daily job was locked on December 22, 2026, by the owner's decision. The page now has 34 requirements, 26 tests and six settings.
 
 Options considered, with the one chosen:
 
@@ -262,3 +266,4 @@ Options considered, with the one chosen:
 | Q28 | What happens when an address is taken off the invitation list? | a. The person can no longer sign in, and their open sessions end. b. People who have already signed in keep their access. | a |
 | Q29 | How long is a refusal record kept? | a. 30 days. b. 90 days. c. Not kept at all. | a |
 | Q30 | Is the changed line accepted on the refused screen for an unverified address? | a. Yes. b. No, show the usual screen. | a |
+| Q37 | Is the daily job's address locked? | a. Lock it with a sixth setting. b. Leave it open. | a |

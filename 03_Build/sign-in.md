@@ -4,7 +4,7 @@
 |---|---|
 | Feature | Sign-in screens |
 | Specification | [sign-in.md](../02_Specification/sign-in.md), approved December 22, 2026 |
-| State | Built December 22, 2026. All 25 acceptance tests pass. Waiting for review |
+| State | Built December 22, 2026. All 26 acceptance tests pass. Waiting for review |
 | Library | Better Auth 1.7.31, pinned to that exact version |
 
 This page says what was built, which test covers which requirement, what could not be tested, and what the owner does next.
@@ -26,7 +26,7 @@ Sign-in is not live. No hosted database, no Google credentials and no hosted cop
 | Sign-in button | `app/sign-in/google/route.ts` | Sends the browser to Google |
 | Return from Google | `app/api/auth/callback/google/route.ts` | The one address of the library that the app opens |
 | Sign out | `app/sign-out/route.ts` | Ends the session at once |
-| Daily job | `app/api/jobs/remove-old-refusals/route.ts`, `vercel.json` | Removes refusal records older than 30 days |
+| Daily job | `lib/jobs.ts`, `app/api/jobs/remove-old-refusals/route.ts`, `vercel.json` | Removes refusal records older than 30 days, for a request that carries its secret |
 | Screens | `app/sign-in`, `app/welcome`, `app/not-invited` | The five drawings on the sign-in design record |
 | Home | `app/page.tsx` | A landing page. See part 5 |
 | Owner's commands | `scripts/invitations.mjs` | Adds an address, removes an address, and shows the list |
@@ -37,8 +37,8 @@ The tests are in three files.
 
 | File | Tests | What it runs against |
 |---|---|---|
-| `tests/sign-in.test.mjs` | 13 | The database, the settings and the owner's commands |
-| `tests/app/sign-in.test.mjs` | 21 | Whole sign-ins through the built app |
+| `tests/sign-in.test.mjs` | 15 | The database, the settings and the owner's commands |
+| `tests/app/sign-in.test.mjs` | 22 | Whole sign-ins through the built app |
 | `tests/app/screens.test.mjs` | 8 | Each screen, opened in a browser at 1440 and 390 pixels |
 
 Every test uses a stand-in for Google and a throwaway Postgres database on the computer that runs it. A test that asks for any outside address fails.
@@ -70,6 +70,7 @@ Every test uses a stand-in for Google and a throwaway Postgres database on the c
 | T23 | Passes | R30, R31 | Both sign-in files |
 | T24 | Passes | R29, R32 | `tests/sign-in.test.mjs` |
 | T25 | Passes | R32 | `tests/sign-in.test.mjs` |
+| T26 | Passes | R34 | Both sign-in files |
 
 T11 was the open question in the specification. It now passes through a whole stand-in sign-in, a first one and a second one. The token columns, the picture, the network address and the browser description are all stored empty.
 
@@ -84,7 +85,7 @@ R33 has no test, as the specification says. It is a fact the owner sets by runni
 | A sign-in with the real Google | No Google credentials exist yet | The stand-in answers the same request the library sends to Google |
 | The app against a hosted database | No hosted database exists yet | A real Postgres server, version 18, runs on the computer for each test run |
 | The session cookie in a real browser over a secure connection | The built app is tested over a plain local connection | T20 runs sign-in at a secure address and reads the cookie it sets |
-| The daily job running on its schedule | The schedule runs only on the hosting provider | T17 calls the job and checks what it removed. The schedule is read from `vercel.json` |
+| The daily job running on its schedule | The schedule runs only on the hosting provider | T17 and T26 call the job as the provider would. The schedule is read from `vercel.json` |
 | Each screen compared with its drawing by eye, on a hosted copy | No hosted copy exists yet | T14 compares the words and measurements. Each screen was also viewed at both widths during the build |
 
 ## 4. Choices made in the build
@@ -97,7 +98,8 @@ The specification left these to the build. The owner may change any of them.
 | The app opens one address of the library, the return from Google | Sign-in and sign-out go through the app's own two addresses. A password address does not exist in the app at all |
 | With no session, a password request is sent to the sign-in screen | R13 covers every address. With a session, the same request finds no such address |
 | The refused address is carried in a signed cookie for 10 minutes | A refused person has no session. The address is never put in a web address |
-| The daily job's address is open, and it takes no input | It only removes what R26 says must go. Locking it would need a sixth setting, which the specification does not list |
+| The daily job is locked with the setting `CRON_SECRET` | The owner decided this on December 22, 2026, as R34. The name is the one Vercel sends, read from its documentation |
+| A missing or empty `CRON_SECRET` refuses every request to the job | The job is never open by accident. Sign-in does not need the setting, so the app still starts |
 | A session is renewed on every page view | R14 says any use gives 7 more days. Each page view writes one row |
 | One address joins one household | The invitation list holds each address once |
 | "Sign out" is a button drawn as a link | Ending a session changes something, so it is sent as a form and not opened as a link |
@@ -127,9 +129,10 @@ No step here was done in the build. No secret was read, asked for or written.
 2. **Create the app's database account.** Run `create role` for a new sign-in account, with `in role fledge_app` and a password of your own. Make it with SQL, and confirm that its `rolbypassrls` value in `pg_roles` is false.
 3. **Create the Google credentials.** Choose a web application. Ask for the email address and the basic profile only.
 4. **Give Google the return address.** It is the site's address followed by `/api/auth/callback/google`.
-5. **Fill in the five settings** with the hosting provider. Their names are in [the settings list](../docs/SETTINGS.md). `DATABASE_URL` is the app's account, not the owner's.
-6. **Add your own address** to the invitation list, by R33. Run `npm run invitations -- add --new-household`, and type the address when asked.
-7. **Publish the privacy notice** before the first invited person signs in.
+5. **Fill in the six settings** with the hosting provider. Their names are in [the settings list](../docs/SETTINGS.md). `DATABASE_URL` is the app's account, not the owner's.
+6. **Make the value of `CRON_SECRET`** a random one of at least 16 characters. Without it the daily job removes nothing.
+7. **Add your own address** to the invitation list, by R33. Run `npm run invitations -- add --new-household`, and type the address when asked.
+8. **Publish the privacy notice** before the first invited person signs in.
 
 The commands for the list:
 
@@ -147,5 +150,5 @@ Each one asks for the address. An address given on the command line is refused, 
 | Step | State |
 |---|---|
 | Tests written before the code | Done December 22, 2026. The tests were committed first, marked as not done |
-| Tests pass | Done December 22, 2026. All 25 acceptance tests pass |
+| Tests pass | Done December 22, 2026. All 26 acceptance tests pass |
 | Automated checks pass | Done December 22, 2026. `npm run check` passes |

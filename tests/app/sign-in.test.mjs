@@ -277,7 +277,7 @@ test('T17: the daily job removes a refusal record after 30 days (R26)', async ()
   assert.match(job.schedule, /^\d+ \d+ \* \* \*$/, 'it runs once every day');
 });
 
-test('T26: the daily job runs only for a request that carries its secret (R34)', { todo: true }, async () => {
+test('T26: the daily job runs only for a request that carries its secret (R34)', async () => {
   await ready().rows("insert into refused_sign_ins (email, reason, refused_at) values ('old.twenty-six@test.example', 'not_on_list', now() - interval '31 days'), ('new.twenty-six@test.example', 'not_on_list', now() - interval '29 days')");
   const refusedWays = { 'no header': null, 'a wrong value': `Bearer ${randomBytes(24).toString('hex')}`, 'an empty value': 'Bearer ', 'the word alone': 'Bearer' };
   for (const [way, authorization] of Object.entries(refusedWays)) {

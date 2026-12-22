@@ -4,7 +4,9 @@ Every setting a running copy of Fledge needs is listed here, and nowhere else.
 
 ## Needed to run the app
 
-Sign-in needs all five. The app stops and names the first one that is missing.
+Sign-in needs the first five. The app stops and names the first one that is missing.
+
+The daily job needs the sixth. Without it the app still runs, and the job refuses every request.
 
 | Setting | What it is for |
 |---|---|
@@ -13,6 +15,7 @@ Sign-in needs all five. The app stops and names the first one that is missing.
 | `GOOGLE_CLIENT_SECRET` | Proves to Google that a sign-in request comes from Fledge |
 | `BETTER_AUTH_SECRET` | Signs the session cookie. A long random value that nobody else knows |
 | `BETTER_AUTH_URL` | The address of the site, such as `http://localhost:3000` on your computer |
+| `CRON_SECRET` | Lets the hosting provider run the daily job. A random value of at least 16 characters |
 
 Building the app and running the tests need none of them. The tests make their own throwaway database and use a stand-in for Google.
 
@@ -21,6 +24,12 @@ Building the app and running the tests need none of them. The tests make their o
 Google asks for this address when the credentials are created. It is the site's address followed by `/api/auth/callback/google`.
 
 On your computer that is `http://localhost:3000/api/auth/callback/google`.
+
+## The daily job
+
+Once a day the hosting provider asks the app to remove refusal records older than 30 days. Vercel sends the value of `CRON_SECRET` with that request, and the job runs only when the value matches.
+
+Any other request is refused, and nothing is removed.
 
 ## Two database accounts
 

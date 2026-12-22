@@ -168,7 +168,7 @@ test('T21: the app refuses to start sign-in with a setting missing (R21)', async
   }
 });
 
-test('T26: with its setting missing or empty, the daily job refuses every request (R34)', { todo: true }, async () => {
+test('T26: with its setting missing or empty, the daily job refuses every request (R34)', async () => {
   const { removeOldRefusals } = await import('../lib/jobs.ts');
   await rows("insert into refused_sign_ins (email, reason, refused_at) values ('old.job@test.example', 'not_on_list', now() - interval '31 days'), ('new.job@test.example', 'not_on_list', now() - interval '29 days')");
   const old = () => rows('select 1 from refused_sign_ins where email = $1', ['old.job@test.example']);
@@ -190,7 +190,7 @@ test('T26: with its setting missing or empty, the daily job refuses every reques
   assert.equal((await rows('select 1 from refused_sign_ins where email = $1', ['new.job@test.example'])).length, 1, 'and the 29 day old one stays');
 });
 
-test('T26: sign-in itself does not need the daily job\'s setting (R34)', { todo: true }, async () => {
+test('T26: sign-in itself does not need the daily job\'s setting (R34)', async () => {
   const kept = process.env.CRON_SECRET;
   delete process.env.CRON_SECRET;
   const auth = await loadedAuth('https://fledge.test');
@@ -266,7 +266,7 @@ test('T15: the repository holds no secret, and the settings file holds names onl
   assert.deepEqual(scan().filter((p) => p.kind !== 'email address'), []);
   const lines = readFileSync('.env.example', 'utf8').split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#'));
   for (const line of lines) assert.match(line, /^[A-Z][A-Z0-9_]*=$/, 'a name with no value');
-  assert.deepEqual(lines.map((line) => line.slice(0, -1)).sort(), ['BETTER_AUTH_SECRET', 'BETTER_AUTH_URL', 'DATABASE_URL', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']);
+  assert.deepEqual(lines.map((line) => line.slice(0, -1)).sort(), ['BETTER_AUTH_SECRET', 'BETTER_AUTH_URL', 'CRON_SECRET', 'DATABASE_URL', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']);
   assert.equal(repositoryFiles().some((f) => /(^|\/)\.env(\.(?!example$)[^/]*)?$/.test(f)), false, 'no settings file with values is tracked');
 });
 
