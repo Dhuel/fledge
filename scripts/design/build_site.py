@@ -237,6 +237,7 @@ sys.path.insert(0, HERE)
 import db_design as db
 import logo_usage as logo
 import screen_entry as entry
+import home_filled as filled
 proc = os.path.join(_ROOT, '00_Process')
 feats = {f['id']: f for f in json.load(open(os.path.join(proc, 'features.json'), encoding='utf-8'))['features']}
 tpl = open(os.path.join(HERE, 'doc_template.html'), encoding='utf-8').read()
@@ -295,6 +296,7 @@ dt_si, n_si = data_table('sign-in')
 dt_hf, n_hf = data_table('home-first-visit')
 dt_ie, n_ie = data_table('information-entry')
 dt_hs, n_hs = data_table('home-set-up')
+dt_fl, n_fl = data_table('home-filled')
 h_proc = hist('process')
 h_proc = h_proc.replace('</ol>', '<li>Now: the hub became a short index, and each decision moved to its own page. Feedback: the index should summarize and link, and each decision needs its own record.</li></ol>')
 h_proc = h_proc.replace('<li>This page. Each section', '<li>One long page. Each section').replace('<li>Now: design first', '<li>Design first')
@@ -435,13 +437,29 @@ PAGES = [
              ('Why it was drawn now', 'The owner pointed out that setup ended on a finished list with nothing to do. The end of setup is this screen, so the two are designed as one flow.'),
              ('Close to the current app', 'The current app opens with what to do, then a row of key figures, then its sections. This screen follows that order. Only the layout is followed.'),
              ('Earlier drawing', 'Withdrawn on December 21, 2026. It showed an invented household with invented figures, and Fledge does not show made-up data. The new drawing marks each place a real value appears.'),
-             ('Still to draw', 'What Home shows when a household has many savings and goals, and the pages for Savings, Goals and Settings. These are not covered by the approval. They are the next screens to be designed, and are proposed for the plan of sprint 002.'),
+             ('Still to draw', 'What Home shows with everything entered is drawn on <a href="5-home-filled.html">the next record</a>. The pages for Savings, Goals and Settings are not designed yet.'),
          ]) + blk('Mockups', entry.home_mockups(), '4 drawings: wide, phone, with no goal, and a later visit', True, 'mockups')
          + blk('What a person can do here', entry.home_actions(), 'every action, with where it leads', True, 'actions')
          + blk('Measurements', entry.home_measurements(), '9 measurements', True, 'measurements')
          + blk('Contrast', entry.home_contrast(), '6 pairings measured', True, 'contrast')
          + blk('Data this step uses', dt_hs, '%d items' % n_hs)
          + blk('How it got here', '<ol><li>A filled-in Home drawn with an invented household and invented figures.</li><li>That drawing was withdrawn, and the data list was cut to savings and goals.</li><li>The first state was drawn with the entry screens, after the owner found that setup ended on a dead end.</li><li>The owner accepted the tiles, their order and the filled button. A state with no goal is added, and Open goal became Edit goal so that no button leads to a page that is not drawn.</li><li>Now: approved by the owner in its first state.</li></ol>' + OPT_HEAD + entry.home_questions(), '5 versions, oldest first', False)),
+    dict(k='d14', path='screens/5-home-filled.html', group='Screens', code='D14', title='5. Home with everything entered',
+         status=('For review', 'd-park'), outcome='Home with several savings and goals. First drawing ready for the owner', decided='', when='Opened: December 22, 2026', css=entry.CSS + filled.CSS,
+         body=record([
+             ('Where it sits', 'Fifth. It is the same Home as the fourth screen, later on, when a household has entered everything it can.'),
+             ('Why it is drawn now', 'The owner asked on December 22, 2026, to see how Home looks with all its data before anything is built.'),
+             ('What can be entered', 'A household name, any number of savings and any number of goals. A saving may count toward one goal or none. A goal may have several savings or none. Nothing else is collected in the first version.'),
+             ('Close to the current app', 'What to do first, then a row of key figures, then the sections. Only the layout is followed.'),
+             ('Not decided yet', 'This record is open. Three questions wait for the owner, under Open questions.'),
+         ]) + blk('Mockups', filled.mockups(), '3 drawings: wide, phone, and with a note open', True, 'mockups')
+         + blk('What this record covers', filled.scope(), 'drawn now, next and later', True, 'scope')
+         + blk('What a person can do here', filled.actions(), 'every action, with where it leads', True, 'actions')
+         + blk('Measurements', filled.measurements(), '5 measurements', True, 'measurements')
+         + blk('Contrast', filled.contrast(), '7 pairings measured', True, 'contrast')
+         + blk('Open questions', filled.questions(), '3 questions for the owner', True, 'questions')
+         + blk('Data this step uses', dt_fl, '%d items' % n_fl)
+         + blk('How it got here', '<ol><li>Home once set up was approved in its first state: one saving and one goal, or no goal yet.</li><li>Now: the owner asked to see Home with everything entered before building. The full state is drawn, wide and on a phone, with one note open.</li></ol>', '2 versions, oldest first', False)),
     dict(k='d7', path='process/stages-and-folders.html', group='Process', code='D7', title='Development stages and folders',
          status=('Decided', 'd-done'), outcome='Six stages. Code lives in the framework\'s usual place', decided='December 21, 2026', css='',
          body=record([
@@ -523,7 +541,7 @@ PAGES = [
 ]
 
 _sp = json.load(open(os.path.join(proc, 'sprints.json'), encoding='utf-8'))
-FEAT = {'f1': 'database', 'f2': 'services', 'd1': 'name-and-logo', 'd3': 'colors', 'logo': 'logo-usage', 'd6': 'sign-in', 'd4': 'home-first-visit', 'd8': 'information-entry', 'd5': 'home-set-up'}
+FEAT = {'f1': 'database', 'f2': 'services', 'd1': 'name-and-logo', 'd3': 'colors', 'logo': 'logo-usage', 'd6': 'sign-in', 'd4': 'home-first-visit', 'd8': 'information-entry', 'd5': 'home-set-up', 'd14': 'home-filled'}
 _ST = {'planning': 'planning', 'active': 'in progress', 'closed': 'closed'}
 
 
@@ -583,6 +601,7 @@ STDS = {
            'The page for someone who is not invited says why, and what to do next.'] + SCREEN_STD[:3],
     'd8': entry.STANDARDS,
     'd5': entry.HOME_STANDARDS,
+    'd14': filled.STANDARDS,
     'd4': ['One step is marked as next, and it has the only filled button.',
            'A page is switched on only when its own step is done.'] + SCREEN_STD,
 }
@@ -592,7 +611,7 @@ def standards_block(k):
     if k not in STDS:
         return ''
     items = ''.join('<li>%s</li>' % s for s in STDS[k])
-    return blk('Standards it must meet', '<ul style="margin:0;padding-left:18px">%s</ul>' % items, ('%d standards' if k in ('d8', 'd5') else '%d standards, from the planning decisions') % len(STDS[k]), True, 'standards')
+    return blk('Standards it must meet', '<ul style="margin:0;padding-left:18px">%s</ul>' % items, ('%d standards' if k in ('d8', 'd5', 'd14') else '%d standards, from the planning decisions') % len(STDS[k]), True, 'standards')
 
 
 def sprint_badge(k):
@@ -698,8 +717,8 @@ for g, blurb in groups:
         if p['group'] != g:
             continue
         codes = ''.join('<span class="d-num">%s</span>' % c.strip() for c in p['code'].split(',') if c.strip())
-        hub.append('<a class="d-hubcard" href="%s"><span class="d-row">%s<span class="d-badge %s">%s</span>%s</span><h3>%s</h3><span>%s</span><span class="d-muted">Decided: %s</span><span class="d-go">Open the record</span></a>'
-                   % (p['path'], codes, p['status'][1], p['status'][0], sprint_badge(p['k']), p['title'], p['outcome'], p['decided']))
+        hub.append('<a class="d-hubcard" href="%s"><span class="d-row">%s<span class="d-badge %s">%s</span>%s</span><h3>%s</h3><span>%s</span><span class="d-muted">%s</span><span class="d-go">Open the record</span></a>'
+                   % (p['path'], codes, p['status'][1], p['status'][0], sprint_badge(p['k']), p['title'], p['outcome'], p.get('when') or 'Decided: ' + p['decided']))
     hub.append('</div>')
 n_dec = sum(1 for p in PAGES if p['status'][1] == 'd-done')
 index = '''<!DOCTYPE html>
@@ -718,7 +737,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Nothing is waiting on the owner. The <a href="screens/1-sign-in.html">sign-in</a> specification is approved, and sign-in is built next.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Three questions on <a href="screens/5-home-filled.html#questions">Home with everything entered</a>: what is designed before building, the "?" on each tile, and the states a goal shows. The <a href="screens/1-sign-in.html">sign-in</a> specification is approved, and its build waits for this design.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>

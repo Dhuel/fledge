@@ -491,6 +491,48 @@
         }
       ],
       "design": "screens/4-home-set-up.html"
+    },
+    {
+      "id": "home-filled",
+      "title": "Home with everything entered",
+      "stage": "01_Design",
+      "steps": {},
+      "group": "Screens",
+      "order": 5,
+      "after": "home-set-up",
+      "data": [
+        {
+          "item": "Every open saving: name, latest amount, who updated it and when",
+          "use": "Shown",
+          "source": "From the savings and their balances",
+          "stored": "Read from savings and saving_balances"
+        },
+        {
+          "item": "The goal each saving counts toward",
+          "use": "Shown",
+          "source": "From the link between goals and savings",
+          "stored": "Read from goal_savings"
+        },
+        {
+          "item": "Every goal: name, target amount, target date and how far along it is",
+          "use": "Shown",
+          "source": "Calculated from the savings that count toward it",
+          "stored": "Goal read from goals. Progress not stored"
+        },
+        {
+          "item": "The state of a goal: under way, reached, past its date, or no saving yet",
+          "use": "Shown",
+          "source": "Calculated from the goal and today's date",
+          "stored": "Not stored. Calculated when shown"
+        },
+        {
+          "item": "How many savings and goals there are",
+          "use": "Shown",
+          "source": "Counted when shown",
+          "stored": "Not stored"
+        }
+      ],
+      "design": "screens/5-home-filled.html"
     }
   ]
 }

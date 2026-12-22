@@ -95,3 +95,7 @@ Three questions were put together on December 22, 2026. The answer was: "yes mer
 - **Invitations are added by a command, a session keeps no network address or browser description, and a removed address loses access at once. The list starts with the owner's own address only.** "a for all, only [the owner's own email address] will be allowed at first for my testing". The address itself is not written in this repository.
 - **The sign-in specification is approved. Refusal records are kept 30 days, and the refused screen gains one line for an address Google has not confirmed.** "Approve, a and a". The line is drawn on the sign-in design record before it is built.
 - **The refused screen for an unconfirmed address is accepted with two fixes.** "refused screen yes with the two fixes". The fixes: the screen tells the person what to do next, and the "Use another account" button gets side padding. The heading stays the same.
+
+### Design before building
+
+- **Home is fully designed before building starts.** "ok, lets fully design how that will look first after all required or optional data is there. Then once all tht is determined, we can start building". It is read as: Home is drawn with everything a household can enter, and the sign-in build waits until that design is settled. The approved sign-in specification stands.
