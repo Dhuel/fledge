@@ -216,6 +216,17 @@ Two points about the library's own columns:
 
 All four tables are made by the versioned script that makes the other tables. None belongs to a household, and none is readable from a household's screens.
 
+### Found in the build
+
+The build on December 22, 2026, needed four things this part did not list. They are recorded here so the page matches what was built.
+
+- A `households` table, which the invitation list points to. It is one of the nine tables on the Database record.
+- A `schema_versions` table, which records the versioned scripts already applied.
+- Three more library columns on `linked_accounts`: two token end times and the permissions Google granted. They stay empty too.
+- Rules in the database that refuse a session or a linked account holding a token, a password, a network address or a browser description.
+
+One limit is stated plainly. The household rules cover households and who belongs to them. The `people` table is readable by the app's account without those rules, because sign-in must find a person by address.
+
 ## 7. Settings
 
 The names are listed here. No value is written in the repository.
@@ -230,6 +241,10 @@ The names are listed here. No value is written in the repository.
 | `CRON_SECRET` | The secret the hosting provider sends when it runs the daily job |
 
 The owner creates the Google credentials. Sign-in cannot be tried against the real Google until then. The tests do not need them.
+
+Two database accounts exist: the owner's, which makes the tables and runs the invitation commands, and the app's, which works under the household rules. `DATABASE_URL` names the app's account on the hosted site. The owner sets it to their own account only in a terminal, for the length of one command.
+
+Test addresses end in `.example`, which the file check allows.
 
 ## 8. Outside this specification
 
@@ -254,6 +269,7 @@ The owner creates the Google credentials. Sign-in cannot be tried against the re
 3. The second version closed them, with 33 requirements and 25 tests. The owner approved it.
 4. The refused screen for an unconfirmed address gained a next step, so the person is told what to do.
 5. The daily job was locked on December 22, 2026, by the owner's decision. The page now has 34 requirements, 26 tests and six settings.
+6. Sign-in was built to this page the same day. Part 6 and part 7 gained what the build found.
 
 Options considered, with the one chosen:
 

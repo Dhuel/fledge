@@ -109,3 +109,9 @@ Three questions were put together on December 22, 2026. The answer was: "yes mer
 - **The drawing must show that each step has its own form with a Save button.** "is there a finish button to end it early? or are all required. even then it needs a save or continue button after the data is entered". The form behind step 1 is drawn beside Home. Steps 1 and 2 are needed, and the goal can be skipped.
 - **The simpler first-visit Home is approved, and a twelfth design standard is agreed in principle.** "Approve, yes to Q36". The standard: a drawing whose button opens another screen shows or names that screen beside it. Its wording goes to the owner before it is added.
 - **The twelfth design standard is added as worded.** "yes add the twelfth standard as worded". It reads: every button shows where it goes. A drawing whose button opens another screen shows that screen beside it, or names it in the caption. A check comes with it.
+
+### Building sign-in
+
+- **Sign-in is built in its own session.** "start the sign-in build"
+- **The daily job is locked, and the owner tries the build before it is merged.** "lock the daily job, i need to test before the merge. give me a url". A copy ran on the owner's computer with a stand-in for Google and four made-up people.
+- **The build may go ahead after the owner tried it.** "that's ok to push". The owner described what they saw as screens with no real functionality yet. What is merged is working sign-in code, its database script and its tests. Home after sign-in is a plain landing page by the owner's choice.

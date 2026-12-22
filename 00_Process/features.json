@@ -188,7 +188,7 @@
     {
       "id": "sign-in",
       "title": "Sign-in screens",
-      "stage": "03_Build",
+      "stage": "04_Review",
       "steps": {
         "01_Design": {
           "mockup-agreed": {
@@ -255,6 +255,12 @@
             "done": "2026-12-22",
             "note": "npm run check passes: 121 tests and 29 app tests"
           }
+        },
+        "04_Review": {
+          "second-review-done": {
+            "done": "2026-12-22",
+            "note": "Reviewed by the overseer agent, which did not write it: every check run, the sign-in code read, four sign-ins tried"
+          }
         }
       },
       "group": "Screens",
@@ -270,7 +276,7 @@
           "item": "Google account identifier",
           "use": "Collected",
           "source": "From Google at sign-in",
-          "stored": "In the people table"
+          "stored": "In the linked_accounts table"
         },
         {
           "item": "Invitation list: email address and household",

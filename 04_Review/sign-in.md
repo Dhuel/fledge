@@ -1,0 +1,51 @@
+# Sign-in: review record
+
+| | |
+|---|---|
+| Feature | Sign-in screens |
+| Build record | [sign-in.md](../03_Build/sign-in.md) |
+| Specification | [sign-in.md](../02_Specification/sign-in.md) |
+| State | Second review done on December 22, 2026. Two steps open |
+
+Sign-in is not live. No hosted copy, hosted database or Google credentials exist yet.
+
+## 1. Steps to finish Review
+
+| Step | State |
+|---|---|
+| Reviewed by an agent that did not write it | Done December 22, 2026 |
+| Built screen checked against the numbered mockup | Open. See part 3 |
+| Owner approves the build | Open |
+
+## 2. What the second review did
+
+The build was written by one agent in its own session. A different agent reviewed it.
+
+| Check | Result |
+|---|---|
+| Every check, run again by the reviewer | Passed: 123 tests and 30 app tests, with 26 acceptance tests among them |
+| The sign-in setup, read line by line | Usage reporting off, password sign-in off, Google the only provider |
+| What is kept | Tokens, picture, network address and browser description are emptied before each save. The database refuses a row that holds them |
+| The invitation check | Runs before a person is made and again as each session is made |
+| Sign-in and sign-out | Sent as forms, and refused when they come from another site |
+| The daily job | Refuses any request without its secret, and when the secret is not set |
+| Secrets and addresses | None in the repository. Tests use made-up addresses |
+| Four sign-ins, tried by hand | A first visit, a person joining a named household, a person not on the list, and an unconfirmed address each showed the right screen |
+
+The four sign-ins used a stand-in for Google on the reviewer's computer. The stand-in is outside the app, which has no switch for it.
+
+## 3. What is still open
+
+- The sign-in screen was measured at 1440 and 390 pixels by the reviewer. The other four screens were checked at both widths by the browser tests, and by eye at one width only.
+- Nothing has run against the real Google or a hosted database.
+- The owner tried the build on December 22, 2026, and said it may go ahead. That is recorded in the decisions ledger. It is not yet the approval of the build.
+
+## 4. Points raised by the review
+
+| Point | What happens |
+|---|---|
+| The daily job's address was open | Locked the same day, by the owner's decision |
+| Every page view writes to the database to renew the session | Accepted at this size. Looked at again if the database is kept awake too much |
+| The people table is not under the household rules | Stated on the Database record and in the specification |
+| The test database is a large beta package | Accepted for now. It slows the install on each check run |
+| The specification missed two tables and three columns | Corrected in part 6 of the specification |

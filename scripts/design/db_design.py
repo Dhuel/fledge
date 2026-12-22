@@ -65,6 +65,7 @@ RULES = ul([
     'Every table that belongs to a household carries that household on each row. That includes the balances and the link between goals and savings.',
     'The database itself refuses any row whose household the signed-in person does not belong to. This is a rule on each table, checked on every read and every change.',
     'The app connects with an account that cannot switch those rules off.',
+    'One limit: the people table is not under those rules. Sign-in must find a person by address, so the app\'s account can read names and addresses. No screen lists them.',
     'The invitation list and the record of refused sign-ins are open to the administrator only.',
     'The administrator manages invitations and sees no household\'s savings or goals but their own. Whoever runs the database can still reach it directly, and the privacy notice says so.',
     'A saving counts toward one goal at most. The database refuses a second link, so the same money is never counted twice.',

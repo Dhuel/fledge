@@ -359,7 +359,7 @@ PAGES = [
              ('What depends on it', 'The data model in the sign-in specification, and the storage column of every screen\'s data table.'),
          ]) + blk('Options considered', '<p style="margin:0">Prices and limits were looked up on December 21, 2026. Figures marked as unconfirmed came from sources that disagreed, and are checked on the provider\'s own page before any money is spent.</p><div class="d-tablebox"><table><thead><tr><th>Provider</th><th>Free tier</th><th>Limit of the free tier</th><th>Paid</th><th>Sign-in included</th></tr></thead><tbody><tr><td><b>Neon</b> <span class="d-badge d-done">Chosen</span></td><td>1 GB of storage for each project and 100 compute-hours a month</td><td>Sleeps after 5 minutes idle, so the first visit after a quiet spell is slow</td><td>Pay for use with no monthly minimum: about $0.11 for a compute-hour and $0.35 a month for each GB</td><td>No</td></tr><tr><td><b>Supabase</b></td><td>500 MB database and 2 projects</td><td>Pauses the whole project after a week without activity, and keeps no backups</td><td>$25 a month, with daily backups kept 7 days and no pausing</td><td>Yes, including Google</td></tr><tr><td><b>Prisma Postgres</b></td><td>2 GB of storage and 200,000 operations a month, unconfirmed</td><td>A monthly cap on operations</td><td>Billed through Vercel; price unconfirmed</td><td>No</td></tr></tbody></table></div><p style="margin:0">Sources: <a href="https://neon.com/docs/introduction/plans">Neon plans</a>, <a href="https://neon.com/pricing">Neon pricing</a>, <a href="https://www.jetadmin.io/blog/supabase-pricing-2026-guide-to-plans-limits-and-real-world-costs/">a Supabase pricing guide</a>, and <a href="https://www.prisma.io/blog/prisma-postgres-vs-neon-pricing-2026">Prisma\'s comparison with Neon</a>.</p>', '3 providers: 1 chosen, 2 not chosen')
          + blk('Tables', '<p style="margin:0">Nine tables. The diagram shows how they connect, and the table under it says the same in words.</p>' + db.diagram() + db.tables_html(), '9 tables', True, 'tables')
-         + blk('What keeps households apart', db.RULES, '7 rules')
+         + blk('What keeps households apart', db.RULES, '7 rules and one limit')
          + blk('What is kept and what is calculated', db.KEPT, '4 points')
          + blk('Backup', db.BACKUP, 'nightly, kept 30 days')
          + blk('Export and delete', db.DELETE, '4 points')
@@ -483,7 +483,7 @@ PAGES = [
              ('Why', 'Each stage has one clear point at which it is done. Review stays separate because a different agent does it.'),
              ('Where the code lives', 'In the usual place for the framework (Q6, option a). Decided December 21, 2026. Tools work without special setup, and the numbered folders still show the whole process.'),
              ('What depends on it', 'The numbered folders, the step records in 00_Process, and the check that stops a feature skipping a step.'),
-         ]) + blk('Where the stages come from', '<p style="margin:0">The stages come from how the first app was built (specify, build, check in layers, approve, release, learn), with Design placed first. <b>00_Process</b>, <b>01_Design</b> and <b>02_Specification</b> exist so far. A stage folder is created when the first feature reaches it.</p>')
+         ]) + blk('Where the stages come from', '<p style="margin:0">The stages come from how the first app was built (specify, build, check in layers, approve, release, learn), with Design placed first. <b>00_Process</b> and the folders for Design, Specification, Build and Review exist so far. A stage folder is created when the first feature reaches it.</p>')
          + history('d7', [('<li>Now: the six stages', '<li>The six stages'), ('</ol>', '<li>Now: the code lives in the framework\'s usual place, which settles the last open question here.</li></ol>')], grab('d7', QGRID).replace('Where does the app\'s code live?</h3>', 'Where does the app\'s code live? <span class="d-badge d-done">Decided: a</span></h3>'))),
     dict(k='sprints', path='process/sprints.html', group='Process', code='D9', title='Two-week sprints',
          status=('Decided', 'd-done'), outcome='Sprints of 14 days, numbered from 000. Sprint 000 is closed; sprint 001 starts December 22, 2026', decided='December 19, 2026', css='',
@@ -758,7 +758,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">The wording of a twelfth design standard, which the owner agreed to in principle. The simpler <a href="screens/2-home-first-visit.html#mockups">first-visit Home</a> is approved. The <a href="screens/1-sign-in.html">sign-in</a> build may start. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked until after it.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Nothing is waiting on the owner. <a href="screens/1-sign-in.html">Sign-in</a> is built and in review. Next: the specification for the first-visit <a href="screens/2-home-first-visit.html">Home</a>. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>
@@ -791,6 +791,7 @@ index = '''<!DOCTYPE html>
 <li><b>Sign-in specification approved.</b> Better Auth chosen, with 33 requirements and 25 tests in words.</li>
 <li><b>Home with everything entered drawn, then parked.</b> The owner asked to see it before building, looked at the first drawing, and set it aside until after the first build.</li>
 <li><b>Sign-in build cleared to start.</b> It lands on the first-visit Home, which is reworked to sit closer to the current app.</li>
+<li><b>Sign-in built and merged.</b> Built to its specification, tests first, with 26 acceptance tests passing against a stand-in for Google. It is not live: no hosted copy exists yet.</li>
 <li><b>Simpler first-visit Home approved.</b> Chosen from three drawn options: a title, the setup heading with a "?", and three numbered steps.</li>
 </ol></div></details>
 %s

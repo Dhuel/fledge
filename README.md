@@ -20,7 +20,7 @@ Most of Fledge is in the design stage. Sign-in is built and tested against a sta
 | Logo usage | Design | All 7 steps complete |
 | Database | Design | All 7 steps complete |
 | Services | Design | All 7 steps complete |
-| Sign-in screens | Build | All 3 steps complete |
+| Sign-in screens | Review | 1 of 3 steps complete |
 | Home on a first visit | Design | All 7 steps complete |
 | Entering your information | Design | All 7 steps complete |
 | Home once set up | Design | All 7 steps complete |
@@ -61,7 +61,7 @@ Work moves through stages, and each stage has its own numbered folder. The numbe
 | [`01_Design`](01_Design/) | Design | The design hub and one record per decision: mockups, the options considered, and the reason for each choice |
 | [`02_Specification`](02_Specification/) | Specification | Requirements, acceptance tests in words, access rules and the data model. The first one is sign-in |
 | [`03_Build`](03_Build/) | Build | The build record for each feature: tests written first, then the code that passes them. The first one is sign-in |
-| `04_Review` | Review | Not started yet. The second review, and the built screen checked against its mockup |
+| [`04_Review`](04_Review/) | Review | The second review, and the built screen checked against its mockup. The first one is sign-in |
 | `05_Release` | Release | Not started yet. Release notes and the release checklist |
 | `06_Learn` | Learn | Not started yet. What each feature taught, fed back into Design |
 | [`app`](app/) | Build | The app, in the place Next.js expects it. So far it is the sign-in screens and a Home page that shows who is signed in |
