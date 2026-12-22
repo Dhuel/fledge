@@ -6,5 +6,6 @@ node scripts/stages.mjs check || exit 1
 node scripts/sprints.mjs check || exit 1
 node scripts/build-process-page.mjs --check || exit 1
 node scripts/readme-status.mjs --check || exit 1
+node scripts/check-design.mjs || exit 1
 node --test "tests/*.test.mjs" > /dev/null 2>&1 || { echo "Tests failed. Run: npm test"; exit 1; }
 echo "Tests passed."

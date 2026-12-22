@@ -34,6 +34,7 @@ npm run check
 | Wording check | Long sentences, filler words, unfinished text and mixed spelling |
 | Stage check | A feature moving to the next stage with steps still open |
 | README check | A status table in the README that no longer matches the records |
+| Design check | A drawing with no text description, or a contrast figure that does not match its two colors |
 | Tests | Any change that breaks a tested rule |
 
 The same checks run on GitHub for every push and pull request, along with a secret scan of the full history.
