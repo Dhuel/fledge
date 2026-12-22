@@ -63,10 +63,11 @@ Work moves through stages, and each stage has its own numbered folder. The numbe
 | `04_Review` | Review | Not started yet. The second review, and the built screen checked against its mockup |
 | `05_Release` | Release | Not started yet. Release notes and the release checklist |
 | `06_Learn` | Learn | Not started yet. What each feature taught, fed back into Design |
+| [`app`](app/) | Build | The app, in the place Next.js expects it. So far it is one page, with no sign-in and no data |
 | [`scripts`](scripts/) | All stages | The checks that run before each commit, and the stage gate |
 | [`tests`](tests/) | Build | The tests, written before the code they cover |
 | [`.github`](.github/) | Review and Release | The automated checks on GitHub, the issue forms and the pull request checklist |
-| [`docs`](docs/) | All stages | The writing checklist |
+| [`docs`](docs/) | All stages | The writing checklist, and the list of settings a running copy needs |
 
 A feature moves to the next stage only when every step of its current stage is marked complete. A check enforces this before each commit, so a stage cannot be skipped. A stage marked "Not started yet" gets its folder when the first feature reaches it.
 
@@ -99,6 +100,8 @@ The pages are rebuilt from [`01_Design`](01_Design/) and [`00_Process`](00_Proce
 | Practice | Where to find it |
 |---|---|
 | Tests written first, and run on every commit and every push | `tests/`, `.githooks/pre-commit`, `.github/workflows/ci.yml` |
+| The app type checked, linted, built and tested before every commit and every push | `app/`, `tests/app/`, `package.json` |
+| Settings listed in one place, with names only and no values | [the settings list](docs/SETTINGS.md), `.env.example` |
 | Checks that keep secrets, personal details and data files out | `scripts/check-files.mjs` |
 | A secret scan of the full history on every push | `.github/workflows/ci.yml` |
 | A stage gate that stops a feature moving on with steps still open | `scripts/stages.mjs`, [`00_Process`](00_Process/) |

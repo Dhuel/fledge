@@ -14,11 +14,27 @@ Thank you for your interest in Fledge. Fledge is open source under the [MIT Lice
 
 ## Set up
 
-Fledge needs Node.js 22 or later, and Python 3 for the script that builds the design pages, and Chrome, Chromium or Edge for the check that opens them. After cloning, turn the checks on once:
+Fledge needs Node.js 22 or later, and Python 3 for the script that builds the design pages, and Chrome, Chromium or Edge for the check that opens them.
+
+After cloning, install the app's packages. This needs a connection to the internet:
+
+```
+npm ci
+```
+
+Then turn the checks on once:
 
 ```
 npm run hooks
 ```
+
+Run the app on your computer. It opens at `http://localhost:3000`:
+
+```
+npm run dev
+```
+
+The app needs no settings yet. The ones to come are in [the settings list](docs/SETTINGS.md).
 
 Run everything by hand at any time:
 
@@ -38,5 +54,9 @@ npm run check
 | Design check | A drawing with no text description, or a contrast figure that does not match its two colors |
 | Width check | A design page that scrolls sideways at desktop or phone width |
 | Tests | Any change that breaks a tested rule |
+| Type check | App code that uses a value in a way its type does not allow |
+| Lint | App code that breaks the rules Next.js sets for its apps |
+| Build | An app that cannot be built for release. The build fetches the Inter typeface, so it needs a connection to the internet |
+| App tests | A built page that no longer shows what its tests expect |
 
 The same checks run on GitHub for every push and pull request, along with a secret scan of the full history.
