@@ -99,3 +99,5 @@ Three questions were put together on December 22, 2026. The answer was: "yes mer
 ### Design before building
 
 - **Home is fully designed before building starts.** "ok, lets fully design how that will look first after all required or optional data is there. Then once all tht is determined, we can start building". It is read as: Home is drawn with everything a household can enter, and the sign-in build waits until that design is settled. The approved sign-in specification stands.
+- **The sign-in build stays on hold until Home is designed.** "yes hold the sign-in build until Home is designed"
+- **The Home design follows the full process, and the design pages are kept up to date as it goes.** "show me the first Home drawing when it's ready and make sure we follow all the correct processes and update design"

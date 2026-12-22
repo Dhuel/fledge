@@ -430,7 +430,7 @@ PAGES = [
          + blk('Data this step uses', dt_ie, '%d items' % n_ie)
          + history('d8', [('<li>Now: added', '<li>Added'), ('</ol>', '<li>The list is cut to a household, a saving and a goal, to match the first version.</li><li>Now: three entry screens are drawn, with an error and a phone layout, their measurements and their contrast.</li><li>Now: the three questions are answered. Saving a step opens the next one, and the navigation folds into a menu on a phone, as in the current app.</li><li>Home with every step ticked was drawn, wide and on a phone, after the owner asked to see it. The folded navigation and the phone padding were accepted.</li><li>Now: the owner found that the ticked list was a dead end. Setup now ends on Home once set up, and the whole first visit is walked through step by step.</li><li>The owner accepted the flow, the three side paths, and the tiles and their order.</li><li>Three gaps were closed. A saving picks its goal on its own form, a goal can be skipped, and buttons outside setup say Save.</li><li>Approved by the owner, with a goal made optional. Removing and exporting wait for the Settings, Savings and Goals pages.</li></ol>')], entry.questions())),
     dict(k='d5', path='screens/4-home-set-up.html', group='Screens', code='D5', title='4. Home once set up',
-         status=('Decided', 'd-done'), outcome='First state approved: one saving and one goal, or no goal yet', decided='December 21, 2026', css=entry.CSS,
+         status=('Decided', 'd-done'), outcome='First state approved. Its later states are being drawn on the next record', decided='December 21, 2026', css=entry.CSS,
          body=record([
              ('Where it sits', 'Fourth. It is where the third setup step leads, and what a person sees on every visit after.'),
              ('Decision', '<b>Home once set up, in its first state.</b> Approved by the owner on December 21, 2026, with the entry screens. The approval covers one saving and one goal, or no goal yet.'),
@@ -737,7 +737,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Three questions on <a href="screens/5-home-filled.html#questions">Home with everything entered</a>: what is designed before building, the "?" on each tile, and the states a goal shows. The <a href="screens/1-sign-in.html">sign-in</a> specification is approved, and its build waits for this design.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Three questions on <a href="screens/5-home-filled.html#questions">Home with everything entered</a>: what is designed before building, the "?" on each tile, and the states a goal shows. The <a href="screens/1-sign-in.html">sign-in</a> specification is approved, and its build is on hold for this design, by the owner's choice.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>
@@ -766,6 +766,9 @@ index = '''<!DOCTYPE html>
 <li><b>Home once set up drawn.</b> Setup now ends on a Home that shows what was entered and what to do next, after the owner found the first ending led nowhere.</li>
 <li><b>Entering your information and Home once set up approved.</b> All four screens of the first visit are now designed, from sign-in to a set-up Home. Nine of nine features have finished Design.</li>
 <li><b>Build script moved into the repository.</b> The pages are built by a script in the scripts folder, and a check stops a page being edited by hand.</li>
+<li><b>Bare app built and merged.</b> One page in Next.js that passes every check, on December 22, 2026.</li>
+<li><b>Sign-in specification approved.</b> Better Auth chosen, with 33 requirements and 25 tests in words.</li>
+<li><b>Building put on hold for the Home design.</b> The owner asked to see Home with everything entered before anything is built. Its first drawings are ready for review.</li>
 </ol></div></details>
 %s
 </div>

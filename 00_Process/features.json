@@ -496,7 +496,22 @@
       "id": "home-filled",
       "title": "Home with everything entered",
       "stage": "01_Design",
-      "steps": {},
+      "steps": {
+        "01_Design": {
+          "standards-listed": {
+            "done": "2026-12-22",
+            "note": "Nine standards listed on the record"
+          },
+          "access-defined": {
+            "done": "2026-12-22",
+            "note": "Members of the household only, as on Home once set up"
+          },
+          "data-defined": {
+            "done": "2026-12-22",
+            "note": "Five items, all read or calculated. Nothing new is stored"
+          }
+        }
+      },
       "group": "Screens",
       "order": 5,
       "after": "home-set-up",

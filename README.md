@@ -24,7 +24,7 @@ Fledge is in the design stage. The app is a bare start: one page, with no sign-i
 | Home on a first visit | Design | All 7 steps complete |
 | Entering your information | Design | All 7 steps complete |
 | Home once set up | Design | All 7 steps complete |
-| Home with everything entered | Design | 0 of 7 steps complete |
+| Home with everything entered | Design | 3 of 7 steps complete |
 <!-- status:end -->
 
 The first version covers savings and goals. Spending and holdings come later.
