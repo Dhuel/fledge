@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
-const TODO = { todo: 'the settings list is not written yet' };
 const read = (file) => (existsSync(file) ? readFileSync(file, 'utf8') : '');
 const exampleLines = () => read('.env.example').split(/\r?\n/).filter((line) => line.trim() && !line.startsWith('#'));
 const listedNames = () => [...read('docs/SETTINGS.md').matchAll(/`([A-Z][A-Z0-9_]{2,})`/g)].map((m) => m[1]);
@@ -14,17 +13,17 @@ function ignored(file) {
   try { execFileSync('git', ['check-ignore', '-q', file]); return true; } catch { return false; }
 }
 
-test('.env.example holds names only, with no values', TODO, () => {
+test('.env.example holds names only, with no values', () => {
   assert.ok(exampleLines().length > 0);
   for (const line of exampleLines()) assert.match(line, /^[A-Z][A-Z0-9_]*=$/);
 });
 
-test('the settings list and .env.example name the same settings', TODO, () => {
+test('the settings list and .env.example name the same settings', () => {
   const example = exampleLines().map((line) => line.split('=')[0]).sort();
   assert.deepEqual([...new Set(listedNames())].sort(), example);
 });
 
-test('the settings list says that no setting is needed yet', TODO, () => {
+test('the settings list says that no setting is needed yet', () => {
   assert.match(read('docs/SETTINGS.md'), /needs no settings/i);
 });
 
