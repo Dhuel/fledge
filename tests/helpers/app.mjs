@@ -104,8 +104,11 @@ export async function startApp() {
   const db = await startDatabase();
   const port = await freePort();
   const origin = `http://127.0.0.1:${port}`;
+  // What the hosting provider would send with each scheduled request. Made fresh for the run.
+  const jobWord = randomBytes(24).toString('hex');
   const env = {
     ...process.env,
+    CRON_SECRET: jobWord,
     DATABASE_URL: db.appUrl,
     BETTER_AUTH_URL: origin,
     BETTER_AUTH_SECRET: randomBytes(32).toString('hex'),
@@ -135,6 +138,8 @@ export async function startApp() {
   };
   return {
     db, origin, stop, rows, asOwner,
+    // Calls the daily job. With no argument it sends what the hosting provider would send.
+    runDailyJob: (authorization = `Bearer ${jobWord}`) => fetch(origin + '/api/jobs/remove-old-refusals', { headers: authorization === null ? {} : { authorization } }),
     visitor: () => new Visitor(origin),
     invite: (email, household = { new: true }) => asOwner((client, commands) => commands.addInvitation(client, { email, household })),
     uninvite: (email) => asOwner((client, commands) => commands.removeInvitation(client, email)),

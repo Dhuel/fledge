@@ -266,7 +266,7 @@ test('T16: an invited address that Google has not verified is refused (R25, R27)
 
 test('T17: the daily job removes a refusal record after 30 days (R26)', async () => {
   await ready().rows("insert into refused_sign_ins (email, reason, refused_at) values ('old.seventeen@test.example', 'not_on_list', now() - interval '31 days'), ('new.seventeen@test.example', 'not_on_list', now() - interval '29 days')");
-  const reply = await fetch(app.origin + '/api/jobs/remove-old-refusals');
+  const reply = await app.runDailyJob();
   assert.equal(reply.status, 200);
   assert.deepEqual(await refusalsOf('old.seventeen@test.example'), [], 'the 31 day old record is gone');
   assert.equal((await refusalsOf('new.seventeen@test.example')).length, 1, 'the 29 day old record stays');
@@ -275,6 +275,21 @@ test('T17: the daily job removes a refusal record after 30 days (R26)', async ()
   const { crons } = JSON.parse(readFileSync('vercel.json', 'utf8'));
   const job = crons.find((c) => c.path === '/api/jobs/remove-old-refusals');
   assert.match(job.schedule, /^\d+ \d+ \* \* \*$/, 'it runs once every day');
+});
+
+test('T26: the daily job runs only for a request that carries its secret (R34)', { todo: true }, async () => {
+  await ready().rows("insert into refused_sign_ins (email, reason, refused_at) values ('old.twenty-six@test.example', 'not_on_list', now() - interval '31 days'), ('new.twenty-six@test.example', 'not_on_list', now() - interval '29 days')");
+  const refusedWays = { 'no header': null, 'a wrong value': `Bearer ${randomBytes(24).toString('hex')}`, 'an empty value': 'Bearer ', 'the word alone': 'Bearer' };
+  for (const [way, authorization] of Object.entries(refusedWays)) {
+    const reply = await app.runDailyJob(authorization);
+    assert.equal(reply.status, 401, `with ${way} the request is refused`);
+    assert.doesNotMatch(await reply.text(), /@|\d/, 'and the reply says nothing');
+    assert.equal((await refusalsOf('old.twenty-six@test.example')).length, 1, `with ${way} nothing is removed`);
+  }
+  const reply = await app.runDailyJob();
+  assert.equal(reply.status, 200, 'with the right value the job runs');
+  assert.deepEqual(await refusalsOf('old.twenty-six@test.example'), [], 'the 31 day old record is gone');
+  assert.equal((await refusalsOf('new.twenty-six@test.example')).length, 1, 'the 29 day old record stays');
 });
 
 test('T18: the sign-in button asks Google for the basic profile and the address only (R2)', async () => {

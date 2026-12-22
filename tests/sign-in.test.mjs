@@ -168,6 +168,37 @@ test('T21: the app refuses to start sign-in with a setting missing (R21)', async
   }
 });
 
+test('T26: with its setting missing or empty, the daily job refuses every request (R34)', { todo: true }, async () => {
+  const { removeOldRefusals } = await import('../lib/jobs.ts');
+  await rows("insert into refused_sign_ins (email, reason, refused_at) values ('old.job@test.example', 'not_on_list', now() - interval '31 days'), ('new.job@test.example', 'not_on_list', now() - interval '29 days')");
+  const old = () => rows('select 1 from refused_sign_ins where email = $1', ['old.job@test.example']);
+  const word = randomBytes(24).toString('hex');
+  const ask = (authorization) => new Request('https://fledge.test/api/jobs/remove-old-refusals', { headers: authorization === null ? {} : { authorization } });
+  for (const setting of [undefined, '']) {
+    for (const authorization of [null, 'Bearer ', 'Bearer undefined', `Bearer ${word}`]) {
+      const reply = await removeOldRefusals(ask(authorization), ready().app, setting);
+      assert.equal(reply.status, 401, 'the job is never open by accident');
+    }
+  }
+  assert.equal((await old()).length, 1, 'nothing was removed');
+  for (const authorization of [null, `Bearer ${word}x`, `Bearer ${word.slice(1)}`, word, `bearer${word}`]) {
+    assert.equal((await removeOldRefusals(ask(authorization), db.app, word)).status, 401);
+  }
+  assert.equal((await old()).length, 1, 'a wrong value removes nothing');
+  assert.equal((await removeOldRefusals(ask(`Bearer ${word}`), db.app, word)).status, 200);
+  assert.deepEqual(await old(), [], 'the right value removes the 31 day old record');
+  assert.equal((await rows('select 1 from refused_sign_ins where email = $1', ['new.job@test.example'])).length, 1, 'and the 29 day old one stays');
+});
+
+test('T26: sign-in itself does not need the daily job\'s setting (R34)', { todo: true }, async () => {
+  const kept = process.env.CRON_SECRET;
+  delete process.env.CRON_SECRET;
+  const auth = await loadedAuth('https://fledge.test');
+  assert.ok(auth.handler, 'the app still starts without it');
+  if (kept !== undefined) process.env.CRON_SECRET = kept;
+  assert.match(readFileSync('lib/jobs.ts', 'utf8'), /CRON_SECRET/, 'the job reads the name the hosting provider uses');
+});
+
 test('T24: the command that adds an address, asking for a new household (R29)', async () => {
   const result = await runCommand(['add', '--new-household'], 'Twenty-Four@Test.Example');
   assert.equal(result.code, 0, result.out);
