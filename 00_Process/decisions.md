@@ -1,0 +1,57 @@
+# Decisions
+
+The owner's decisions, in the owner's own words, with the date each was made. A design record says what was decided and why. This page keeps the words that decided it.
+
+A new decision is added at the foot of its day. Nothing here is edited afterwards. If a decision changes, the change is a new entry that names the one it replaces.
+
+Entries start on December 21, 2026. Earlier decisions are in the design records and in the sprint reviews.
+
+## December 21, 2026
+
+### License
+
+- **Fledge is released under the MIT license.** The choice was made earlier the same day, and its words were not kept. The release was approved with: "Yes, commit and push".
+- **The copyright line carries the owner's full name.** "sure put my full name"
+
+### Keeping the README true
+
+- **The README is checked against the records before every commit.** "update the readme, verifying it should be a part of the commit process"
+
+### Logo usage
+
+- **A usage guideline is written for the logo.** "I think we should also do a little more on the logo designs as well. Like showing pixel sizing options, how it should be presented on different screens, page logos etc"
+- **The four construction questions are answered as suggested, and the other six sections are written.** "yes to all four suggestions, build the other six sections"
+- **Logo usage is tracked as a feature in sprint 001.** "yes track Logo usage in Sprint 001 and push e501bf2"
+- **Section 2 is approved. The reversed tile is used on dark backgrounds.** "approve, reversed tile for dark backgrounds, show section 3" and "white tile purple mark"
+- **Section 3 is approved, with a file added for the reversed tile.** "approve with the reversed tile file added, show section 4"
+- **Section 4 is approved, with a smaller mark on the adaptive icon.** "approve with a smaller mark on the adaptive icon, show section 5"
+- **Section 5 is approved. Section 6 is sent back for pictures.** "5 looks good, 6 needs images to show"
+- **The browser tab file keeps its 48 pixel image.** "keep the 48 pixel image, show section 7"
+- **Section 7 is approved, with three additions.** "approve with those three additions, show section 6"
+- **Section 6 is approved, with a picture of the one-color mark.** "approve section 6, add the one color picture"
+- **The design is approved. Three follow-ups are accepted:** the mark at 22 pixels in the first-visit Home mockup, every mockup redrawn with the centered mark, and a tablet-width mockup. "approve the design, yes to the three follow-ups"
+- **All seven sections open by default.** "open section 1 by default too"
+
+### Standards for every design
+
+- **Future designs follow the principles of the logo usage guideline.** "follow these principles for future designs, we want to try to be as clear and detailed as needed to show professionalism"
+- **The wording of the standards is approved, and four checks are built for them.** "approve" and "build all four checks"
+
+### Answered questions
+
+- **A page shows the result, not the answered question.** "remove questions if they are answered no? just show the results"
+- **The options stay, inside How it got here.** "keep the options in how it got here" and "move the options under how it got here"
+- **The working rules say so.** "update the design guide to know to remove annswered questions"
+
+### Publishing
+
+- **Four commits go to the public repository:** the full name and README check, the logo usage guideline, the answered questions, and the design checks. "Yes, push all four"
+
+### How the work is run
+
+Four questions were put together, each with a suggested answer. The answer to all four was: "yes to all"
+
+- **Commits carry no co-author line for the AI agents.** The README says that AI agents write the code.
+- **The repeated rows are removed from the sprint 001 order of work.**
+- **The owner creates the database account.** The project is then set up together. No password or connection detail is written in any file.
+- **This page is kept.**

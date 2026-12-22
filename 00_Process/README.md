@@ -54,6 +54,10 @@ If any step is still open, the move is refused and the open steps are named.
 - Every step of every stage it has reached.
 - The data it shows or collects, where each item comes from, and how it is stored. Storage stays marked as undecided until the data model is written.
 
+## Decisions
+
+The owner's decisions are kept in [`decisions.md`](decisions.md), in the owner's own words and with their dates. A design record explains a decision. That page keeps the words that made it.
+
 ## Sprints
 
 Work is planned in two-week sprints, numbered from 000. The record is in [`sprints.json`](sprints.json).

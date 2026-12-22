@@ -25,9 +25,9 @@ The order follows what each item depends on. Rows marked for the owner are the p
 |---|---|---|
 | December 22 | Move the script that builds the design pages into the repository | |
 | December 22 | Approve the name and the colors | Approval |
-| December 22 to 23 | Move the build script in, and set up the empty database on Neon. The tables were designed in planning | |
+| December 22 to 23 | Set up the empty database on Neon. The tables were designed in planning | |
 | December 24 | Choose the sign-in library, and write the sign-in specification | |
-| December 26 to 28 | Set up the empty database, and a bare app that passes the checks | |
+| December 26 to 28 | Build a bare app that passes the checks | |
 | December 26 to 28 | List the standards, access rules and data for sign-in | |
 | December 29 | Approve the sign-in specification | Approval |
 | December 30 to January 3 | Redraw every mockup with the centered logo, and draw a tablet-width mockup. These days were free because their designs were approved in planning | |
