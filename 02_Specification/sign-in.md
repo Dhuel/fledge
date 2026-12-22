@@ -22,7 +22,7 @@ This page says what sign-in does, how it is tested, who may do what, and what is
 | The network address and browser description are not kept with a session. | Decisions ledger, December 22, 2026 |
 | An address taken off the list can no longer sign in, and its open sessions end. | Decisions ledger, December 22, 2026 |
 | A refusal record is kept for 30 days. | Decisions ledger, December 22, 2026 |
-| An address Google has not confirmed sees one changed line on the refused screen. | Decisions ledger, December 22, 2026 |
+| An address Google has not confirmed sees two changed lines on the refused screen. | Decisions ledger, December 22, 2026 |
 | The list starts with the owner's own address only, for testing. | Decisions ledger, December 22, 2026 |
 
 ## 2. The library
@@ -69,7 +69,7 @@ Each requirement has a number, so a test and a line of code can point back to it
 | No. | Requirement |
 |---|---|
 | R8 | A refused person sees the screen "This Google account is not on the invitation list", with the address Google gave. |
-| R27 | A person refused under R25 sees the same screen with one changed line: "Google has not confirmed this email address." It is drawn on the sign-in design record. |
+| R27 | A person refused under R25 sees the same screen with two changed lines. Under the heading: "Google has not confirmed this email address." In the box: "Confirm it with Google, then try again." The heading stays the same, and the screen is drawn on the sign-in design record. |
 | R9 | On a first sign-in to a household with no name, the person sees "Welcome to Fledge" and goes on to name it. |
 | R10 | On a first sign-in to a household that has a name, the person sees "Welcome to" and that name, then continues to Home. |
 | R11 | On every later sign-in the person goes straight to Home. |
@@ -142,7 +142,7 @@ Each test is written in the Build stage before the code that passes it. Tests us
 | T13 | A request to sign in or sign up with an email address and password | It is sent to the app | It is refused | R1 |
 | T14 | Each of the four screens | It is shown at 1440 and at 390 pixels | It matches its mockup and does not scroll sideways | R22, R23 |
 | T15 | The repository | The secret scan runs | It finds no secret, and the settings file holds names only | R21 |
-| T16 | An address on the list that Google reports as not verified | It signs in | No person record, no session, one refusal recorded with that reason, and the changed line shows | R25, R27 |
+| T16 | An address on the list that Google reports as not verified | It signs in | No person record, no session, one refusal recorded with that reason, and both changed lines show under the usual heading | R25, R27 |
 | T17 | A refusal record 31 days old and one 29 days old | The daily job runs | The older one is gone and the newer one stays | R26 |
 | T18 | The sign-in button | It is pressed | The request to Google asks for the basic profile and the email address, and nothing else | R2 |
 | T19 | The refused screen | "Use another account" is pressed | The request to Google asks it to show the account chooser | R16 |
@@ -249,6 +249,7 @@ The owner creates the Google credentials. Sign-in cannot be tried against the re
 1. A first version was written with 24 requirements and 15 tests.
 2. A first reading found five gaps: unverified addresses, how long refusals are kept, who the administrator is, five requirements without a test, and how Google's tokens are kept out.
 3. The second version closed them, with 33 requirements and 25 tests. The owner approved it.
+4. The refused screen for an unconfirmed address gained a next step, so the person is told what to do.
 
 Options considered, with the one chosen:
 
