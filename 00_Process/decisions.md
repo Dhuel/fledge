@@ -90,3 +90,4 @@ Three questions were put together on December 22, 2026. The answer was: "yes mer
 - **The bare app is merged into the main branch.** It is one page, built with Next.js, that passes every check.
 - **Sign-in uses the Better Auth library.** Auth.js version 5 and code written for Fledge alone were the options not chosen. Three points are confirmed before the specification is approved: password sign-in stays off, the exact tables it adds, and that its usage reporting can be switched off. If one fails, the choice returns to the owner.
 - **A session ends after 7 days without use.** 30 days was the option not chosen.
+- **The sign-in specification is shown to the owner before anything is built to it or pushed.** "show me the sign-in specification when it's ready dont just push". An earlier answer, "we can push once built", is read as intent and does not replace that look.
