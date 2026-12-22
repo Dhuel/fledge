@@ -3,14 +3,19 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Household money in one place. Design stage.",
+  "description": "Household money in one place. A bare app, not open for sign-in yet.",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "test": "node --test \"tests/*.test.mjs\"",
     "test:app": "node --test \"tests/app/*.test.mjs\"",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
     "check:text": "node scripts/check-text.mjs --all",
     "check:files": "node scripts/check-files.mjs --all",
     "check:stages": "node scripts/stages.mjs check && node scripts/sprints.mjs check",
@@ -22,7 +27,20 @@
     "check:readme": "node scripts/readme-status.mjs --check",
     "check:design": "node scripts/check-design.mjs",
     "check:widths": "node scripts/check-widths.mjs",
-    "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:built && npm run check:design && npm run check:widths && npm test",
+    "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:built && npm run check:design && npm run check:widths && npm test && npm run typecheck && npm run lint && npm run build && npm run test:app",
     "hooks": "git config core.hooksPath .githooks"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^6.0.3"
   }
 }

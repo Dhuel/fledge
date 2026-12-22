@@ -10,7 +10,7 @@ It holds no financial records, by design. Fledge never shows invented figures: y
 
 ## Status
 
-Fledge is in the design stage. There is no app code here yet. The table shows each part of the first version, the stage it is in, and how many of that stage's steps are complete.
+Fledge is in the design stage. The app is a bare start: one page, with no sign-in and no data yet. The table shows each part of the first version, the stage it is in, and how many of that stage's steps are complete.
 
 <!-- status:start -->
 | Area | Stage | Progress |

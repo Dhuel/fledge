@@ -59,17 +59,17 @@ function visibleText(page) {
 
 const page = () => { if (failure) throw failure; return html; };
 
-test('the home page has one heading, and it names Fledge', { todo: 'the app is not written yet' }, () => {
+test('the home page has one heading, and it names Fledge', () => {
   const headings = page().match(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi) ?? [];
   assert.equal(headings.length, 1);
   assert.match(visibleText(headings[0]), /Fledge/);
 });
 
-test('the home page says sign-in is not open yet', { todo: 'the app is not written yet' }, () => {
+test('the home page says sign-in is not open yet', () => {
   assert.match(visibleText(page()), /not open for sign-in yet/i);
 });
 
-test('the home page makes no claim that sign-in works', { todo: 'the app is not written yet' }, () => {
+test('the home page makes no claim that sign-in works', () => {
   const text = visibleText(page());
   assert.doesNotMatch(text, /sign in with|continue with google|log in|sign up|create (an |your )?account|get started/i);
   assert.doesNotMatch(page(), /<(form|input|button)\b/i);
@@ -77,20 +77,20 @@ test('the home page makes no claim that sign-in works', { todo: 'the app is not 
   for (const href of links) assert.doesNotMatch(href, /sign-?in|log-?in|auth|accounts\.google/i);
 });
 
-test('the home page is not a dead end: it links to the public design hub', { todo: 'the app is not written yet' }, () => {
+test('the home page is not a dead end: it links to the public design hub', () => {
   assert.ok(page().includes(`href="${HUB}"`));
 });
 
-test('the home page shows no figures', { todo: 'the app is not written yet' }, () => {
+test('the home page shows no figures', () => {
   assert.doesNotMatch(visibleText(page()), /[$€£]|\d/);
 });
 
-test('the home page is in English and names itself in the browser tab', { todo: 'the app is not written yet' }, () => {
+test('the home page is in English and names itself in the browser tab', () => {
   assert.match(page(), /<html[^>]*\blang="en"/);
   assert.match(page(), /<title>[^<]*Fledge[^<]*<\/title>/);
   assert.match(page(), /<meta name="viewport" content="[^"]*width=device-width/);
 });
 
-test('the wording of the home page passes the wording check', { todo: 'the app is not written yet' }, () => {
+test('the wording of the home page passes the wording check', () => {
   assert.deepEqual(checkText('home.html', page()), []);
 });

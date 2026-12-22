@@ -1,0 +1,132 @@
+/* The approved colors, from 01_Design/brand/colors.html. */
+:root {
+  --navy: #24324a;
+  --purple: #7e22ce;
+  --page: #f6f8fb;
+  --text: #172033;
+  --card: #ffffff;
+  --line: #d9e0ea;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* A screen with no navigation: the logo is centered above the card, 24 pixels from it. */
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px 16px;
+}
+
+/* The tile with the name: 12 pixels apart, and a link area at least 44 pixels tall. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--purple);
+}
+
+.tile svg {
+  display: block;
+}
+
+.name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.card {
+  width: 100%;
+  max-width: 448px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+}
+
+.card h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+}
+
+.card p {
+  margin: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+/* Purple means an action or a link. */
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  border-radius: 6px;
+  background: var(--purple);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0 16px;
+}
+
+.action:hover {
+  text-decoration: underline;
+}

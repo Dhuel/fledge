@@ -7,3 +7,5 @@ node_modules/
 *.sqlite
 *.log
 data/
+next-env.d.ts
+*.tsbuildinfo
