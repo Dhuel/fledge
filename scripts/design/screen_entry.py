@@ -3,7 +3,7 @@
 import logo_usage as logo
 
 NAVY, PURPLE, WHITE, PAGE, TEXT, MUTED, LINE = '#24324a', '#7e22ce', '#ffffff', '#f6f8fb', '#172033', '#667085', '#d9e0ea'
-RED, BLUE = '#b42318', '#2563eb'
+RED, BLUE, GREEN = '#b42318', '#2563eb', '#15803d'
 FIELD_EDGE = MUTED                              # a field's edge must reach 3 to 1 against the card
 
 # Sizes, in pixels. Every drawing and every stated measurement reads from these.
@@ -60,6 +60,19 @@ CSS = '''
 .mk-entry.phone .top{display:flex}
 .mk-entry.phone .body{padding-left:%(padp)dpx;padding-right:%(padp)dpx}
 @media (max-width:760px){.mk-entry .side,.mk-entry .bar{display:none}.mk-entry .top{display:flex}.mk-entry .body{padding-left:%(padp)dpx;padding-right:%(padp)dpx}}
+.mk-entry h3.w{margin:0;font-size:30px;line-height:36px;font-weight:600}
+.mk-entry .sub{margin:4px 0 0;font-size:14px;line-height:20px;color:%(muted)s}
+.mk-entry .setup{display:flex;flex-direction:column;gap:8px;width:100%%;max-width:720px}
+.mk-entry .sethead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:18px;line-height:28px;font-weight:600}
+.mk-entry .prog{display:flex;gap:4px;height:8px}
+.mk-entry .prog span{flex:1;border-radius:4px;background:%(green)s}
+.mk-entry .item{border:1px solid %(line)s;border-radius:6px;background:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:%(fh)dpx}
+.mk-entry .item .txt{flex:1 1 200px;min-width:0}
+.mk-entry .item .tt{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.mk-entry .item .fine{margin:0;font-size:12px;line-height:20px;color:%(muted)s}
+.mk-entry .good{display:inline-flex;align-items:center;gap:6px;min-height:24px;border:1px solid %(green)s;border-radius:6px;background:#fff;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600;color:%(green)s;white-space:nowrap}
+.mk-entry .good svg{width:14px;height:14px;flex:none}
+.mk-entry .later{border:1px dashed #94a3b8;border-radius:6px;padding:16px 12px;font-size:14px;line-height:20px;color:#475467;width:100%%;max-width:720px}
 .e-frames{display:flex;flex-direction:column;gap:12px;margin:12px 0}
 .e-fig{max-width:900px;margin:0;border:1px solid %(line)s;border-radius:8px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .e-fig figcaption{font-size:13px;line-height:20px;color:%(muted)s}
@@ -67,12 +80,13 @@ CSS = '''
 .e-h{margin:20px 0 8px;font-size:16px;line-height:24px;font-weight:600}
 ''' % dict(text=TEXT, page=PAGE, nav=NAV_W, line=LINE, muted=MUTED, padw=PAGE_PAD_WIDE, padp=PAGE_PAD_PHONE, title=TITLE_PX, titlel=TITLE_LINE,
            cardmax=CARD_MAX, cardpad=CARD_PAD, gapf=GAP_FIELDS, gapl=GAP_LABEL, label=LABEL_PX, labell=LABEL_LINE, fh=FIELD_H, edge=FIELD_EDGE,
-           fr=FIELD_RADIUS, fp=FIELD_PAD, red=RED, toppad=TOP_PAD, hint=HINT_PX, hintl=HINT_LINE, gapb=GAP_BUTTONS, purple=PURPLE)
+           fr=FIELD_RADIUS, fp=FIELD_PAD, red=RED, toppad=TOP_PAD, green=GREEN, hint=HINT_PX, hintl=HINT_LINE, gapb=GAP_BUTTONS, purple=PURPLE)
 
 CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6H20V20H4Z M4 10H20 M8 3V7 M16 3V7"/></svg>'
 MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7H20 M4 12H20 M4 17H20"/></svg>'
 CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>'
 CHEV_UP = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15L12 9L18 15"/></svg>'
+TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12L10 17L19 7"/></svg>'
 WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3L22 20H2Z M12 10V14 M12 17V17.5"/></svg>'
 
 
@@ -103,6 +117,25 @@ def frame(step, title, fields, primary, phone=False, menu_open=False):
             % (' phone' if phone else '', top, panel, side, bar, body))
 
 
+def home_done(phone=False):
+    """Home straight after step 3 is saved: the last state of the first-visit Home."""
+    navs = '<span class="nav on">Home</span><span class="nav">Savings</span><span class="nav">Goals</span><span class="nav">Settings</span>'
+    side = '<div class="side">%s<div class="navs">%s</div></div>' % (logo.lockup_html(), navs)
+    top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV)
+    bar = '<div class="bar">%s%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % (ph('household name'), ph('name from Google'))
+    done = '<span class="good">%sDone</span>' % TICK
+    steps = ''.join('<div class="item"><div class="txt"><p class="tt">%s</p><p class="fine">%s</p></div>%s</div>' % (a, b, done) for a, b in (
+        ('1. Name your household', 'Shown at the top of every page.'),
+        ('2. Add your first saving', 'Savings is switched on.'),
+        ('3. Set your first goal', 'Goals is switched on.')))
+    body = ('<div class="body"><div><h3 class="w">Welcome, %s</h3><p class="sub">All three steps are done.</p></div>'
+            '<div class="setup"><div class="sethead">Set up<span class="good">%s3 of 3 done</span></div>'
+            '<div class="prog" role="img" aria-label="Setup progress: 3 of 3 steps done"><span></span><span></span><span></span></div>%s</div>'
+            '<div class="later">What Home shows under the steps is decided on the next record, Home once set up. Nothing is drawn here until it is.</div></div>'
+            % (ph('first name'), TICK, steps))
+    return ('<div class="d-frame" inert><div class="mk-entry%s">%s%s<div class="main">%s%s</div></div></div>' % (' phone' if phone else '', top, side, bar, body))
+
+
 STEP1 = [field('Household name', 'The name everyone in the household will see. It can be changed later in Settings.')]
 STEP2 = [
     field('Name of the saving', 'What you call it, such as the account or the pot it sits in.'),
@@ -129,7 +162,7 @@ def fig(inner, caption):
 
 def mockups():
     points = logo.ul([
-        'One screen for each setup step. Saving a step opens the next one.',
+        'One screen for each setup step. Saving a step opens the next one, and saving the last opens Home with every step ticked.',
         'Every field has its label above it and a line of help under it.',
         'Fields are drawn empty. A dashed box marks where a real value appears.',
         'One filled button on each screen. Cancel returns to Home and saves nothing.',
@@ -140,6 +173,8 @@ def mockups():
             + fig(frame(1, 'Name your household', STEP1, 'Save and continue'), 'Step 1. One field. Saving opens step 2.')
             + fig(frame(2, 'Add your first saving', STEP2, 'Save and continue'), 'Step 2. A saving is a balance and the date it was true. Saving opens step 3.')
             + fig(frame(3, 'Set your first goal', STEP3, 'Save and finish'), 'Step 3. A saving that already counts toward another goal cannot be picked. Saving returns to Home.')
+            + fig(home_done(), 'Home after Save and finish. All three steps are ticked, each with the word Done. This is the last state of the first-visit Home.')
+            + fig(home_done(phone=True), 'The same Home on a phone, with the navigation folded into the menu button.')
             + fig(frame(2, 'Add your first saving', STEP2_ERR, 'Save and continue'), 'Step 2 with a field left empty. The message says what to do.')
             + fig(frame(2, 'Add your first saving', STEP2, 'Save and continue', phone=True), 'Step 2 on a phone, 390 pixels wide. The form starts directly under the top bar.')
             + fig(frame(2, 'Add your first saving', STEP2, 'Save and continue', phone=True, menu_open=True), 'The same screen with the menu open. Each row is %d pixels tall.' % FIELD_H)
@@ -150,11 +185,12 @@ def flow():
     return logo.rec([
         ('After step 1', 'Step 2 opens straight away.'),
         ('After step 2', 'Step 3 opens straight away.'),
-        ('After step 3', 'Home opens, with all three steps shown as ticked.'),
+        ('After step 3', 'Home opens, with all three steps shown as ticked. It is drawn above, wide and on a phone.'),
+        ('Which Home this is', 'The last state of the first-visit Home. The point where it becomes Home once set up, and what it shows under the steps, is decided on that record.'),
         ('Cancel', 'Returns to Home and saves nothing. Steps already saved stay saved.'),
         ('Currency', 'United States dollars for everyone for now, shown as a fixed sign in front of each amount.'),
         ('One goal for each saving', 'A saving counts toward one goal at most. The owner confirmed this for now, and it may be looked at again.'),
-        ('How one answer was read', 'The owner answered the second question with "b and clicked when all complete". It is read as: the next step opens, and the steps show as ticked on Home when all are complete. It is corrected here if that reading is wrong.'),
+        ('How one answer was read', 'The owner answered the second question with "b and clicked when all complete". It is read as: the next step opens, and the steps show as ticked on Home when all are complete. The owner looked at this reading and asked to see the ticked Home drawn, which is now above.'),
     ])
 
 
@@ -164,7 +200,8 @@ def phone_nav():
                 ('What the current app does', 'Below %d pixels wide it hides the navigation column. A bar stays at the top with a menu button that names the page a person is on.' % FOLD_AT),
                 ('What Fledge does', 'The same. The top bar holds the logo tile and the menu button. Opening the menu lists the pages, the signed-in name and Sign out.'),
                 ('Sizes', 'The menu button and each row in the menu are %d pixels tall. The top bar has %d pixels of padding at its sides.' % (FIELD_H, TOP_PAD)),
-                ('What it changes', 'The agreed first-visit Home shows its navigation above the page on a phone. It is redrawn to match, with the other mockups, and comes back for approval.'),
+                ('What it changes', 'The agreed first-visit Home shows its navigation above the page on a phone. It is redrawn to match, with the other mockups, and comes back for approval. The owner accepted this on December 21, 2026.'),
+                ('Accepted', 'The owner accepted the folded navigation on December 21, 2026.'),
                 ('What is not copied', 'No code, wording or figures from the current app. Only where the navigation sits and how it folds.'),
             ]))
 
@@ -178,7 +215,7 @@ def measurements():
         ('Space between fields', '%d pixels.' % GAP_FIELDS),
         ('Buttons', '%d pixels tall, %d pixels apart. The filled button comes first.' % (FIELD_H, GAP_BUTTONS)),
         ('Screen title', 'Inter, weight 600, %d pixels on a %d pixel line.' % (TITLE_PX, TITLE_LINE)),
-        ('Page padding', '%d pixels at the sides on a wide screen, and %d on a phone.' % (PAGE_PAD_WIDE, PAGE_PAD_PHONE)),
+        ('Page padding', '%d pixels at the sides on a wide screen, and %d on a phone. The current app uses 12 on a phone. The owner accepted %d, which matches the agreed sign-in screen.' % (PAGE_PAD_WIDE, PAGE_PAD_PHONE, PAGE_PAD_PHONE)),
         ('Navigation', 'A column %d pixels wide on a wide screen. Below %d pixels it folds into a menu button.' % (NAV_W, FOLD_AT)),
         ('Top bar on a phone', 'The logo tile and a menu button %d pixels tall, with %d pixels of padding at the sides.' % (FIELD_H, TOP_PAD)),
         ('Logo', 'The tile with the name, at the top left of the navigation, as the logo usage record sets out.'),
@@ -191,6 +228,7 @@ def contrast():
         ('The edge of a field against the card', FIELD_EDGE, WHITE, 3), ('White text on the filled button', WHITE, PURPLE, 4.5),
         ('The filled button against the card', PURPLE, WHITE, 3), ('Error text on the card', RED, WHITE, 4.5),
         ('The edge of a field in error against the card', RED, WHITE, 3), ('The focus outline against the card', BLUE, WHITE, 3),
+        ('The word Done and its tick on the card', GREEN, WHITE, 4.5), ('The filled progress bar against the page', GREEN, PAGE, 3),
     ]
     out = []
     for name, a, b, need in rows:

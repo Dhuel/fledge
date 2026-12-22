@@ -395,13 +395,13 @@ PAGES = [
              ('Direction', 'The owner asked for this screen to stay close to the current app.'),
              ('First version', 'A household, a saving and a goal. A person types in their own figures.'),
              ('What depends on it', 'Home once set up, which shows what is entered here.'),
-         ]) + blk('Mockups', entry.mockups(), '6 drawings: three steps, an error and two on a phone', True, 'mockups')
+         ]) + blk('Mockups', entry.mockups(), '8 drawings: three steps, Home with every step ticked, an error, and three on a phone', True, 'mockups')
          + blk('What happens after each step', entry.flow(), 'as answered by the owner', True, 'flow')
          + blk('Navigation on a phone', entry.phone_nav(), 'follows the current app', True, 'phone')
          + blk('Measurements', entry.measurements(), '11 measurements', True, 'measurements')
-         + blk('Contrast', entry.contrast(), '8 pairings measured', True, 'contrast')
+         + blk('Contrast', entry.contrast(), '10 pairings measured', True, 'contrast')
          + blk('Data this step uses', dt_ie, '%d items' % n_ie)
-         + history('d8', [('<li>Now: added', '<li>Added'), ('</ol>', '<li>The list is cut to a household, a saving and a goal, to match the first version.</li><li>Now: three entry screens are drawn, with an error and a phone layout, their measurements and their contrast.</li><li>Now: the three questions are answered. Saving a step opens the next one, and the navigation folds into a menu on a phone, as in the current app.</li></ol>')], entry.questions())),
+         + history('d8', [('<li>Now: added', '<li>Added'), ('</ol>', '<li>The list is cut to a household, a saving and a goal, to match the first version.</li><li>Now: three entry screens are drawn, with an error and a phone layout, their measurements and their contrast.</li><li>Now: the three questions are answered. Saving a step opens the next one, and the navigation folds into a menu on a phone, as in the current app.</li><li>Now: Home with every step ticked is drawn, wide and on a phone, after the owner asked to see it. The folded navigation and the phone padding are accepted.</li></ol>')], entry.questions())),
     dict(k='d5', path='screens/4-home-set-up.html', group='Screens', code='D5', title='4. Home once set up',
          status=('To be redrawn', 'd-park'), outcome='Earlier drawing withdrawn. To be redrawn for savings and goals', decided='Not yet', css='',
          body=record([
