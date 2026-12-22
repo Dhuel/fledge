@@ -4,7 +4,7 @@
 |---|---|
 | Feature | Sign-in screens |
 | Design record | [1. Sign-in screens](../01_Design/screens/1-sign-in.html), approved December 21, 2026 |
-| State | Written December 22, 2026. Waiting for the owner's approval |
+| State | Written December 22, 2026, and revised the same day after a first reading. Waiting for the owner's approval |
 | Sprint | 001, Data and sign-in |
 
 This page says what sign-in does, how it is tested, who may do what, and what is stored. Nothing is built until the owner approves it.
@@ -18,6 +18,10 @@ This page says what sign-in does, how it is tested, who may do what, and what is
 | Sign-in is provided by a library inside the app, with its data in Fledge's own database. | Services design record |
 | The library is Better Auth. | Decisions ledger, December 22, 2026 |
 | A session ends after 7 days without use. | Decisions ledger, December 22, 2026 |
+| Addresses are added to the invitation list by a command the owner runs. A screen is designed in a later sprint. | Decisions ledger, December 22, 2026 |
+| The network address and browser description are not kept with a session. | Decisions ledger, December 22, 2026 |
+| An address taken off the list can no longer sign in, and its open sessions end. | Decisions ledger, December 22, 2026 |
+| The list starts with the owner's own address only, for testing. | Decisions ledger, December 22, 2026 |
 
 ## 2. The library
 
@@ -49,18 +53,21 @@ Each requirement has a number, so a test and a line of code can point back to it
 | No. | Requirement |
 |---|---|
 | R1 | The only way to sign in is the "Sign in with Google" button. No page asks for a password. |
-| R2 | Fledge asks Google for three things only: the email address, the name and the account identifier. |
+| R2 | Fledge asks Google for the basic profile and the email address, and nothing more. It keeps the name, the address and the account identifier. |
 | R3 | After Google confirms the person, Fledge looks for the email address on the invitation list. Capital letters make no difference. |
 | R4 | An address on the list is let in. A person record is made on the first sign-in. |
 | R5 | A later sign-in makes no second person record. It updates the name and the time of the last sign-in. |
 | R6 | An address that is not on the list is not let in. No person record and no session are made. |
-| R7 | Each refusal is recorded with the address and the time. |
+| R7 | Each refusal is recorded with the address, the time and the reason. |
+| R25 | An address that Google reports as not verified is refused, even if it is on the list. The refusal is recorded with that reason. |
+| R26 | A refusal record is removed 30 days after it was made, by a job that runs every day. Question Q29 asks about the period. |
 
 ### Where a person lands
 
 | No. | Requirement |
 |---|---|
 | R8 | A refused person sees the screen "This Google account is not on the invitation list", with the address Google gave. |
+| R27 | A person refused under R25 sees the same screen with one changed line: "Google has not confirmed this email address." This line is an addition to the approved mockup. |
 | R9 | On a first sign-in to a household with no name, the person sees "Welcome to Fledge" and goes on to name it. |
 | R10 | On a first sign-in to a household that has a name, the person sees "Welcome to" and that name, then continues to Home. |
 | R11 | On every later sign-in the person goes straight to Home. |
@@ -71,10 +78,21 @@ Each requirement has a number, so a test and a line of code can point back to it
 | No. | Requirement |
 |---|---|
 | R13 | Every page needs a session, except the sign-in screen and the refused screen. A visitor without one is sent to the sign-in screen. |
-| R14 | A session ends 7 days after it was last used. Each use is counted to the nearest day. |
-| R15 | "Sign out" and "Not you? Sign out" end the session at once and return to the sign-in screen. |
+| R14 | A session ends when 7 days pass without use. Using Fledge within that time gives the session 7 more days. |
+| R15 | "Sign out" and "Not you? Sign out" end the session at once and return to the sign-in screen. On the refused screen there is no session, so "Sign out" only returns there. |
 | R16 | "Use another account" on the refused screen opens Google's account chooser. |
 | R17 | The session is held in a cookie that page scripts cannot read, sent only over a secure connection. |
+| R28 | A session row keeps no network address and no browser description. |
+
+### The invitation list
+
+| No. | Requirement |
+|---|---|
+| R29 | The owner adds an address with a command, naming the household it joins or asking for a new one. |
+| R30 | The owner removes an address with a command. That person can no longer sign in, and their open sessions end at once. |
+| R31 | Removing an address deletes nothing else. The person's record and the household's savings and goals stay. |
+| R32 | The owner types the address when running the command. No address is written in the repository, in a test or in a script. |
+| R33 | The list starts with the owner's own address only. |
 
 ### What is not kept
 
@@ -93,6 +111,14 @@ Each requirement has a number, so a test and a line of code can point back to it
 | R23 | Every button and link is at least 44 pixels tall. No text is smaller than 12 pixels. |
 | R24 | Nothing shown is invented. A name or address on a screen is the one Google gave. |
 
+### How R18, R19 and R28 are met
+
+The library saves what Google returns unless told otherwise. It also runs a step of Fledge's own before each save. That step empties the token columns, the picture, the network address and the browser description.
+
+This was tried on December 22, 2026, in version 1.7.31, using the library's own functions for saving an account and a session. All of those columns were stored empty, on a first save and on a later update. A person whose record was refused by the same kind of step was not stored at all.
+
+It has not yet been tried through a whole sign-in with Google, which needs credentials. Test T11 does that in the Build stage. If T11 cannot be made to pass, the choice returns to the owner as a question. The other option, keeping the tokens encrypted, is not decided during the build.
+
 ## 4. Acceptance tests, in words
 
 Each test is written in the Build stage before the code that passes it. Tests use a stand-in for Google and plain test addresses, so no real account is used.
@@ -109,11 +135,23 @@ Each test is written in the Build stage before the code that passes it. Tests us
 | T8 | A signed-in person | They choose "Sign out", then open Home | They are sent to the sign-in screen | R15 |
 | T9 | A session last used 8 days ago | Its holder opens Home | They are sent to the sign-in screen | R14 |
 | T10 | A session last used 6 days ago | Its holder opens Home | Home shows | R14 |
-| T11 | Any sign-in that succeeds | The stored account is read | It holds no token from Google and no picture | R18, R19 |
+| T11 | Any sign-in that succeeds, and a second sign-in by the same person | The stored account, person and session are read | They hold no token from Google, no picture, no network address and no browser description | R18, R19, R28 |
 | T12 | A person in one household | They ask for another household's records | The database returns nothing | Access rules |
 | T13 | A request to sign in or sign up with an email address and password | It is sent to the app | It is refused | R1 |
 | T14 | Each of the four screens | It is shown at 1440 and at 390 pixels | It matches its mockup and does not scroll sideways | R22, R23 |
 | T15 | The repository | The secret scan runs | It finds no secret, and the settings file holds names only | R21 |
+| T16 | An address on the list that Google reports as not verified | It signs in | No person record, no session, one refusal recorded with that reason, and the changed line shows | R25, R27 |
+| T17 | A refusal record 31 days old and one 29 days old | The daily job runs | The older one is gone and the newer one stays | R26 |
+| T18 | The sign-in button | It is pressed | The request to Google asks for the basic profile and the email address, and nothing else | R2 |
+| T19 | The refused screen | "Use another account" is pressed | The request to Google asks it to show the account chooser | R16 |
+| T20 | A sign-in that succeeds over a secure connection | The session cookie is read | It is marked as closed to page scripts and as secure only | R17 |
+| T21 | The sign-in settings as the app loads them | They are read | Usage reporting is off, and password sign-in is off | R1, R20 |
+| T22 | A sign-in where the stand-in for Google gives a name and an address | The welcome and refused screens are shown | They show that name and that address, and the page source holds no fixed name or address | R24 |
+| T23 | A signed-in person whose address the owner then removes | They open Home, then try to sign in again | They are sent to the sign-in screen, then refused. Their record and their household's records are still there | R30, R31 |
+| T24 | The command that adds an address | It is run with a test address and a new household | The address is on the list, and the household exists with no name | R29 |
+| T25 | The repository | It is searched for email addresses | Only plain test addresses are found | R32 |
+
+Two requirements have no test of their own. R23 is checked with R22 in T14. R33 is a fact about the first list, which the owner sets by running the command once.
 
 ## 5. Access rules
 
@@ -121,9 +159,12 @@ Each test is written in the Build stage before the code that passes it. Tests us
 |---|---|---|
 | Anyone | Open the sign-in screen | Open any other page |
 | A person on the invitation list | Sign in, and read and change the households they belong to | Read or change any other household |
-| A person not on the list | See the refused screen and sign out | Hold a session |
-| The administrator | Add and remove addresses on the invitation list, and read the record of refused sign-ins | See another household's savings or goals |
+| A person not on the list | See the refused screen and try another account | Hold a session |
+| The administrator | Add and remove addresses on the invitation list, and read the record of refused sign-ins | See another household's savings or goals through the app |
 
+- The administrator is the owner. In the first version this is not a role inside the app. The owner acts through commands run with the database owner's account, which only the owner holds.
+- The app therefore has no administrator screen and no administrator setting. Nobody who signs in can reach the invitation list or the refusal record.
+- When a screen for the list is designed, it comes with its own rule for how the app knows the administrator.
 - The database refuses a row whose household the signed-in person does not belong to. The app's rules sit on top of that, not in place of it.
 - The app's database account cannot switch those rules off.
 - The session, account and verification tables are read by the sign-in code only. No screen shows them.
@@ -162,12 +203,12 @@ The first three come from the library, and their columns were read from version 
 | `sessions` | One row for each signed-in session | Identifier, person, a random token, when it ends, when it was made and last changed |
 | `linked_accounts` | Which Google account belongs to which person | Identifier, person, the provider name, the Google account identifier, when it was made and last changed |
 | `verifications` | Short-lived values used while Google answers | Identifier, a name, a value, when it ends, when it was made and last changed |
-| `refused_sign_ins` | The record of refusals | Identifier, the address, the time |
+| `refused_sign_ins` | The record of refusals | Identifier, the address, the time, the reason. A row is removed after 30 days |
 
 Two points about the library's own columns:
 
 - `linked_accounts` also has columns for Google's tokens and for a password. They stay empty, by R1 and R18.
-- `sessions` also has columns for the visitor's network address and browser description. Question Q27 asks whether to fill them.
+- `sessions` also has columns for the visitor's network address and browser description. They stay empty, by R28.
 
 All four tables are made by the versioned script that makes the other tables. None belongs to a household, and none is readable from a household's screens.
 
@@ -188,16 +229,25 @@ The owner creates the Google credentials. Sign-in cannot be tried against the re
 ## 8. Outside this specification
 
 - The privacy notice. It is published before the first invited person signs in, and it is a step of the release.
-- A screen for the administrator to manage the invitation list. Question Q26 covers the first version.
+- A screen for the administrator to manage the invitation list. The first version uses commands, by R29 and R30.
 - Exporting and deleting a person's records. These wait for the Settings page.
 
 ## 9. Questions for the owner
 
+Answered on December 22, 2026:
+
+| No. | Question | Answer |
+|---|---|---|
+| Q26 | How are addresses added to the invitation list in the first version? | a. By a command the owner runs. A screen is designed in a later sprint. |
+| Q27 | Is the network address and browser description kept with each session? | a. No. |
+| Q28 | What happens when an address is taken off the invitation list? | a. The person can no longer sign in, and their open sessions end. |
+
+Still open:
+
 | No. | Question | Options | Suggested |
 |---|---|---|---|
-| Q26 | How are addresses added to the invitation list in the first version? | a. By a command the owner runs. A screen is designed in a later sprint. b. Design a screen for it first, before sign-in is built. | a. Few people are invited at first, and the screen deserves its own design. |
-| Q27 | Is the network address and browser description kept with each session? | a. No. b. Yes, to show a list of where a person is signed in later. | a. Fledge has no screen that uses them, and less is kept about each person. |
-| Q28 | What happens when an address is taken off the invitation list? | a. The person can no longer sign in, and their open sessions end. b. People who have already signed in keep their access. | a. Taking an address off the list should mean what it says. |
+| Q29 | How long is a refusal record kept? | a. 30 days. b. 90 days. c. Not kept at all. | a. It matches how long backup copies are kept, and is long enough to see a pattern of attempts. |
+| Q30 | Is the changed line in R27 accepted on the refused screen? | a. Yes. b. No, show the usual screen. | a. The screen then says why, which the design standards ask for. |
 
 ## 10. Steps to finish Specification
 
