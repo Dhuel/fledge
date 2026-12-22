@@ -279,7 +279,7 @@ dt_hs, n_hs = data_table('home-set-up')
 h_proc = hist('process')
 h_proc = h_proc.replace('</ol>', '<li>Now: the hub became a short index, and each decision moved to its own page. Feedback: the index should summarize and link, and each decision needs its own record.</li></ol>')
 h_proc = h_proc.replace('<li>This page. Each section', '<li>One long page. Each section').replace('<li>Now: design first', '<li>Design first')
-h_proc = h_proc.replace('<li>Now: the hub became', '<li>The hub became').replace('</ol>', '<li>Each feature\'s record shows its Design steps, and the standards, access rules and storage notes are written for the features in sprint 001.</li><li>Ten standards for every design were added, drawn from the logo usage guideline.</li><li>The owner approved the standards, and two of their four checks were built.</li><li>All four checks were built. The script that builds these pages lives in the repository.</li><li>Now: an eleventh standard is proposed, walk the flow, after a drawn screen turned out to be a dead end.</li></ol>')
+h_proc = h_proc.replace('<li>Now: the hub became', '<li>The hub became').replace('</ol>', '<li>Each feature\'s record shows its Design steps, and the standards, access rules and storage notes are written for the features in sprint 001.</li><li>Ten standards for every design were added, drawn from the logo usage guideline.</li><li>The owner approved the standards, and two of their four checks were built.</li><li>All four checks were built. The script that builds these pages lives in the repository.</li><li>Now: the owner added an eleventh standard, no dead-end screens, after a drawn screen led nowhere.</li></ol>')
 
 
 SPRINT_Q = ('<div class="d-grid">'
@@ -469,7 +469,7 @@ PAGES = [
                   '<li>Nothing is built until its decision is recorded.</li>'
                   '<li>Design first. Before an item is built, it also lists the standards it must meet, who may see and change it, and how its data is stored.</li>'
                   '</ul>')
-         + blk('Standards for every design', '<p style="margin:0 0 8px">Ten standards, set after the <a href="../brand/logo-usage.html">logo usage</a> guideline was reviewed. That page is the worked example of each one. The owner approved the wording on December 21, 2026.</p>'
+         + blk('Standards for every design', '<p style="margin:0 0 8px">Eleven standards. Ten were set after the <a href="../brand/logo-usage.html">logo usage</a> guideline was reviewed. That page is the worked example of each one, and the owner approved their wording on December 21, 2026. The owner added the eleventh the same day, and its wording here is still to be confirmed.</p>'
                + record([
                    ('1. Measure it', 'Give every size in pixels and as a proportion. State the margins, the padding and the clear space.'),
                    ('2. Show it', 'Every rule and every measurement has a picture of the real thing in its real setting. Text alone is not enough.'),
@@ -481,7 +481,7 @@ PAGES = [
                    ('8. Check both widths', 'Open every page at desktop width and at phone width before it is shown.'),
                    ('9. As much detail as clarity needs', 'Add detail where it answers a question a reader would ask. Leave out the rest.'),
                    ('10. Show results, not answered questions', 'A question shows only while it is open. Once it is answered, the section states the result. The question moves, with its options and the reason, to How it got here. The owner set this one separately, the same day.'),
-                   ('11. Walk the flow', 'Every screen has a way in, something to do and a way out. <b>Proposed</b> on December 21, 2026, after the owner found a screen that led nowhere. It waits for the owner to approve it.'),
+                   ('11. No dead-end screens', 'Every screen has a reason for the person to be there, something to do and a way out. A flow is walked from end to end, from the person\'s side, before any screen in it is shown for approval. Set by the owner on December 21, 2026: "dont have dead end screens".'),
                    ('Source', 'Set by the owner on December 21, 2026. The owner asked for future designs to follow the principles of that guideline: "we want to try to be as clear and detailed as needed to show professionalism".'),
                    ('What stays the same', 'The owner still approves each design before it counts as done.'),
                ])
@@ -493,8 +493,8 @@ PAGES = [
                    ('Two widths', 'Every design page is opened at desktop width and at phone width, and must not scroll sideways.'),
                    ('A Design step', 'A feature cannot leave Design until its page is recorded as checked at desktop and phone widths.'),
                    ('What the first run found', 'The process page scrolled sideways on a phone. It was fixed the same day.'),
-                   ('Proposed, for standard 11', 'A check that every drawn screen lists at least one action and where it leads. It is built if the owner approves the standard.'),
-               ]), '10 standards approved, 1 proposed', True, 'standards')
+                   ('Proposed, for standard 11', 'A check that every drawn screen lists at least one action and where it leads. It is not built yet.'),
+               ]), '11 standards', True, 'standards')
          + blk('How it got here', h_proc, '9 versions, oldest first', False)),
 ]
 
@@ -694,7 +694,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Three items: <a href="screens/3-information-entry.html#walk">entering your information</a> and <a href="screens/4-home-set-up.html#questions">Home once set up</a> are drawn as one flow and wait for approval, with two questions open. An eleventh <a href="process/working-rules.html#standards">design standard</a> is proposed. Next to come for approval: the <a href="screens/1-sign-in.html#steps">sign-in</a> specification, once it is written.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Three items: <a href="screens/3-information-entry.html#walk">entering your information</a> and <a href="screens/4-home-set-up.html#questions">Home once set up</a> are drawn as one flow and wait for approval, with two questions open. The wording of the eleventh <a href="process/working-rules.html#standards">design standard</a> is to be confirmed. Next to come for approval: the <a href="screens/1-sign-in.html#steps">sign-in</a> specification, once it is written.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>

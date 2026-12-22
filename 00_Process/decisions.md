@@ -57,6 +57,8 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 
 - **Setup must not end on a dead end, and each flow is designed from the side of the person using it.** "if all three are done, why would they stay on that screen how would they leave? make sure the flow actually works and makes sense to the users and what they will do"
 
+- **No screen is a dead end. It is a design standard and a recorded lesson.** "add that to your design notes/ leassons learned etc, dont have dead end screens"
+
 ### The database account
 
 - **The owner created the database on Neon, through the hosting provider, on the free plan.** "added it". It holds nothing yet. It is connected to Fledge once the app has a project there, and no connection detail is written in this repository.

@@ -91,6 +91,12 @@ The designs for Services, Database, Sign-in and the first-visit Home were all ap
 - **The database password is reset before the tables are applied.** It was shown on a screen in a private conversation while the database was being set up. The database is empty, so nothing is at risk, and the owner resets the password before any table or record goes in.
 - **The database is connected to the right project.** The owner created it on December 21, 2026. It is connected to Fledge once the app has a project with the hosting provider, in this order: remove the first connection, set up the Fledge project, connect the database to it.
 
+## Lessons so far
+
+Lessons are written at the sprint review. This one is recorded early, at the owner's request.
+
+1. **Design across record boundaries, and check the last screen of a flow as carefully as the first.** On December 21, 2026, the end of setup was drawn as a finished list with nothing after it. The design had been split where one record ends and the next begins, and the reviews before the owner's passed it. The owner caught it. Setup now ends on Home once set up, the first visit is walked step by step, and the design standards say that no screen is a dead end.
+
 ## New this sprint
 
 - Database and Services are tracked as features, so each choice passes the same Design steps as a screen.
