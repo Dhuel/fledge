@@ -217,6 +217,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import db_design as db
 import logo_usage as logo
+import screen_entry as entry
 proc = os.path.join(_ROOT, '00_Process')
 feats = {f['id']: f for f in json.load(open(os.path.join(proc, 'features.json'), encoding='utf-8'))['features']}
 tpl = open(os.path.join(HERE, 'doc_template.html'), encoding='utf-8').read()
@@ -387,13 +388,18 @@ PAGES = [
          + blk('Data this step uses', dt_hf, '%d items' % n_hf)
          + history('d4', [('<li>Now: a first-visit Home.', '<li>A first-visit Home.'), ('</ol>', '<li>Redrawn for savings and goals. The four earlier questions were written for accounts, holdings and spending, and are retired. The sample-data option and the invented household are removed.</li><li>Now: the redrawn screen is agreed and the design is approved.</li></ol>')])),
     dict(k='d8', path='screens/3-information-entry.html', group='Screens', code='D8', title='3. Entering your information',
-         status=('Not drawn yet', 'd-open'), outcome='Data listed. Screens not drawn', decided='Not yet', css='',
+         status=('Drawn, questions open', 'd-open'), outcome='Three entry screens drawn. Three questions open', decided='Not yet', css=entry.CSS,
          body=record([
              ('Where it sits', 'Third. Each of the three setup steps on the first-visit Home opens one of these screens.'),
-             ('Status', 'No screen is drawn yet. The list below is what the screens need to collect for a household, a saving and a goal.'),
+             ('Status', 'Drawn on December 21, 2026, and not yet agreed. Three questions are open below.'),
+             ('First version', 'A household, a saving and a goal. A person types in their own figures.'),
              ('What depends on it', 'Home once set up, which shows what is entered here.'),
-         ]) + blk('Data this step uses', dt_ie, '%d items' % n_ie)
-         + history('d8', [('<li>Now: added', '<li>Added'), ('</ol>', '<li>Now: the list is cut to a household, a saving and a goal, to match the first version.</li></ol>')])),
+         ]) + blk('Mockups', entry.mockups(), '5 drawings: three steps, an error and a phone', True, 'mockups')
+         + blk('Measurements', entry.measurements(), '10 measurements', True, 'measurements')
+         + blk('Contrast', entry.contrast(), '8 pairings measured', True, 'contrast')
+         + blk('Questions', entry.questions(), 'Q18 to Q20 open', True, 'questions')
+         + blk('Data this step uses', dt_ie, '%d items' % n_ie)
+         + history('d8', [('<li>Now: added', '<li>Added'), ('</ol>', '<li>The list is cut to a household, a saving and a goal, to match the first version.</li><li>Now: three entry screens are drawn, with an error and a phone layout, their measurements and their contrast.</li></ol>')])),
     dict(k='d5', path='screens/4-home-set-up.html', group='Screens', code='D5', title='4. Home once set up',
          status=('To be redrawn', 'd-park'), outcome='Earlier drawing withdrawn. To be redrawn for savings and goals', decided='Not yet', css='',
          body=record([
@@ -538,6 +544,7 @@ STDS = {
            'Only an address on the invitation list can sign in. A refused sign-in is recorded.',
            'A person sees only the households they belong to.',
            'The page for someone who is not invited says why, and what to do next.'] + SCREEN_STD[:3],
+    'd8': entry.STANDARDS,
     'd4': ['One step is marked as next, and it has the only filled button.',
            'A page is switched on only when its own step is done.'] + SCREEN_STD,
 }
@@ -547,7 +554,7 @@ def standards_block(k):
     if k not in STDS:
         return ''
     items = ''.join('<li>%s</li>' % s for s in STDS[k])
-    return blk('Standards it must meet', '<ul style="margin:0;padding-left:18px">%s</ul>' % items, '%d standards, from the planning decisions' % len(STDS[k]), True, 'standards')
+    return blk('Standards it must meet', '<ul style="margin:0;padding-left:18px">%s</ul>' % items, ('%d standards' if k == 'd8' else '%d standards, from the planning decisions') % len(STDS[k]), True, 'standards')
 
 
 def sprint_badge(k):
@@ -673,7 +680,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Nothing is waiting on the owner. Next to come for approval: the <a href="screens/1-sign-in.html#steps">sign-in</a> specification, once it is written.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">One item: <a href="screens/3-information-entry.html#questions">entering your information</a> is drawn and has three questions to answer. Next to come for approval: the <a href="screens/1-sign-in.html#steps">sign-in</a> specification, once it is written.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>
@@ -698,6 +705,7 @@ index = '''<!DOCTYPE html>
 <li><b>Logo usage joined sprint 001.</b> It is tracked as its own feature, with the name and logo mark left as approved.</li>
 <li><b>Logo usage approved.</b> Seven sections, each agreed in turn. Seven of nine features have finished Design.</li>
 <li><b>Standards set for every design.</b> Measured, shown in pictures, checked against published guidance and at two screen widths. Four checks enforce them.</li>
+<li><b>Entry screens drawn.</b> A household, a saving and a goal each get a screen, with measurements and contrast. Three questions are open.</li>
 <li><b>Build script moved into the repository.</b> The pages are built by a script in the scripts folder, and a check stops a page being edited by hand.</li>
 </ol></div></details>
 %s

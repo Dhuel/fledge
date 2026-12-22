@@ -16,6 +16,8 @@ December 22, 2026 to January 4, 2027.
 | Approvals | The owner approves the name and the colors |
 | Logo usage | The guideline for drawing, sizing and placing the logo is approved |
 | Mockups | Every mockup is redrawn with the centered logo, and a tablet-width mockup is agreed |
+| Entering your information | Its screens are drawn and agreed |
+| Home once set up | Its screen is redrawn and agreed |
 
 ## Order of work
 
@@ -30,7 +32,8 @@ The order follows what each item depends on. Rows marked for the owner are the p
 | December 26 to 28 | Build a bare app that passes the checks | |
 | December 26 to 28 | List the standards, access rules and data for sign-in | |
 | December 29 | Approve the sign-in specification | Approval |
-| December 30 to January 3 | Redraw every mockup with the centered logo, and draw a tablet-width mockup. These days were free because their designs were approved in planning | |
+| December 22 to 29 | Agree the screens for entering your information, when the owner has reviewed them | Approval |
+| December 30 to January 3 | Redraw Home once set up. Redraw every mockup with the centered logo, and draw a tablet-width mockup. These days were free because their designs were approved in planning | |
 | January 3 | Agree the tablet-width mockup | Approval |
 | January 4 | Sprint review and lessons | Review |
 
@@ -68,6 +71,8 @@ The guideline left three follow-ups, which the owner accepted on December 21, 20
 - The first-visit Home mockup draws the logo mark in a 24 pixel box. It is redrawn at 22 pixels.
 - Every mockup is redrawn with the centered drawing of the mark.
 - A tablet-width mockup is drawn and agreed.
+
+The two screens not yet drawn were added on December 21, 2026, at the owner's request. Entering your information was drawn the same day, before the sprint began, so it moves no other item. Home once set up is drawn after it is agreed, in the days from December 30 to January 3, beside the Mockups item.
 
 ## How the sprint is run
 

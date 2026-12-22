@@ -334,10 +334,10 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Not drawn yet"
+            "note": "Drawn 2026-12-21. Waits for the owner"
           },
           "questions-answered": {
-            "note": "Fields decided; screens not drawn"
+            "note": "Q18 to Q20 open"
           },
           "access-defined": {
             "done": "2026-12-21",
@@ -349,6 +349,10 @@
           },
           "widths-checked": {
             "note": "Checked when its screens are drawn"
+          },
+          "standards-listed": {
+            "done": "2026-12-21",
+            "note": "Seven standards listed on the record"
           }
         }
       },

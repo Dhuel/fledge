@@ -47,6 +47,10 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 
 - **Four commits go to the public repository:** the full name and README check, the logo usage guideline, the answered questions, and the design checks. "Yes, push all four"
 
+### The two screens not yet drawn
+
+- **Entering your information and Home once set up are drawn.** "yes draw the two missing screens"
+
 ### How the work is run
 
 Four questions were put together, each with a suggested answer. The answer to all four was: "yes to all"

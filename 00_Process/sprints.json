@@ -99,6 +99,14 @@
         },
         {
           "title": "Mockups: every one redrawn with the centered logo in a 22 pixel box, and a tablet-width mockup agreed"
+        },
+        {
+          "title": "Entering your information: screens drawn and agreed",
+          "feature": "information-entry"
+        },
+        {
+          "title": "Home once set up: screen redrawn and agreed",
+          "feature": "home-set-up"
         }
       ],
       "steps": {
