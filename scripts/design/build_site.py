@@ -238,6 +238,7 @@ import db_design as db
 import logo_usage as logo
 import screen_entry as entry
 import home_filled as filled
+import home_options as opts
 proc = os.path.join(_ROOT, '00_Process')
 feats = {f['id']: f for f in json.load(open(os.path.join(proc, 'features.json'), encoding='utf-8'))['features']}
 tpl = open(os.path.join(HERE, 'doc_template.html'), encoding='utf-8').read()
@@ -461,6 +462,20 @@ PAGES = [
          + blk('Questions, parked', filled.questions(), '3 questions, set aside with the record', False, 'questions')
          + blk('Data this step uses', dt_fl, '%d items' % n_fl)
          + blk('How it got here', '<ol><li>Home once set up was approved in its first state: one saving and one goal, or no goal yet.</li><li>The owner asked to see Home with everything entered before building. The full state was drawn, wide and on a phone, with one note open.</li><li>Now: parked by the owner until after the first build. The remaining states are not drawn.</li></ol>', '3 versions, oldest first', False)),
+    dict(k='d15', path='screens/home-first-visit-options.html', group='Screens', code='D15', title='Home on a first visit: options',
+         status=('For review', 'd-park'), outcome='Three drawings to choose from: as approved, a lighter step, and a fuller step', decided='', when='Opened: December 22, 2026', css=css_new + '\n' + entry.CSS + opts.CSS,
+         body=record([
+             ('What this is', 'A review page. It holds options for the owner to choose from. Nothing on it is approved, and the approved record is not changed.'),
+             ('Why', 'The owner found the first-visit Home "probably ok as is" but lacking beside the current app, in layout, look and what is shown, and asked for options.'),
+             ('The approved screen', '<a href="2-home-first-visit.html">Home on a first visit</a>. It stays as it is until an option is chosen.'),
+             ('What follows', 'The chosen option is drawn into the approved record, which is then brought back for approval. Sign-in can be built meanwhile, on a plain landing page.'),
+         ]) + blk('The options', opts.mockups(home_new), '3 options, each wide and on a phone', True, 'mockups')
+         + blk('What each one changes', opts.compare(), '9 points', True, 'compare')
+         + blk('Where each button leads', opts.actions(), 'the same three steps in every option', True, 'actions')
+         + blk('Measurements', opts.measurements(), '7 measurements', True, 'measurements')
+         + blk('Contrast', opts.contrast(), '9 pairings measured', True, 'contrast')
+         + blk('Open question', opts.question(), '1 question for the owner', True, 'questions')
+         + blk('How it got here', '<ol><li>The first-visit Home was approved on December 21, 2026.</li><li>A list of differences from the current app was offered as numbered points.</li><li>Now: the owner asked for drawn options in place of the list. Three are drawn.</li></ol>', '3 versions, oldest first', False)),
     dict(k='d7', path='process/stages-and-folders.html', group='Process', code='D7', title='Development stages and folders',
          status=('Decided', 'd-done'), outcome='Six stages. Code lives in the framework\'s usual place', decided='December 21, 2026', css='',
          body=record([
@@ -738,7 +753,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">How the first-visit <a href="screens/2-home-first-visit.html">Home</a> should change to sit closer to the current app. The <a href="screens/1-sign-in.html">sign-in</a> build may start. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked until after it.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Which <a href="screens/home-first-visit-options.html">first-visit Home</a>: as approved, a lighter step toward the current app, or a fuller one. The <a href="screens/1-sign-in.html">sign-in</a> build may start. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked until after it.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>
