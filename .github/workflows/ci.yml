@@ -15,12 +15,16 @@ jobs:
   checks:
     name: Tests and checks
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Raised from 5 minutes: the job now installs the app's packages and builds the app.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
+      - name: Install the app's packages, exactly as locked
+        run: npm ci
       - name: No secrets, personal details or data files
         run: node scripts/check-files.mjs --all
       - name: Wording
@@ -41,6 +45,14 @@ jobs:
         run: node scripts/check-widths.mjs
       - name: Tests
         run: npm test
+      - name: App type check
+        run: npm run typecheck
+      - name: App lint
+        run: npm run lint
+      - name: App builds
+        run: npm run build
+      - name: App tests, against the built app
+        run: npm run test:app
 
   secret-scan:
     name: Secret scan of the full history

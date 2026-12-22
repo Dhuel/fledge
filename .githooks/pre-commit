@@ -11,3 +11,13 @@ node scripts/check-design.mjs || exit 1
 node scripts/check-widths.mjs || exit 1
 node --test "tests/*.test.mjs" > /dev/null 2>&1 || { echo "Tests failed. Run: npm test"; exit 1; }
 echo "Tests passed."
+# The app. It needs its packages: npm ci
+[ -d node_modules/next ] || { echo "The app's packages are not installed. Run: npm ci"; exit 1; }
+npm run --silent typecheck > /dev/null || { echo "Type check failed. Run: npm run typecheck"; exit 1; }
+echo "Type check passed."
+npm run --silent lint || { echo "Lint failed. Run: npm run lint"; exit 1; }
+echo "Lint passed."
+npm run --silent build > /dev/null 2>&1 || { echo "The app did not build. Run: npm run build"; exit 1; }
+echo "App built."
+node --test "tests/app/*.test.mjs" > /dev/null 2>&1 || { echo "App tests failed. Run: npm run test:app"; exit 1; }
+echo "App tests passed."
