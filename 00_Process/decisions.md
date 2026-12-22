@@ -63,6 +63,8 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 
 - **The wording of the eleventh standard stays as written.** "standard 11 wording is good, keep it"
 
+- **Entering your information and Home once set up are approved. A goal is not needed to finish setup. Removing and exporting wait for the Settings, Savings and Goals pages.** "yes to all four, approve screens 3 and 4"
+
 ### The database account
 
 - **The owner created the database on Neon, through the hosting provider, on the free plan.** "added it". It holds nothing yet. It is connected to Fledge once the app has a project there, and no connection detail is written in this repository.

@@ -354,7 +354,7 @@ def walk():
         ('A saving and its goal', 'A new saving picks its goal on the saving form. An existing saving is moved with Edit saving. A goal picks its savings on the goal form. No page outside these is needed.'),
         ('No goal yet', 'Step 3 can be skipped. Home once set up then shows an empty Goals part with Add a goal. Nobody is held on the setup screen.'),
         ('Not designed yet', 'The Savings, Goals and Settings pages. They are in the navigation, and each gets its own record before it is built. Nothing on these screens depends on them.'),
-        ('Found on this walk, still open', 'Removing a saving or a goal, and exporting or deleting a household\'s records, have no screen yet. The database design allows both. They belong with Settings and with the Savings and Goals pages, and are drawn there.'),
+        ('Found on this walk, and where it goes', 'Removing a saving or a goal, and exporting or deleting a household\'s records, have no screen yet. The database design allows both. The owner agreed on %s that they wait for the Settings, Savings and Goals pages. Until then a mistyped saving can be renamed and its balance corrected, and it cannot be removed. Those pages are the next screens to be designed, and are proposed for the plan of sprint 002.' % ANSWERED),
     ])
     return ('<p style="margin:0 0 8px">The first visit, from the person\'s side. Each row says what they see, what they can do and where it leads. No screen is a dead end.</p>'
             + steps + '<h3 class="e-h">Home with one step done</h3>'
@@ -440,6 +440,7 @@ def questions():
                ['United States dollars for everyone for now, as a fixed sign in front of each amount.',
                 'Each household picks its currency when it is named.'],
                'a, on %s. It confirms the one currency that the database design had assumed.' % ANSWERED, 'a'),
+        q23(),
     ]) + '</div>'
 
 
@@ -520,11 +521,11 @@ def home_questions():
     ]) + '</div>'
 
 
-def open_questions():
-    return '<div class="d-grid">' + logo.q(23, 'Does a household need a goal to finish setup?',
+def q23():
+    return logo.q(23, 'Does a household need a goal to finish setup?',
         ['No. Step 3 can be skipped, and Home once set up shows an empty Goals part with Add a goal. This is what is drawn.',
          'Yes. Setup is not complete until a first goal is set.'],
-        'a. Some people want to track savings before they name a goal. Holding them on the setup screen would be a dead end.') + '</div>'
+        'a, on %s. Some people want to track savings before they name a goal. Holding them on the setup screen would be a dead end.' % ANSWERED, 'a')
 
 
 HOME_STANDARDS = [

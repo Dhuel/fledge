@@ -102,11 +102,13 @@
         },
         {
           "title": "Entering your information: screens drawn and agreed",
-          "feature": "information-entry"
+          "feature": "information-entry",
+          "done": "2026-12-21"
         },
         {
           "title": "Home once set up: screen redrawn and agreed",
-          "feature": "home-set-up"
+          "feature": "home-set-up",
+          "done": "2026-12-21"
         }
       ],
       "steps": {

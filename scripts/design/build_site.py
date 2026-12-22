@@ -408,10 +408,10 @@ PAGES = [
          + blk('Data this step uses', dt_hf, '%d items' % n_hf)
          + history('d4', [('<li>Now: a first-visit Home.', '<li>A first-visit Home.'), ('</ol>', '<li>Redrawn for savings and goals. The four earlier questions were written for accounts, holdings and spending, and are retired. The sample-data option and the invented household are removed.</li><li>Now: the redrawn screen is agreed and the design is approved.</li></ol>')])),
     dict(k='d8', path='screens/3-information-entry.html', group='Screens', code='D8', title='3. Entering your information',
-         status=('Drawn, waits for approval', 'd-open'), outcome='Three entry screens drawn. Questions answered, waits for approval', decided='Not yet', css=entry.CSS,
+         status=('Decided', 'd-done'), outcome='One screen for each setup step, and the forms used after setup', decided='December 21, 2026', css=entry.CSS,
          body=record([
              ('Where it sits', 'Third. Each of the three setup steps on the first-visit Home opens one of these screens.'),
-             ('Status', 'Drawn on December 21, 2026, and redrawn the same day on the owner\'s reviews. The owner accepted the flow and asked for three gaps to be closed, which are drawn here. One question is open, and the screens wait for approval.'),
+             ('Decision', '<b>One screen for each setup step, and the same forms after setup.</b> Approved by the owner on December 21, 2026, after four rounds of review the same day.'),
              ('The three gaps', 'A saving can now be tied to a goal on its own form and moved later. A goal can be skipped. Each button says what it does: continue during setup, save afterwards.'),
              ('Direction', 'The owner asked for this screen to stay close to the current app.'),
              ('First version', 'A household, a saving and a goal. A person types in their own figures.'),
@@ -422,24 +422,23 @@ PAGES = [
          + blk('Navigation on a phone', entry.phone_nav(), 'follows the current app', True, 'phone')
          + blk('Measurements', entry.measurements(), '11 measurements', True, 'measurements')
          + blk('Contrast', entry.contrast(), '12 pairings measured', True, 'contrast')
-         + blk('Question', entry.open_questions(), 'Q23 open', True, 'questions')
          + blk('Data this step uses', dt_ie, '%d items' % n_ie)
-         + history('d8', [('<li>Now: added', '<li>Added'), ('</ol>', '<li>The list is cut to a household, a saving and a goal, to match the first version.</li><li>Now: three entry screens are drawn, with an error and a phone layout, their measurements and their contrast.</li><li>Now: the three questions are answered. Saving a step opens the next one, and the navigation folds into a menu on a phone, as in the current app.</li><li>Home with every step ticked was drawn, wide and on a phone, after the owner asked to see it. The folded navigation and the phone padding were accepted.</li><li>Now: the owner found that the ticked list was a dead end. Setup now ends on Home once set up, and the whole first visit is walked through step by step.</li><li>The owner accepted the flow, the three side paths, and the tiles and their order.</li><li>Now: three gaps are closed. A saving picks its goal on its own form, a goal can be skipped, and buttons outside setup say Save.</li></ol>')], entry.questions())),
+         + history('d8', [('<li>Now: added', '<li>Added'), ('</ol>', '<li>The list is cut to a household, a saving and a goal, to match the first version.</li><li>Now: three entry screens are drawn, with an error and a phone layout, their measurements and their contrast.</li><li>Now: the three questions are answered. Saving a step opens the next one, and the navigation folds into a menu on a phone, as in the current app.</li><li>Home with every step ticked was drawn, wide and on a phone, after the owner asked to see it. The folded navigation and the phone padding were accepted.</li><li>Now: the owner found that the ticked list was a dead end. Setup now ends on Home once set up, and the whole first visit is walked through step by step.</li><li>The owner accepted the flow, the three side paths, and the tiles and their order.</li><li>Three gaps were closed. A saving picks its goal on its own form, a goal can be skipped, and buttons outside setup say Save.</li><li>Approved by the owner, with a goal made optional. Removing and exporting wait for the Settings, Savings and Goals pages.</li></ol>')], entry.questions())),
     dict(k='d5', path='screens/4-home-set-up.html', group='Screens', code='D5', title='4. Home once set up',
-         status=('Drawn, waits for approval', 'd-open'), outcome='First state drawn, with and without a goal. Waits for approval', decided='Not yet', css=entry.CSS,
+         status=('Decided', 'd-done'), outcome='First state approved: one saving and one goal, or no goal yet', decided='December 21, 2026', css=entry.CSS,
          body=record([
              ('Where it sits', 'Fourth. It is where the third setup step leads, and what a person sees on every visit after.'),
-             ('Status', 'Its first state was drawn on December 21, 2026, together with the entry screens, so the flow has no dead end. The owner accepted its tiles, their order and its filled button. It waits for approval with the entry screens.'),
+             ('Decision', '<b>Home once set up, in its first state.</b> Approved by the owner on December 21, 2026, with the entry screens. The approval covers one saving and one goal, or no goal yet.'),
              ('Why it was drawn now', 'The owner pointed out that setup ended on a finished list with nothing to do. The end of setup is this screen, so the two are designed as one flow.'),
              ('Close to the current app', 'The current app opens with what to do, then a row of key figures, then its sections. This screen follows that order. Only the layout is followed.'),
              ('Earlier drawing', 'Withdrawn on December 21, 2026. It showed an invented household with invented figures, and Fledge does not show made-up data. The new drawing marks each place a real value appears.'),
-             ('Still to draw', 'What Home shows when a household has many savings and goals, and the pages for Savings, Goals and Settings.'),
+             ('Still to draw', 'What Home shows when a household has many savings and goals, and the pages for Savings, Goals and Settings. These are not covered by the approval. They are the next screens to be designed, and are proposed for the plan of sprint 002.'),
          ]) + blk('Mockups', entry.home_mockups(), '4 drawings: wide, phone, with no goal, and a later visit', True, 'mockups')
          + blk('What a person can do here', entry.home_actions(), 'every action, with where it leads', True, 'actions')
          + blk('Measurements', entry.home_measurements(), '9 measurements', True, 'measurements')
          + blk('Contrast', entry.home_contrast(), '6 pairings measured', True, 'contrast')
          + blk('Data this step uses', dt_hs, '%d items' % n_hs)
-         + blk('How it got here', '<ol><li>A filled-in Home drawn with an invented household and invented figures.</li><li>That drawing was withdrawn, and the data list was cut to savings and goals.</li><li>The first state was drawn with the entry screens, after the owner found that setup ended on a dead end.</li><li>Now: the owner accepted the tiles, their order and the filled button. A state with no goal is added, and Open goal became Edit goal so that no button leads to a page that is not drawn.</li></ol>' + OPT_HEAD + entry.home_questions(), '4 versions, oldest first', False)),
+         + blk('How it got here', '<ol><li>A filled-in Home drawn with an invented household and invented figures.</li><li>That drawing was withdrawn, and the data list was cut to savings and goals.</li><li>The first state was drawn with the entry screens, after the owner found that setup ended on a dead end.</li><li>The owner accepted the tiles, their order and the filled button. A state with no goal is added, and Open goal became Edit goal so that no button leads to a page that is not drawn.</li><li>Now: approved by the owner in its first state.</li></ol>' + OPT_HEAD + entry.home_questions(), '5 versions, oldest first', False)),
     dict(k='d7', path='process/stages-and-folders.html', group='Process', code='D7', title='Development stages and folders',
          status=('Decided', 'd-done'), outcome='Six stages. Code lives in the framework\'s usual place', decided='December 21, 2026', css='',
          body=record([
@@ -715,7 +714,7 @@ index = '''<!DOCTYPE html>
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
 <div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Two items: <a href="screens/3-information-entry.html#mockups">entering your information</a> and <a href="screens/4-home-set-up.html#mockups">Home once set up</a> wait for approval as one flow, with <a href="screens/3-information-entry.html#questions">one question</a> open. Next to come for approval: the <a href="screens/1-sign-in.html#steps">sign-in</a> specification, once it is written.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Nothing is waiting on the owner. Next to come for approval: the <a href="screens/1-sign-in.html#steps">sign-in</a> specification, once it is written.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>
@@ -742,6 +741,7 @@ index = '''<!DOCTYPE html>
 <li><b>Standards set for every design.</b> Measured, shown in pictures, checked against published guidance and at two screen widths. Four checks enforce them.</li>
 <li><b>Entry screens drawn.</b> A household, a saving and a goal each get a screen, with measurements and contrast. Its three questions were answered the same day.</li>
 <li><b>Home once set up drawn.</b> Setup now ends on a Home that shows what was entered and what to do next, after the owner found the first ending led nowhere.</li>
+<li><b>Entering your information and Home once set up approved.</b> All four screens of the first visit are now designed, from sign-in to a set-up Home. Nine of nine features have finished Design.</li>
 <li><b>Build script moved into the repository.</b> The pages are built by a script in the scripts folder, and a check stops a page being edited by hand.</li>
 </ol></div></details>
 %s

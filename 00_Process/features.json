@@ -334,10 +334,12 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Flow accepted by the owner; three gaps closed 2026-12-21. Waits for approval"
+            "done": "2026-12-21",
+            "note": "Fourteen drawings agreed by the owner"
           },
           "questions-answered": {
-            "note": "Q18 to Q20 answered. Q23 open"
+            "done": "2026-12-21",
+            "note": "Q18 to Q20 and Q23 answered by the owner"
           },
           "access-defined": {
             "done": "2026-12-21",
@@ -348,11 +350,16 @@
             "note": "In the households, savings, saving_balances, goals and goal_savings tables"
           },
           "widths-checked": {
-            "note": "Checked when its screens are drawn"
+            "done": "2026-12-21",
+            "note": "No sideways scroll at 1440 and 390 pixels, by the width check"
           },
           "standards-listed": {
             "done": "2026-12-21",
             "note": "Seven standards listed on the record"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
           }
         }
       },
@@ -403,25 +410,32 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "First state drawn, with and without a goal. Waits for approval"
+            "done": "2026-12-21",
+            "note": "First state agreed by the owner: one saving and one goal, or no goal yet"
           },
           "access-defined": {
             "done": "2026-12-21",
             "note": "Members of the household only. Every member can change it, and each change is recorded"
           },
           "data-defined": {
-            "note": "Calculated from savings and goals; nothing new is stored"
+            "done": "2026-12-21",
+            "note": "Calculated from savings and goals when shown; nothing new is stored"
           },
           "widths-checked": {
-            "note": "Checked when its screens are drawn"
+            "done": "2026-12-21",
+            "note": "No sideways scroll at 1440 and 390 pixels, by the width check"
           },
           "questions-answered": {
             "done": "2026-12-21",
-            "note": "Q21 a and Q22 a, answered by the owner"
+            "note": "Q21 and Q22 answered by the owner"
           },
           "standards-listed": {
             "done": "2026-12-21",
             "note": "Seven standards listed on the record"
+          },
+          "owner-approved": {
+            "done": "2026-12-21",
+            "note": "Approved by the owner"
           }
         }
       },

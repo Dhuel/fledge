@@ -74,6 +74,8 @@ The guideline left three follow-ups, which the owner accepted on December 21, 20
 
 The two screens not yet drawn were added on December 21, 2026, at the owner's request. Entering your information was drawn the same day, before the sprint began, so it moves no other item. Home once set up was first planned for December 30 to January 3. Its first state was drawn on December 21 as well, because the entry screens lead to it and the owner asked for the flow to be designed as a whole. The two are reviewed together.
 
+Both were approved by the owner on December 21, 2026. Still to design, and proposed for the plan of sprint 002: the Savings, Goals and Settings pages, which also hold removing a saving or a goal and exporting or deleting a household's records.
+
 ## How the sprint is run
 
 - **Availability.** The owner is available throughout, so no decision point is moved for a holiday.
