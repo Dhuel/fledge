@@ -2,6 +2,7 @@
   "name": "fledge",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Household money in one place. Design stage.",
   "type": "module",
   "engines": {

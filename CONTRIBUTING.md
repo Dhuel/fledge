@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in Fledge. The project is at the design stage and is not open source yet, so code contributions are not being accepted for now. Bug reports and design ideas are welcome through the issue forms.
+Thank you for your interest in Fledge. Fledge is open source under the [MIT License](LICENSE), so you are free to reuse it. The project is at the design stage, and code contributions are not being accepted for now. Bug reports and design ideas are welcome through the issue forms.
 
 ## How work is done here
 

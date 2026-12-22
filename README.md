@@ -79,6 +79,7 @@ Every design decision is recorded with its mockups, the options considered and t
 | [Home once set up](https://dhuel.github.io/fledge/01_Design/screens/4-home-set-up.html) | What the Home page shows once savings and goals exist |
 | [Development stages and folders](https://dhuel.github.io/fledge/01_Design/process/stages-and-folders.html) | Why the work runs in six stages |
 | [Two-week sprints](https://dhuel.github.io/fledge/01_Design/process/sprints.html) | How the work is planned and reviewed |
+| [License and what stays private](https://dhuel.github.io/fledge/01_Design/process/license.html) | Why the MIT license, what it covers and what it leaves out |
 | [How design work is done](https://dhuel.github.io/fledge/01_Design/process/working-rules.html) | The rules every design record follows |
 | [Process: where everything stands](https://dhuel.github.io/fledge/00_Process/) | Each feature, its stage, and the steps still open |
 
@@ -99,4 +100,6 @@ The pages are rebuilt from [`01_Design`](01_Design/) and [`00_Process`](00_Proce
 
 ## License
 
-Fledge is not open source at this time. You are welcome to view and fork this repository as GitHub's terms allow. No other rights are granted.
+Fledge is open source under the [MIT License](LICENSE). You may use, copy, change and share the code and the design records, as long as the copyright notice and the license text stay with them.
+
+The license does not cover the Fledge name or the logo mark.

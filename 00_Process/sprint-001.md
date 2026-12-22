@@ -53,6 +53,8 @@ These were settled on December 21, 2026, while the sprint was planned.
 | Deleting | Records are removed at once, with an export offered first. Backup copies age out within 30 days. |
 | First visit | Three steps: name the household, add a first saving, set a first goal. |
 | Naming a household | The first person names it. A person who joins later sees that name and is not asked again. |
+| License | MIT. Fledge is open source. The name and the logo mark stay outside the license. |
+| What stays private | Specialized functions stay in the private app. Fledge calls them through an interface when it needs their results. |
 
 ## How the sprint is run
 
