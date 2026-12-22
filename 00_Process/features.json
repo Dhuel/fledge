@@ -246,6 +246,14 @@
           "tests-written-first": {
             "done": "2026-12-22",
             "note": "25 acceptance tests committed first, marked as not done, in commit b5f1bce"
+          },
+          "tests-pass": {
+            "done": "2026-12-22",
+            "note": "All 25 acceptance tests pass, with a stand-in for Google and a throwaway database"
+          },
+          "checks-pass": {
+            "done": "2026-12-22",
+            "note": "npm run check passes: 121 tests and 29 app tests"
           }
         }
       },
