@@ -59,6 +59,8 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 
 - **No screen is a dead end. It is a design standard and a recorded lesson.** "add that to your design notes/ leassons learned etc, dont have dead end screens"
 
+- **The flow is accepted, with its three side paths, the setup line, the filled button, the tiles and their order, and the eleventh standard with its check. Three gaps are sent back as changes.** "yes to all, and send the three gaps back as changes". The gaps: tying a saving to a goal, whether a goal is required, and button wording outside setup.
+
 ### The database account
 
 - **The owner created the database on Neon, through the hosting provider, on the free plan.** "added it". It holds nothing yet. It is connected to Fledge once the app has a project there, and no connection detail is written in this repository.

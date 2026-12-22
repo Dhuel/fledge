@@ -334,11 +334,10 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "Redrawn 2026-12-21 so setup ends on Home once set up. Waits for approval"
+            "note": "Flow accepted by the owner; three gaps closed 2026-12-21. Waits for approval"
           },
           "questions-answered": {
-            "done": "2026-12-21",
-            "note": "Q18 a, Q19 b, Q20 a, answered by the owner"
+            "note": "Q18 to Q20 answered. Q23 open"
           },
           "access-defined": {
             "done": "2026-12-21",
@@ -404,7 +403,7 @@
       "steps": {
         "01_Design": {
           "mockup-agreed": {
-            "note": "First state drawn 2026-12-21. Waits for the owner"
+            "note": "First state drawn, with and without a goal. Waits for approval"
           },
           "access-defined": {
             "done": "2026-12-21",
@@ -417,7 +416,8 @@
             "note": "Checked when its screens are drawn"
           },
           "questions-answered": {
-            "note": "Q21 and Q22 open"
+            "done": "2026-12-21",
+            "note": "Q21 a and Q22 a, answered by the owner"
           },
           "standards-listed": {
             "done": "2026-12-21",

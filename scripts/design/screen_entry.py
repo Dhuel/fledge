@@ -110,6 +110,29 @@ TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3L22 20H2Z M12 10V14 M12 17V17.5"/></svg>'
 
 
+SCREENS = []                                    # (page, screen name, [(action, where it leads)]) for every drawing
+
+
+def attrs(page, name, leads):
+    """The name of a drawn screen and its ways out, as attributes the design check reads."""
+    SCREENS.append((page, name, leads))
+    return ' data-screen="%s" data-leads="%s"' % (name, ' | '.join('%s = %s' % pair for pair in leads))
+
+
+def ways_out(page):
+    """Every screen drawn on a page with each action and where it leads, built from the same list the check reads."""
+    seen, rows = set(), [('Every screen', '<b>The navigation</b> leads to Home, Savings, Goals or Settings. <b>Sign out</b> leads to the sign-in screen.')]
+    for pg, name, leads in SCREENS:
+        if pg == page and name not in seen:
+            seen.add(name)
+            rows.append((name, ' '.join('<b>%s</b> leads to %s.' % pair for pair in leads if pair not in (OUT_NAV, OUT_SIGN))))
+    return logo.rec(rows)
+
+
+OUT_SIGN = ('Sign out', 'the sign-in screen')
+OUT_NAV = ('Home, Savings, Goals or Settings in the navigation', 'that page')
+
+
 def ph(text):
     return '<span class="ph">%s</span>' % text
 
@@ -124,29 +147,35 @@ def pick(inner, off=''):
     return '<div class="pick%s"><span class="box"></span>%s%s</div>' % (' off' if off else '', inner, '<span class="why">%s</span>' % off if off else '')
 
 
-def frame(step, title, fields, primary, phone=False, menu_open=False):
+def frame(crumb, title, fields, primary, leads, page='3', phone=False, menu_open=False, extra=''):
+    """A form screen. `leads` says where each button goes; `extra` is a third button, drawn between the other two."""
     navs = '<span class="nav on">Home</span><span class="nav">Savings</span><span class="nav">Goals</span><span class="nav">Settings</span>'
     side = '<div class="side">%s<div class="navs">%s</div></div>' % (logo.lockup_html(), navs)
     top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV_UP if menu_open else CHEV)
     panel = ('<div class="panel">%s<div class="who">%s<span class="btn" style="min-height:%dpx;padding:4px 12px">Sign out</span></div></div>'
              % (navs, ph('name from Google'), FIELD_H)) if menu_open else ''
     bar = '<div class="bar">%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % ph('name from Google')
-    body = ('<div class="body"><p class="crumb">Home / Set up / Step %d of 3</p><h3 class="t">%s</h3><div class="card">%s'
-            '<div class="acts"><span class="btn pri">%s</span><span class="btn">Cancel</span></div></div></div>' % (step, title, ''.join(fields), primary))
-    return ('<div class="d-frame" inert><div class="mk-entry%s">%s%s%s<div class="main">%s%s</div></div></div>'
-            % (' phone' if phone else '', top, panel, side, bar, body))
+    more = '<span class="btn">%s</span>' % extra if extra else ''
+    body = ('<div class="body"><p class="crumb">%s</p><h3 class="t">%s</h3><div class="card">%s'
+            '<div class="acts"><span class="btn pri">%s</span>%s<span class="btn">Cancel</span></div></div></div>' % (crumb, title, ''.join(fields), primary, more))
+    return ('<div class="d-frame"%s inert><div class="mk-entry%s">%s%s%s<div class="main">%s%s</div></div></div>'
+            % (attrs(page, title, leads + [OUT_NAV, OUT_SIGN]), ' phone' if phone else '', top, panel, side, bar, body))
+
+
+def step(n):
+    return 'Home / Set up / Step %d of 3' % n
 
 
 NAVS = '<span class="nav on">Home</span><span class="nav">Savings</span><span class="nav">Goals</span><span class="nav">Settings</span>'
 
 
-def shell(body, phone=False, household=False):
+def shell(body, page, name, leads, phone=False, household=False):
     """The app frame around a screen: navigation column when wide, top bar with a menu button on a phone."""
     side = '<div class="side">%s<div class="navs">%s</div></div>' % (logo.lockup_html(), NAVS)
     top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV)
     bar = '<div class="bar">%s%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % (ph('household name') if household else '', ph('name from Google'))
-    return ('<div class="d-frame" inert><div class="mk-entry%s">%s%s<div class="main">%s<div class="body">%s</div></div></div></div>'
-            % (' phone' if phone else '', top, side, bar, body))
+    return ('<div class="d-frame"%s inert><div class="mk-entry%s">%s%s<div class="main">%s<div class="body">%s</div></div></div></div>'
+            % (attrs(page, name, leads + [OUT_NAV, OUT_SIGN]), ' phone' if phone else '', top, side, bar, body))
 
 
 SETUP_STEPS = (('1. Name your household', 'Shown at the top of every page.', 'Name your household'),
@@ -154,7 +183,7 @@ SETUP_STEPS = (('1. Name your household', 'Shown at the top of every page.', 'Na
                ('3. Set your first goal', 'A name, a target and a date. Switches on Goals.', 'Set a goal'))
 
 
-def home_partial(done, phone=False):
+def home_partial(done, page='3', phone=False):
     """The first-visit Home with some steps done: the next step is marked and holds the only filled button."""
     rows = []
     for i, (title, fine, action) in enumerate(SETUP_STEPS):
@@ -168,35 +197,80 @@ def home_partial(done, phone=False):
     body = ('<div><h3 class="w">Welcome, %s</h3><p class="sub">Three steps. Each one switches on a page.</p></div>'
             '<div class="setup"><div class="sethead">Set up<span class="info">%d of 3 done</span></div>'
             '<div class="prog" role="img" aria-label="Setup progress: %d of 3 steps done">%s</div>%s</div>' % (ph('first name'), done, done, bars, ''.join(rows)))
-    return shell(body, phone, household=done > 0)
+    leads = [('Change', 'that step, opened with its saved values')] if done else []
+    leads += [(SETUP_STEPS[i][2], 'step %d' % (i + 1)) for i in range(done, 3)]
+    return shell(body, page, 'Home with %d of 3 steps done' % done, leads, phone, household=done > 0)
 
 
-def home_setup(phone=False, note=True):
-    """Home once set up, in its first state: what a person sees the moment the third step is saved."""
-    line = ('<div class="note"><span class="msg">%sSetup is complete. Savings and Goals are switched on.</span><span class="btn" style="min-height:%dpx">Dismiss</span></div>' % (TICK, FIELD_H)) if note else ''
+def home_setup(page, phone=False, note=True, goal=True):
+    """Home once set up, in its first state: what a person sees the moment setup ends, with or without a first goal."""
+    msg = 'Setup is complete. Savings and Goals are switched on.' if goal else 'Setup is complete. Savings is switched on. Add a goal when you are ready.'
+    line = ('<div class="note"><span class="msg">%s%s</span><span class="btn" style="min-height:%dpx">Dismiss</span></div>' % (TICK, msg, FIELD_H)) if note else ''
+    need = ('<span class="v">%s</span><span class="s">across %s</span>' % (ph('amount'), ph('number of goals'))) if goal else '<span class="v" style="font-size:16px;line-height:32px">No goal yet</span><span class="s">Add one to see what it needs.</span>'
     tiles = ('<div class="tiles">'
              '<div class="tile"><span class="k">Total saved</span><span class="v">%s</span><span class="s">across %s</span></div>'
-             '<div class="tile"><span class="k">Still needed for goals</span><span class="v">%s</span><span class="s">across %s</span></div>'
+             '<div class="tile"><span class="k">Still needed for goals</span>%s</div>'
              '<div class="tile"><span class="k">Last updated</span><span class="v">%s</span><span class="s">by %s</span></div></div>'
-             % (ph('amount'), ph('number of savings'), ph('amount'), ph('number of goals'), ph('date'), ph('name')))
-    goals = ('<div class="secb"><div class="sech">Goals<span class="btn">Add a goal</span></div>'
-             '<div class="row"><div class="txt"><b>%s</b><div class="track" role="img" aria-label="How far along the goal is. The bar is drawn empty because no figure is invented."></div>'
-             '<span class="fine">%s saved of %s, by %s. %s still needed.</span></div><span class="btn">Open goal</span></div></div>'
-             % (ph('goal name'), ph('amount'), ph('target amount'), ph('target date'), ph('amount')))
+             % (ph('amount'), ph('number of savings'), need, ph('date'), ph('name')))
+    counts = ('Counts toward %s.' % ph('goal name')) if goal else 'Counts toward no goal yet.'
     savings = ('<div class="secb"><div class="sech">Savings<span class="btn pri">Add a saving</span></div>'
-               '<div class="row"><div class="txt"><b>%s</b><span>%s</span><span class="fine">Updated %s by %s. Counts toward %s.</span></div><span class="btn">Update balance</span></div></div>'
-               % (ph('saving name'), ph('amount'), ph('date'), ph('name'), ph('goal name')))
+               '<div class="row"><div class="txt"><b>%s</b><span>%s</span><span class="fine">Updated %s by %s. %s</span></div><span class="btn">Update balance</span><span class="btn">Edit saving</span></div></div>'
+               % (ph('saving name'), ph('amount'), ph('date'), ph('name'), counts))
+    if goal:
+        goals = ('<div class="secb"><div class="sech">Goals<span class="btn">Add a goal</span></div>'
+                 '<div class="row"><div class="txt"><b>%s</b><div class="track" role="img" aria-label="How far along the goal is. The bar is drawn empty because no figure is invented."></div>'
+                 '<span class="fine">%s saved of %s, by %s. %s still needed.</span></div><span class="btn">Edit goal</span></div></div>'
+                 % (ph('goal name'), ph('amount'), ph('target amount'), ph('target date'), ph('amount')))
+    else:
+        goals = ('<div class="secb"><div class="sech">Goals<span class="btn">Add a goal</span></div>'
+                 '<div class="later" style="max-width:none">No goal yet. A goal has a name, a target amount and a date, and your savings can count toward it.</div></div>')
     body = '<div><h3 class="w">Home</h3><p class="sub">%s</p></div><div class="wide">%s%s%s%s</div>' % (ph('household name'), line, tiles, savings, goals)
-    return shell(body, phone, household=True)
+    leads = [('Add a saving', 'the saving form'), ('Update balance', 'the balance form for that saving'), ('Edit saving', 'the saving form with its saved values'),
+             ('Add a goal', 'the goal form')]
+    if goal:
+        leads.append(('Edit goal', 'the goal form with its saved values'))
+    if note:
+        leads.append(('Dismiss', 'the same Home, without the line'))
+    name = 'Home once set up' + ('' if goal else ', with no goal yet') + ('' if note else ', on a later visit')
+    return shell(body, page, name, leads, phone, household=True)
 
 
-def update_frame(phone=False):
+def choose(label, hint):
+    """A field where one of a short list is chosen."""
+    return '<div class="f"><span class="l">%s</span><span class="in">%s%s</span><span class="h">%s</span></div>' % (label, ph('goal name'), CHEV, hint)
+
+
+BACK_HOME = [('Cancel', 'Home, with nothing saved')]
+
+
+def update_frame(page='3'):
     """The form a person reaches from "Update balance" on Home."""
     fields = [field('Amount', 'The balance as it stands now. The earlier amount is kept.', prefix='$'),
               field('Date the amount was true', 'Today, unless you are reading it from an older statement.', icon=CAL)]
-    body = ('<p class="crumb">Home / Savings / %s</p><h3 class="t">Update the balance</h3><div class="card">%s'
-            '<div class="acts"><span class="btn pri">Save balance</span><span class="btn">Cancel</span></div></div>' % (ph('saving name'), ''.join(fields)))
-    return shell(body, phone, household=True)
+    return frame('Home / Savings / %s' % ph('saving name'), 'Update the balance', fields, 'Save balance',
+                 [('Save balance', 'Home, where the new amount and date show')] + BACK_HOME, page)
+
+
+def add_saving_frame(page='3'):
+    """The saving form after setup: the same fields as step 2, plus the goal the saving counts toward."""
+    fields = STEP2 + [choose('Counts toward', 'Pick one goal, or No goal yet. A saving counts toward one goal at most.')]
+    return frame('Home / Savings / Add a saving', 'Add a saving', fields, 'Save saving',
+                 [('Save saving', 'Home, where the new saving is listed')] + BACK_HOME, page)
+
+
+def edit_saving_frame(page='3'):
+    """Changing a saving later: its name and the goal it counts toward. The balance has its own form."""
+    fields = [field('Name of the saving', 'What you call it. Changing the name keeps every earlier amount.'),
+              choose('Counts toward', 'Pick one goal, or No goal yet. Moving a saving changes both goals at once.')]
+    return frame('Home / Savings / %s' % ph('saving name'), 'Edit the saving', fields, 'Save changes',
+                 [('Save changes', 'Home, where the change shows')] + BACK_HOME, page)
+
+
+def goal_frame(page='3', edit=False):
+    """The goal form after setup, for a new goal or for changing one."""
+    title, button = ('Edit the goal', 'Save changes') if edit else ('Add a goal', 'Save goal')
+    crumb = 'Home / Goals / %s' % (ph('goal name') if edit else 'Add a goal')
+    return frame(crumb, title, STEP3, button, [(button, 'Home, where the goal shows')] + BACK_HOME, page)
 
 
 STEP1 = [field('Household name', 'The name everyone in the household will see. It can be changed later in Settings.')]
@@ -226,35 +300,49 @@ def fig(inner, caption):
 def mockups():
     points = logo.ul([
         'One screen for each setup step. Saving a step opens the next one.',
-        'Saving the last step opens Home once set up, which shows what was just entered and what to do next.',
+        'The last step can be saved or skipped. Either way it opens Home once set up, which shows what was entered and what to do next.',
         'Every field has its label above it and a line of help under it.',
         'Fields are drawn empty. A dashed box marks where a real value appears.',
-        'One filled button on each screen. Cancel returns to Home and saves nothing.',
+        'One filled button on each screen, and it says what it does: continue during setup, save afterwards.',
         'An error is written in words beside its field, with an icon and a thicker edge.',
         'On a phone the navigation folds into a menu button, as it does in the current app.',
     ])
-    return (points + '<div class="e-frames">'
-            + fig(frame(1, 'Name your household', STEP1, 'Save and continue'), 'Step 1. One field. Saving opens step 2.')
-            + fig(frame(2, 'Add your first saving', STEP2, 'Save and continue'), 'Step 2. A saving is a balance and the date it was true. Saving opens step 3.')
-            + fig(frame(3, 'Set your first goal', STEP3, 'Save and finish'), 'Step 3. A saving that already counts toward another goal cannot be picked. Saving opens Home once set up.')
-            + fig(home_setup(), 'Where Save and finish leads: Home once set up. It shows the saving and the goal just entered, and three things to do next. Its full record is <a href="4-home-set-up.html">the next screen</a>.')
-            + fig(home_setup(phone=True), 'The same Home on a phone.')
-            + fig(frame(2, 'Add your first saving', STEP2_ERR, 'Save and continue'), 'Step 2 with a field left empty. The message says what to do, and the person stays on the screen.')
-            + fig(frame(2, 'Add your first saving', STEP2, 'Save and continue', phone=True), 'Step 2 on a phone, 390 pixels wide. The form starts directly under the top bar.')
-            + fig(frame(2, 'Add your first saving', STEP2, 'Save and continue', phone=True, menu_open=True), 'The same screen with the menu open. Each row is %d pixels tall.' % FIELD_H)
-            + fig(update_frame(), 'Updating a balance later, reached from Home. Saving returns to Home, where the new amount shows.')
-            + '</div>')
+    s1 = [('Save and continue', 'step 2'), ('Cancel', 'Home, with nothing saved')]
+    s2 = [('Save and continue', 'step 3'), ('Cancel', 'Home, where step 1 is ticked')]
+    s3 = [('Save and finish', 'Home once set up'), ('Skip for now', 'Home once set up, with no goal yet'), ('Cancel', 'Home, where two steps are ticked')]
+    setup = ('<h3 class="e-h">During setup</h3><div class="e-frames">'
+             + fig(frame(step(1), 'Name your household', STEP1, 'Save and continue', s1), 'Step 1. One field. Saving opens step 2.')
+             + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2), 'Step 2. A saving is a balance and the date it was true. Saving opens step 3.')
+             + fig(frame(step(3), 'Set your first goal', STEP3, 'Save and finish', s3, extra='Skip for now'), 'Step 3. A goal can be saved now or skipped. Both open Home once set up.')
+             + fig(home_setup('3'), 'Where Save and finish leads: Home once set up. Its full record is <a href="4-home-set-up.html">the next screen</a>.')
+             + fig(home_setup('3', goal=False), 'Where Skip for now leads: the same Home, with an empty Goals part and a way to add one.')
+             + '</div>')
+    after = ('<h3 class="e-h">After setup, from Home</h3>'
+             '<p style="margin:0">The same forms, reached from Home. Each button says what it does, and each returns to Home.</p><div class="e-frames">'
+             + fig(add_saving_frame(), 'Add a saving. It has one more field than step 2: the goal the saving counts toward.')
+             + fig(update_frame(), 'Update balance. Two fields. The earlier amount is kept.')
+             + fig(edit_saving_frame(), 'Edit saving. This is where a saving is moved to another goal, or to none.')
+             + fig(goal_frame(), 'Add a goal. The savings that count toward it are picked here.')
+             + fig(goal_frame(edit=True), 'Edit goal. The same form with its saved values. Savings can be added to the goal or taken off it.')
+             + '</div>')
+    states = ('<h3 class="e-h">An error, and a phone</h3><div class="e-frames">'
+              + fig(frame(step(2), 'Add your first saving', STEP2_ERR, 'Save and continue', s2), 'Step 2 with a field left empty. The message says what to do, and the person stays on the screen.')
+              + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2, phone=True), 'Step 2 on a phone, 390 pixels wide. The form starts directly under the top bar.')
+              + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2, phone=True, menu_open=True), 'The same screen with the menu open. Each row is %d pixels tall.' % FIELD_H)
+              + fig(home_setup('3', phone=True), 'Home once set up on a phone.')
+              + '</div>')
+    return points + setup + after + states
 
 
 def walk():
     """The whole first visit, step by step: every button and where it leads."""
     steps = logo.rec([
-        ('1. Sign in', 'An invited person signs in with Google. The first time, a short welcome leads to Home. <a href="1-sign-in.html">The sign-in record</a> draws these screens.'),
-        ('2. Home, nothing done', 'Three steps are listed, and step 1 is marked Next with the only filled button. The person opens step 1. Savings and Goals in the navigation are marked Set up, and each opens its step.'),
-        ('3. Step 1', '<b>Save and continue</b> opens step 2. <b>Cancel</b> returns to Home with nothing saved.'),
-        ('4. Step 2', '<b>Save and continue</b> opens step 3. <b>Cancel</b> returns to Home, where step 1 is ticked and step 2 is marked Next.'),
-        ('5. Step 3', '<b>Save and finish</b> opens Home once set up. <b>Cancel</b> returns to Home, where two steps are ticked and step 3 is marked Next.'),
-        ('6. Home once set up', 'The person sees the saving and the goal they just entered. They can add a saving, add a goal, update a balance or open a goal. Each of those returns to Home when it is saved.'),
+        ('1. Sign in', 'An invited person signs in with Google. <a href="1-sign-in.html">The sign-in record</a> draws these screens.'),
+        ('2. Welcome, the first time', 'A short welcome says what happens next. Its button, <b>Name your household</b>, opens step 1.'),
+        ('3. Step 1', '<b>Save and continue</b> opens step 2. <b>Cancel</b> opens Home with nothing saved, where step 1 is marked Next.'),
+        ('4. Step 2', '<b>Save and continue</b> opens step 3. <b>Cancel</b> opens Home, where step 1 is ticked and step 2 is marked Next.'),
+        ('5. Step 3', '<b>Save and finish</b> opens Home once set up. <b>Skip for now</b> opens the same Home with no goal yet. <b>Cancel</b> opens Home, where two steps are ticked and step 3 is marked Next.'),
+        ('6. Home once set up', 'The person sees what they entered. They can add a saving, update a balance, edit a saving, add a goal or edit a goal. Each form returns to Home when it is saved or canceled.'),
     ])
     others = logo.rec([
         ('Leaving part way', 'Every saved step stays saved. On the next visit Home opens with those steps ticked and the next one marked, as drawn above. The person is never dropped into the middle of a form.'),
@@ -263,13 +351,17 @@ def walk():
         ('Changing a finished step', 'A ticked step on Home has a Change button, which opens that step with its saved values.'),
         ('An error', 'The person stays on the screen. The message sits beside the field and says what to do.'),
         ('Signing out', 'Always in the top bar, or in the menu on a phone. Signing in again returns to Home.'),
-        ('Not designed yet', 'The Savings, Goals and Settings pages, and the page for one goal. Their links are shown, and each gets its own record before it is built.'),
+        ('A saving and its goal', 'A new saving picks its goal on the saving form. An existing saving is moved with Edit saving. A goal picks its savings on the goal form. No page outside these is needed.'),
+        ('No goal yet', 'Step 3 can be skipped. Home once set up then shows an empty Goals part with Add a goal. Nobody is held on the setup screen.'),
+        ('Not designed yet', 'The Savings, Goals and Settings pages. They are in the navigation, and each gets its own record before it is built. Nothing on these screens depends on them.'),
+        ('Found on this walk, still open', 'Removing a saving or a goal, and exporting or deleting a household\'s records, have no screen yet. The database design allows both. They belong with Settings and with the Savings and Goals pages, and are drawn there.'),
     ])
     return ('<p style="margin:0 0 8px">The first visit, from the person\'s side. Each row says what they see, what they can do and where it leads. No screen is a dead end.</p>'
             + steps + '<h3 class="e-h">Home with one step done</h3>'
-            '<div class="e-frames">' + fig(home_partial(1), 'Home after step 1 is saved and the person comes back later. Step 1 is ticked and can be changed. Step 2 is marked Next and holds the only filled button. With two steps done, step 3 is the one marked.') + '</div>'
+            '<div class="e-frames">' + fig(home_partial(1, '3'), 'Home after step 1 is saved and the person comes back later. Step 1 is ticked and can be changed. Step 2 is marked Next and holds the only filled button. With two steps done, step 3 is the one marked.') + '</div>'
             + '<h3 class="e-h">Other ways through</h3>' + others
-            + '<p style="margin:12px 0 0">The rows about leaving part way, the back button and changing a finished step are proposed. The owner has not yet been asked about them one by one.</p>')
+            + '<p style="margin:12px 0 0">The owner accepted the rows about leaving part way, the back button and changing a finished step on %s.</p>' % ANSWERED
+            + '<h3 class="e-h">Every screen and its ways out</h3><p style="margin:0 0 8px">Built from the same list a check reads before each commit. A screen with no way out stops the commit.</p>' + ways_out('3'))
 
 
 def flow():
@@ -366,29 +458,24 @@ STANDARDS = [
 
 def home_mockups():
     points = logo.ul([
-        'This is what a person sees the moment the third setup step is saved, and on every visit after.',
+        'This is what a person sees the moment setup ends, and on every visit after.',
         'A line at the top confirms that setup is complete. It can be dismissed.',
         'Three tiles lead: the total saved, what the goals still need, and when a balance was last updated.',
         'Savings come before goals, because adding and updating savings is what a person does most.',
         'Every figure is a dashed box. Nothing is invented, so even the progress bar is drawn empty.',
         'One filled button: Add a saving.',
+        'Every button leads to a screen that is drawn. None leads to a page that is not designed.',
     ])
     return (points + '<div class="e-frames">'
-            + fig(home_setup(), 'Home once set up, straight after setup, on a wide screen.')
-            + fig(home_setup(phone=True), 'The same on a phone, 390 pixels wide. The tiles sit two to a row.')
-            + fig(home_setup(note=False), 'On a later visit, after the line is dismissed.')
+            + fig(home_setup('4'), 'Home once set up, straight after setup, on a wide screen.')
+            + fig(home_setup('4', phone=True), 'The same on a phone, 390 pixels wide. The tiles sit two to a row.')
+            + fig(home_setup('4', goal=False), 'When the goal was skipped. The Goals part says what a goal is and offers Add a goal.')
+            + fig(home_setup('4', note=False), 'On a later visit, after the line is dismissed.')
             + '</div>')
 
 
 def home_actions():
-    return ('<p style="margin:0 0 8px">Everything a person can do here, and where each leads. Each one comes back to Home when it is saved.</p>' + logo.rec([
-        ('Add a saving', 'Opens the saving form drawn on <a href="3-information-entry.html#mockups">entering your information</a>. Saving returns to Home, where the new saving is listed.'),
-        ('Update balance', 'Opens the two-field form for that saving. Saving returns to Home, where the new amount and date show.'),
-        ('Add a goal', 'Opens the goal form. Saving returns to Home, where the new goal is listed.'),
-        ('Open goal', 'Opens the page for that goal. That page is not designed yet.'),
-        ('Dismiss', 'Removes the line that confirms setup. It does not come back.'),
-        ('Navigation', 'Home, Savings, Goals and Settings, in the column or in the menu on a phone. Sign out is in the top bar.'),
-    ]))
+    return ('<p style="margin:0 0 8px">Everything a person can do here, and where each leads. Each form is drawn on <a href="3-information-entry.html#mockups">entering your information</a>, and each returns to Home.</p>' + ways_out('4'))
 
 
 def home_measurements():
@@ -418,18 +505,26 @@ def home_contrast():
 
 
 def home_questions():
+    """Answered questions, kept with their options in the record's history."""
     return '<div class="d-grid">' + ''.join([
         logo.q(21, 'What happens to the setup list once all three steps are done?',
                ['It is replaced by one line that confirms setup, which the person can dismiss. This is what is drawn.',
                 'It disappears at once, with nothing said.',
                 'It stays on Home, fully ticked, until the person hides it.'],
-               'a. The person gets a clear end to setup, and Home then belongs to their savings and goals.'),
+               'a, on %s. The person gets a clear end to setup, and Home then belongs to their savings and goals.' % ANSWERED, 'a'),
         logo.q(22, 'Which button on Home is the filled one?',
                ['Add a saving. Most households have more than one, and it is the next thing to do after setup.',
                 'Update balance, since that is what a person does on most later visits.',
                 'None. Every button on Home is outlined.'],
-               'a. It can change to Update balance later, once there is a record of what people do most.'),
+               'a, on %s. It can change to Update balance later, once there is a record of what people do most.' % ANSWERED, 'a'),
     ]) + '</div>'
+
+
+def open_questions():
+    return '<div class="d-grid">' + logo.q(23, 'Does a household need a goal to finish setup?',
+        ['No. Step 3 can be skipped, and Home once set up shows an empty Goals part with Add a goal. This is what is drawn.',
+         'Yes. Setup is not complete until a first goal is set.'],
+        'a. Some people want to track savings before they name a goal. Holding them on the setup screen would be a dead end.') + '</div>'
 
 
 HOME_STANDARDS = [

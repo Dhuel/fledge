@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { contrastRatio, drawingProblems, contrastProblems } from '../scripts/check-design.mjs';
+import { contrastRatio, drawingProblems, contrastProblems, flowProblems } from '../scripts/check-design.mjs';
 
 test('black on white measures 21 to 1, and the order of the colors does not matter', () => {
   assert.equal(Math.round(contrastRatio('#000000', '#ffffff')), 21);
@@ -71,4 +71,25 @@ test('the two standard thresholds may be stated without colors', () => {
 
 test('figures inside a drawing, a style or a script are not read as statements', () => {
   assert.deepEqual(contrastProblems('<svg role="img" aria-label="x"><text>9 to 1</text></svg><style>/* 8 to 1 */</style>'), []);
+});
+
+test('a drawn screen that lists a way out passes', () => {
+  assert.deepEqual(flowProblems('<div class="d-frame mk-x" data-screen="Step 1" data-leads="Save and continue = step 2 | Cancel = Home" inert></div>'), []);
+});
+
+test('a drawn screen with no way out listed is reported with its line', () => {
+  const problems = flowProblems('<p>Text</p>\n<div class="d-frame" inert></div>');
+  assert.equal(problems.length, 1);
+  assert.equal(problems[0].line, 2);
+  assert.match(problems[0].message, /way out/);
+});
+
+test('a way out needs both an action and where it leads', () => {
+  assert.equal(flowProblems('<div class="d-frame" data-leads="Save = "></div>').length, 1);
+  assert.equal(flowProblems('<div class="d-frame" data-leads="Save"></div>').length, 1);
+  assert.equal(flowProblems('<div class="d-frame" data-leads=""></div>').length, 1);
+});
+
+test('only drawn screens are checked for ways out', () => {
+  assert.deepEqual(flowProblems('<div class="d-framework">Not a screen</div><div class="card">A card</div>'), []);
 });

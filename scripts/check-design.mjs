@@ -1,6 +1,7 @@
 // Checks the design pages against two of the standards in 01_Design/process/working-rules.html.
 //   1. Every drawing has a text description.
 //   2. Every stated contrast figure is recalculated from its two colors and must match.
+//   3. Every drawn screen lists at least one way out: an action and where it leads.
 //
 //   node scripts/check-design.mjs            every tracked page under 01_Design and 00_Process
 //   node scripts/check-design.mjs a.html     the pages named
@@ -8,6 +9,9 @@
 // How a page states a contrast figure so it can be checked:
 //   <b data-contrast="#ffffff,#24324a">12.9 to 1</b>
 // Several figures in one statement list their pairs in order, separated by semicolons.
+//
+// How a drawn screen lists its ways out:
+//   <div class="d-frame" data-leads="Save and continue = step 2 | Cancel = Home">
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
@@ -80,6 +84,19 @@ export function contrastProblems(html) {
   return problems;
 }
 
+// Drawn screens that do not list a way out. A screen is an element with the class d-frame.
+export function flowProblems(html) {
+  const problems = [];
+  for (const m of html.matchAll(/<[a-z0-9]+\b[^>]*\bclass="([^"]*)"[^>]*>/gi)) {
+    if (!m[1].split(/\s+/).includes('d-frame')) continue;
+    const leads = (m[0].match(/\bdata-leads="([^"]*)"/) || [])[1] ?? '';
+    const pairs = leads.split('|').map((p) => p.split('=').map((s) => s.trim()));
+    const good = leads.trim() !== '' && pairs.every((p) => p.length === 2 && p[0] && p[1]);
+    if (!good) problems.push({ line: lineOf(html, m.index), message: 'A drawn screen lists no way out. Add data-leads with each action and where it leads.' });
+  }
+  return problems;
+}
+
 const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop());
 if (isMain) {
   const named = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -88,7 +105,7 @@ if (isMain) {
   let count = 0;
   for (const file of files) {
     const html = readFileSync(file, 'utf8');
-    for (const p of [...drawingProblems(html), ...contrastProblems(html)]) {
+    for (const p of [...drawingProblems(html), ...contrastProblems(html), ...flowProblems(html)]) {
       console.error(`${file}:${p.line}: ${p.message}`);
       count += 1;
     }
