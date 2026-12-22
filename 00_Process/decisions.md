@@ -50,6 +50,8 @@ Entries start on December 21, 2026. Earlier decisions are in the design records 
 ### The two screens not yet drawn
 
 - **Entering your information and Home once set up are drawn.** "yes draw the two missing screens"
+- **Entering your information: one screen for each step, the next step opens after saving, and amounts are in United States dollars for now.** "18, a", "19, b and clicked when all complete" and "20, a". The second answer is read as: the steps show as ticked on Home when all are complete.
+- **A saving counts toward one goal for now, and the screens stay close to the current app.** "step 3 can count to only one foe now. keep it close to our current app"
 
 ### How the work is run
 

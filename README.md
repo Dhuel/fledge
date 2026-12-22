@@ -22,7 +22,7 @@ Fledge is in the design stage. There is no app code here yet. The table shows ea
 | Services | Design | All 7 steps complete |
 | Sign-in screens | Design | All 7 steps complete |
 | Home on a first visit | Design | All 7 steps complete |
-| Entering your information | Design | 3 of 7 steps complete |
+| Entering your information | Design | 4 of 7 steps complete |
 | Home once set up | Design | 1 of 7 steps complete |
 <!-- status:end -->
 
