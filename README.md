@@ -20,7 +20,7 @@ Fledge is in the design stage. The app is a bare start: one page, with no sign-i
 | Logo usage | Design | All 7 steps complete |
 | Database | Design | All 7 steps complete |
 | Services | Design | All 7 steps complete |
-| Sign-in screens | Specification | All 5 steps complete |
+| Sign-in screens | Build | 0 of 3 steps complete |
 | Home on a first visit | Design | All 7 steps complete |
 | Entering your information | Design | All 7 steps complete |
 | Home once set up | Design | All 7 steps complete |
@@ -60,7 +60,7 @@ Work moves through stages, and each stage has its own numbered folder. The numbe
 | [`00_Process`](00_Process/) | All stages | The stages, the steps each one requires, and a page showing where every feature stands |
 | [`01_Design`](01_Design/) | Design | The design hub and one record per decision: mockups, the options considered, and the reason for each choice |
 | [`02_Specification`](02_Specification/) | Specification | Requirements, acceptance tests in words, access rules and the data model. The first one is sign-in |
-| `03_Build` | Build | Not started yet. The build record for each feature: tests written first, then the code that passes them |
+| [`03_Build`](03_Build/) | Build | The build record for each feature: tests written first, then the code that passes them. The first one is sign-in |
 | `04_Review` | Review | Not started yet. The second review, and the built screen checked against its mockup |
 | `05_Release` | Release | Not started yet. Release notes and the release checklist |
 | `06_Learn` | Learn | Not started yet. What each feature taught, fed back into Design |

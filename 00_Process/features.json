@@ -188,7 +188,7 @@
     {
       "id": "sign-in",
       "title": "Sign-in screens",
-      "stage": "02_Specification",
+      "stage": "03_Build",
       "steps": {
         "01_Design": {
           "mockup-agreed": {

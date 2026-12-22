@@ -1,0 +1,11 @@
+# 03 Build
+
+A feature arrives here once its specification is approved. The Build stage writes each acceptance test before the code that passes it.
+
+Each feature has one build record. It says what was built, which test covers which requirement, and what could not be tested and why.
+
+The code itself is not kept in this folder. The app is in [`app`](../app/) and [`lib`](../lib/), the database scripts are in [`db`](../db/), and the tests are in [`tests`](../tests/).
+
+| Feature | Build record | State |
+|---|---|---|
+| Sign-in screens | [sign-in.md](sign-in.md) | Tests written. The code is not written yet |

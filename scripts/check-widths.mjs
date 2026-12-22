@@ -88,7 +88,7 @@ function serve(root, pages) {
   return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));
 }
 
-function dumpDom(browser, url) {
+export function dumpDom(browser, url) {
   return new Promise((done, fail) => {
     const args = ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--window-size=1600,1000', '--virtual-time-budget=120000', '--dump-dom', url];
     const child = spawn(browser, args, { stdio: ['ignore', 'pipe', 'ignore'] });
