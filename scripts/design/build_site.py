@@ -755,8 +755,8 @@ index = '''<!DOCTYPE html>
 <body>
 <div class="d-wrap">
 <div class="d-top">
-<div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 21, 2026.</p></div>
-<div><a href="../00_Process/index.html">Process: where every feature stands</a></div>
+<div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 22, 2026.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="../00_Process/index.html">Process: where every feature stands</a><a href="repository.html">Repository: what is in it</a></div>
 </div>
 <div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">Nothing is waiting on the owner. <a href="screens/1-sign-in.html">Sign-in</a> is built and in review. Next: the specification for the first-visit <a href="screens/2-home-first-visit.html">Home</a>. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
@@ -793,6 +793,8 @@ index = '''<!DOCTYPE html>
 <li><b>Sign-in build cleared to start.</b> It lands on the first-visit Home, which is reworked to sit closer to the current app.</li>
 <li><b>Sign-in built and merged.</b> Built to its specification, tests first, with 26 acceptance tests passing against a stand-in for Google. It is not live: no hosted copy exists yet.</li>
 <li><b>Simpler first-visit Home approved.</b> Chosen from three drawn options: a title, the setup heading with a "?", and three numbered steps.</li>
+<li><b>Sign-in made public.</b> The code, its database script and its tests are on GitHub, and every check passes there.</li>
+<li><b>Repository page added.</b> It shows what is in the repository and where each feature stands, and it is built from the repository itself.</li>
 </ol></div></details>
 %s
 </div>
@@ -801,6 +803,9 @@ index = '''<!DOCTYPE html>
 ''' % (FONT, '\n'.join(hub))
 index = index.replace('@@EVENTS@@', str(index.split('<ol class="d-events">')[1].split('</ol>')[0].count('<li>')))
 write('index.html', index)
+
+import repo_page
+write('repository.html', repo_page.page(_ROOT, FONT))
 
 if CHECK:
     import shutil

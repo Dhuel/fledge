@@ -138,6 +138,7 @@ ${CSS}
 <h1>Where everything stands</h1>
 <p class="muted">Every feature moves through six stages in order. It moves on only when each step of its stage is marked complete. This page is built from the same records the stage gate checks.</p>
 <p><a href="../01_Design/index.html">Design hub: every decision and its record</a></p>
+<p><a href="../01_Design/repository.html">Repository: what is in it</a></p>
 
 <ol class="strip">
 ${strip}

@@ -11,6 +11,7 @@ Design is the first stage. Nothing is built until its design is agreed here.
 | [`foundations/`](foundations/) | Records for the database and for how services are built. |
 | [`screens/`](screens/) | One record per screen, numbered in the order a person meets them. |
 | [`process/`](process/) | Records for the development stages, the sprints and how design work is done. |
+| [`repository.html`](repository.html) | What is in the repository and where each feature stands, built from the repository itself. |
 | [`design.css`](design.css) | The styles the hub and every record share. |
 
 The pages are built by [`scripts/design/build_site.py`](../scripts/design/build_site.py) from the records in [`00_Process`](../00_Process/) and the sources beside the script. They are never edited by hand. Rebuild them with `npm run build:design`.

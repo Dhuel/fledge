@@ -11,6 +11,7 @@ Thank you for your interest in Fledge. Fledge is open source under the [MIT Lice
 5. **Mark each step complete.** A feature moves to its next stage only when every step is marked. See [the process](00_Process/README.md).
 6. **Keep the README current.** Its status table is rebuilt from the records with `npm run build:readme`. Read the other sections of the README against the change before each commit.
 7. **Review.** A reviewer who did not write the code checks it, and the owner approves each release.
+8. **Keep the repository tight.** No stray files, and each file sits in the folder for its purpose. A new file or folder at the top level gets a line on [the repository page](01_Design/repository.html), or the build stops.
 
 ## Set up
 

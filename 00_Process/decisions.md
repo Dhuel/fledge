@@ -115,3 +115,7 @@ Three questions were put together on December 22, 2026. The answer was: "yes mer
 - **Sign-in is built in its own session.** "start the sign-in build"
 - **The daily job is locked, and the owner tries the build before it is merged.** "lock the daily job, i need to test before the merge. give me a url". A copy ran on the owner's computer with a stand-in for Google and four made-up people.
 - **The build may go ahead after the owner tried it.** "that's ok to push". The owner described what they saw as screens with no real functionality yet. What is merged is working sign-in code, its database script and its tests. Home after sign-in is a plain landing page by the owner's choice.
+
+### Keeping the repository organized
+
+- **The repository stays tight and organized, and a repository page is linked with the design pages.** "good, keep the repo nice tight and organized but those pages need to be linked so i can through them, design and repo.html". The page shows what is in the repository and where each feature stands. It is built from the repository and the stage records, and it links to the design hub and the process page.
