@@ -1,0 +1,16 @@
+# 02 Specification
+
+A feature arrives here once its design is approved. Its specification says what is built, in words that can be tested.
+
+Each specification has the same four parts, then the owner's approval:
+
+1. Requirements.
+2. Acceptance tests, described in words.
+3. Access rules.
+4. Data model.
+
+Nothing is built until the owner approves the specification. The Build stage then writes each acceptance test before the code that passes it.
+
+| Feature | Specification | State |
+|---|---|---|
+| Sign-in screens | [sign-in.md](sign-in.md) | Waiting for the owner's approval |
