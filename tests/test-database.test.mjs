@@ -1,0 +1,64 @@
+// The throwaway test database must fail with a clear message when it does not start.
+// A start that never answers once left the whole check waiting with no error.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import * as helper from './helpers/database.mjs';
+
+// A stand-in for the database program. It never touches a real database.
+function standIn({ start, log = '' }) {
+  const made = { discarded: 0 };
+  made.server = { initialise: async () => {}, start, process: undefined };
+  made.log = () => log;
+  made.discard = async () => { made.discarded += 1; };
+  return made;
+}
+const never = () => new Promise(() => {});
+
+test('a database that never answers fails within the time limit, and says what to look at', { todo: true }, async () => {
+  const all = [];
+  const make = async () => { const made = standIn({ start: never, log: 'FATAL: could not bind to the port' }); all.push(made); return made; };
+  const began = Date.now();
+  await assert.rejects(helper.startWithLimit(make, { limitMs: 150, tries: 2 }), (error) => {
+    assert.match(error.message, /test database did not start/);
+    assert.match(error.message, /2 tries/);
+    assert.match(error.message, /could not bind to the port/, 'the database program\'s own last words are shown');
+    assert.match(error.message, /postgres/, 'it names what to look for');
+    return true;
+  });
+  assert.ok(Date.now() - began < 5000, 'it does not wait long past the limit');
+  assert.equal(all.length, 2, 'it tried twice');
+  assert.deepEqual(all.map((made) => made.discarded), [1, 1], 'each failed try is cleared away');
+});
+
+test('a database that fails once and then starts is used, after one more try', { todo: true }, async () => {
+  const all = [];
+  const make = async () => {
+    const made = standIn({ start: all.length === 0 ? () => Promise.reject(new Error('ended early')) : async () => {} });
+    all.push(made);
+    return made;
+  };
+  const used = await helper.startWithLimit(make, { limitMs: 150, tries: 2 });
+  assert.equal(all.length, 2);
+  assert.equal(used, all[1], 'the second one is the one returned');
+  assert.deepEqual(all.map((made) => made.discarded), [1, 0], 'only the failed one is cleared away');
+});
+
+test('a database program that ends before it is ready fails at once, not at the time limit', { todo: true }, async () => {
+  const make = async () => {
+    const made = standIn({ start: never });
+    const listeners = [];
+    made.server.process = { exitCode: null, once: (name, heard) => { if (name === 'exit') listeners.push(heard); } };
+    setTimeout(() => listeners.forEach((heard) => heard(1)), 200);
+    return made;
+  };
+  const began = Date.now();
+  await assert.rejects(helper.startWithLimit(make, { limitMs: 60000, tries: 1 }), /ended before it was ready/);
+  assert.ok(Date.now() - began < 5000);
+});
+
+test('a database that starts the first time is not tried twice', { todo: true }, async () => {
+  let count = 0;
+  const used = await helper.startWithLimit(async () => { count += 1; return standIn({ start: async () => {} }); }, { limitMs: 150, tries: 2 });
+  assert.equal(count, 1);
+  assert.equal(used.discarded, 0);
+});
