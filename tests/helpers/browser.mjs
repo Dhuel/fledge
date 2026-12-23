@@ -133,7 +133,7 @@ export async function openBrowser() {
       type: (text) => call('Input.insertText', { text }),
       // The middle of the first element on screen that matches.
       async middleOf(selector) {
-        const at = await tab.read(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(selector)})].find((e) => e.getClientRects().length); if (!el) return null; el.scrollIntoView({ block: 'nearest' }); const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+        const at = await tab.read(`(() => { const el = [...document.querySelectorAll(${JSON.stringify(selector)})].find((e) => e.checkVisibility()); if (!el) return null; el.scrollIntoView({ block: 'nearest' }); const b = el.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
         if (!at) throw new Error(`Nothing on screen matches ${selector}.`);
         return at;
       },

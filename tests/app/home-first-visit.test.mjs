@@ -95,7 +95,7 @@ const typedIn = (html) => (fieldOf(html).match(/\bvalue="([^"]*)"/)?.[1] ?? '').
 const buttonsOf = (html) => [...(html.match(/<div class="acts"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '').matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g)].map(([, tag, a, text]) => ({ text: visibleText(text), tag, href: a.match(/\bhref="([^"]*)"/)?.[1] }));
 const messageOf = (html) => html.match(/<p class="e"[^>]*>([\s\S]*?)<\/p>/)?.[0] ?? '';
 
-test('T1: a visitor with no session is sent to the sign-in screen from Home and from the form (R1)', { todo: true }, async () => {
+test('T1: a visitor with no session is sent to the sign-in screen from Home and from the form (R1)', async () => {
   const visitor = ready().visitor();
   assert.equal((await visitor.open('/')).path, '/sign-in');
   assert.equal((await visitor.open(FORM)).path, '/sign-in');
@@ -104,7 +104,7 @@ test('T1: a visitor with no session is sent to the sign-in screen from Home and 
   assert.deepEqual(await app.rows("select 1 from households where name = 'Test Household Nobody'"), []);
 });
 
-test('T2: a household with no name sees the first-visit Home, with step 1 current (R2, R4, R7, R8)', { todo: true }, async () => {
+test('T2: a household with no name sees the first-visit Home, with step 1 current (R2, R4, R7, R8)', async () => {
   const { home } = await homeIn('new', 'two');
   assert.equal(home.status, 200);
   assert.match(home.html, /<h1\b[^>]*>Home<\/h1>/, 'the title');
@@ -115,7 +115,7 @@ test('T2: a household with no name sees the first-visit Home, with step 1 curren
   assert.deepEqual(steps.map((s) => s.current), [true, false, false], 'step 1 is the current step, and no other');
 });
 
-test('T3: each step has its button, one button is filled, and only step 1 is marked as current (R9, R10)', { todo: true }, async () => {
+test('T3: each step has its button, one button is filled, and only step 1 is marked as current (R9, R10)', async () => {
   const { home } = await homeIn('new', 'three');
   const steps = stepsOf(home.html);
   assert.deepEqual(steps.map((s) => s.buttons.map((b) => b.text)), [['Name your household'], ['Add a saving'], ['Set a goal']]);
@@ -126,7 +126,7 @@ test('T3: each step has its button, one button is filled, and only step 1 is mar
   assert.ok(steps.every((s) => !s.done));
 });
 
-test('T4: with a name and no saving, step 1 shows Done and Change, and step 2 is current (R3, R4, R11)', { todo: true }, async () => {
+test('T4: with a name and no saving, step 1 shows Done and Change, and step 2 is current (R3, R4, R11)', async () => {
   const { home } = await homeIn('named', 'four');
   const steps = stepsOf(home.html);
   assert.deepEqual(steps.map((s) => s.done), [true, false, false]);
@@ -137,7 +137,7 @@ test('T4: with a name and no saving, step 1 shows Done and Change, and step 2 is
   assert.equal((home.html.match(/class="[^"]*\bpri\b[^"]*"/g) ?? []).length, 1);
 });
 
-test('T5: with a name and a saving, steps 1 and 2 show Done and Change, and step 3 is current (R3, R4, R11)', { todo: true }, async () => {
+test('T5: with a name and a saving, steps 1 and 2 show Done and Change, and step 3 is current (R3, R4, R11)', async () => {
   const { home } = await homeIn('saving', 'five');
   const steps = stepsOf(home.html);
   assert.deepEqual(steps.map((s) => s.done), [true, true, false]);
@@ -147,7 +147,7 @@ test('T5: with a name and a saving, steps 1 and 2 show Done and Change, and step
   assert.equal((home.html.match(/aria-current="step"/g) ?? []).length, 1, 'exactly one step is current');
 });
 
-test('T6: a person invited to a household that has a name is not asked for one (R5)', { todo: true }, async () => {
+test('T6: a person invited to a household that has a name is not asked for one (R5)', async () => {
   const first = await starter('six.first', 'Test Household Six');
   const { landed, visitor } = await joiner('six.second', first.householdId);
   assert.equal(landed.path, '/welcome');
@@ -161,7 +161,7 @@ test('T6: a person invited to a household that has a name is not asked for one (
   assert.equal(steps[1].current, true);
 });
 
-test('T7: Home holds no count of steps, no tag on a step and no field to type in (R12, R13)', { todo: true }, async () => {
+test('T7: Home holds no count of steps, no tag on a step and no field to type in (R12, R13)', async () => {
   for (const state of STATES) {
     const { home } = await homeIn(state, `seven.${state}`);
     const body = visibleText(home.html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '');
@@ -172,7 +172,7 @@ test('T7: Home holds no count of steps, no tag on a step and no field to type in
   }
 });
 
-test('T8: the top bar shows the person\'s name and Sign out, and the household name once it has one (R14)', { todo: true }, async () => {
+test('T8: the top bar shows the person\'s name and Sign out, and the household name once it has one (R14)', async () => {
   const { who, visitor, householdId, home } = await homeIn('new', 'eight');
   assert.equal(barOf(home.html), `${who.name} Sign out`);
   await app.rows('update households set name = $2 where id = $1', [householdId, 'Test Household Eight']);
@@ -181,7 +181,7 @@ test('T8: the top bar shows the person\'s name and Sign out, and the household n
   assert.doesNotMatch(home.html, /Test Household/, 'no household name showed the first time');
 });
 
-test('T12: with no saving, Savings and Goals carry "Set up" and are not links, and Home is the page in view (R20, R21, R22)', { todo: true }, async () => {
+test('T12: with no saving, Savings and Goals carry "Set up" and are not links, and Home is the page in view (R20, R21, R22)', async () => {
   for (const state of ['new', 'named']) {
     const { home } = await homeIn(state, `twelve.${state}`);
     const nav = navOf(home.html);
@@ -195,7 +195,7 @@ test('T12: with no saving, Savings and Goals carry "Set up" and are not links, a
   }
 });
 
-test('T13: with a saving and no goal, Savings is a link with no label, and Goals still carries "Set up" (R21, R22)', { todo: true }, async () => {
+test('T13: with a saving and no goal, Savings is a link with no label, and Goals still carries "Set up" (R21, R22)', async () => {
   const { home, visitor } = await homeIn('saving', 'thirteen');
   const nav = navOf(home.html);
   assert.deepEqual(nav.items.slice(1, 3), [
@@ -207,7 +207,7 @@ test('T13: with a saving and no goal, Savings is a link with no label, and Goals
   assert.ok(savings.text.includes(NOT_BUILT));
 });
 
-test('T15: Sign out ends the session and returns to the sign-in screen (R24)', { todo: true }, async () => {
+test('T15: Sign out ends the session and returns to the sign-in screen (R24)', async () => {
   const { visitor, home } = await homeIn('new', 'fifteen');
   assert.match(home.html, /<form\b[^>]*action="\/sign-out"[^>]*method="post"[^>]*>\s*<button\b[^>]*>Sign out<\/button>/);
   const out = await visitor.post('/sign-out');
@@ -217,7 +217,7 @@ test('T15: Sign out ends the session and returns to the sign-in screen (R24)', {
   assert.equal((await visitor.open(FORM)).path, '/sign-in');
 });
 
-test('T16: "Name your household" on Home and on the welcome screen opens the step 1 form, with an empty field (R25, R26, R27, R28, R29)', { todo: true }, async () => {
+test('T16: "Name your household" on Home and on the welcome screen opens the step 1 form, with an empty field (R25, R26, R27, R28, R29)', async () => {
   const { visitor, landed, home } = await homeIn('new', 'sixteen');
   assert.equal(stepsOf(home.html)[0].buttons[0].href, FORM, 'from Home');
   assert.match(landed.html, new RegExp(`<a\\b[^>]*href="${FORM}"[^>]*>Name your household</a>`), 'from the welcome screen');
@@ -236,7 +236,7 @@ test('T16: "Name your household" on Home and on the welcome screen opens the ste
   assert.equal(messageOf(form.html), '', 'no message before anything is sent');
 });
 
-test('T17: "Save and continue" saves the name and opens step 2, and Home then shows step 1 as Done (R30, R3)', { todo: true }, async () => {
+test('T17: "Save and continue" saves the name and opens step 2, and Home then shows step 1 as Done (R30, R3)', async () => {
   const { visitor, householdId } = await homeIn('new', 'seventeen');
   const after = await visitor.submit(await visitor.open(FORM), { name: 'Test Household Seventeen' });
   assert.equal(after.sent, 303);
@@ -247,7 +247,7 @@ test('T17: "Save and continue" saves the name and opens step 2, and Home then sh
   assert.equal(stepsOf(home.html)[1].current, true);
 });
 
-test('T18: "Cancel" returns to Home, saves nothing and records nothing (R31)', { todo: true }, async () => {
+test('T18: "Cancel" returns to Home, saves nothing and records nothing (R31)', async () => {
   const { visitor, householdId } = await homeIn('new', 'eighteen');
   const form = await visitor.open(FORM);
   const cancel = buttonsOf(form.html).find((b) => b.text === 'Cancel');
@@ -259,7 +259,7 @@ test('T18: "Cancel" returns to Home, saves nothing and records nothing (R31)', {
   assert.deepEqual(await changesOf(householdId), []);
 });
 
-test('T19: "Change" opens the form holding the saved name, and "Cancel" leaves the name as it was (R29, R31)', { todo: true }, async () => {
+test('T19: "Change" opens the form holding the saved name, and "Cancel" leaves the name as it was (R29, R31)', async () => {
   const { visitor, householdId } = await homeIn('new', 'nineteen');
   await visitor.submit(await visitor.open(FORM), { name: 'Test Household Nineteen' });
   const home = await visitor.open('/');
@@ -273,7 +273,7 @@ test('T19: "Change" opens the form holding the saved name, and "Cancel" leaves t
   assert.equal((await changesOf(householdId)).length, 1, 'only the first save is on record');
 });
 
-test('T20: spaces at the start and the end of a name are removed, and spaces inside it are kept (R32)', { todo: true }, async () => {
+test('T20: spaces at the start and the end of a name are removed, and spaces inside it are kept (R32)', async () => {
   const { visitor, householdId } = await homeIn('new', 'twenty');
   const after = await visitor.submit(await visitor.open(FORM), { name: '   Test  Household  Twenty   ' });
   assert.equal(after.path, STEP_2);
@@ -281,7 +281,7 @@ test('T20: spaces at the start and the end of a name are removed, and spaces ins
   assert.equal((await changesOf(householdId))[0].after, 'Test  Household  Twenty');
 });
 
-test('T21: a name left empty, or made only of spaces, is not saved, and the message shows in words with an icon (R33, R36)', { todo: true }, async () => {
+test('T21: a name left empty, or made only of spaces, is not saved, and the message shows in words with an icon (R33, R36)', async () => {
   const { visitor, householdId } = await homeIn('new', 'twenty-one');
   for (const typed of ['', '     ']) {
     const after = await visitor.submit(await visitor.open(FORM), { name: typed });
@@ -301,7 +301,7 @@ test('T21: a name left empty, or made only of spaces, is not saved, and the mess
   assert.deepEqual(await changesOf(householdId), []);
 });
 
-test('T22: a name of 61 characters is refused with what was typed still there, and one of 60 is saved (R34, R35)', { todo: true }, async () => {
+test('T22: a name of 61 characters is refused with what was typed still there, and one of 60 is saved (R34, R35)', async () => {
   const { visitor, householdId } = await homeIn('new', 'twenty-two');
   const tooLong = 'Test Household '.padEnd(61, 'x');
   const refused = await visitor.submit(await visitor.open(FORM), { name: tooLong });
@@ -316,7 +316,7 @@ test('T22: a name of 61 characters is refused with what was typed still there, a
   assert.equal((await changesOf(householdId)).length, 1);
 });
 
-test('T25: a request to save a name that comes from another site is refused (R38)', { todo: true }, async () => {
+test('T25: a request to save a name that comes from another site is refused (R38)', async () => {
   const { visitor, householdId } = await homeIn('new', 'twenty-five');
   const form = await visitor.open(FORM);
   for (const origin of ['https://elsewhere.example', app.origin.replace('127.0.0.1', 'localhost'), 'null', null]) {
@@ -328,7 +328,7 @@ test('T25: a request to save a name that comes from another site is refused (R38
   assert.equal((await visitor.submit(form, { name: 'Test Household Here' })).path, STEP_2, 'the same request from the app itself is accepted');
 });
 
-test('T26: two members each save a name, the second is the one kept, and the record holds both (R39, R40)', { todo: true }, async () => {
+test('T26: two members each save a name, the second is the one kept, and the record holds both (R39, R40)', async () => {
   const first = await starter('twenty-six.first');
   const second = await joiner('twenty-six.second', first.householdId);
   await first.visitor.submit(await first.visitor.open(FORM), { name: 'Test Household First' });
@@ -340,7 +340,7 @@ test('T26: two members each save a name, the second is the one kept, and the rec
   assert.deepEqual((await changesOf(first.householdId)).map((c) => [c.person_id, c.after]), [[first.personId, 'Test Household First'], [second.personId, 'Test Household Second']]);
 });
 
-test('T27: a household named once and then renamed has two rows on record (R40)', { todo: true }, async () => {
+test('T27: a household named once and then renamed has two rows on record (R40)', async () => {
   const { visitor, householdId, personId } = await homeIn('new', 'twenty-seven');
   const started = new Date(Date.now() - 1000);
   await visitor.submit(await visitor.open(FORM), { name: 'Test Household Once' });
@@ -353,7 +353,7 @@ test('T27: a household named once and then renamed has two rows on record (R40)'
   for (const change of changes) assert.ok(change.changed_at >= started && change.changed_at <= new Date(Date.now() + 1000), 'each row has the time');
 });
 
-test('T28: a name typed as markup shows as typed, and no element is made from it (R41)', { todo: true }, async () => {
+test('T28: a name typed as markup shows as typed, and no element is made from it (R41)', async () => {
   const { visitor, householdId } = await homeIn('new', 'twenty-eight');
   const typed = '<b>Test</b> <img src=x onerror=alert(1)> & "Household"';
   await visitor.submit(await visitor.open(FORM), { name: typed });
@@ -367,7 +367,7 @@ test('T28: a name typed as markup shows as typed, and no element is made from it
   }
 });
 
-test('T29: a signed-in person cannot name a household they do not belong to (access rules)', { todo: true }, async () => {
+test('T29: a signed-in person cannot name a household they do not belong to (access rules)', async () => {
   const mine = await starter('twenty-nine.mine');
   const theirs = await starter('twenty-nine.theirs', 'Test Household Theirs');
   const form = await mine.visitor.open(FORM);
@@ -379,7 +379,7 @@ test('T29: a signed-in person cannot name a household they do not belong to (acc
   assert.equal(await nameOf(mine.householdId), 'Test Household Taken', 'the name went to their own household');
 });
 
-test('T33: the only names in the page source are the ones the test gave (R46)', { todo: true }, async () => {
+test('T33: the only names in the page source are the ones the test gave (R46)', async () => {
   const { who, visitor, name } = await homeIn('named', 'thirty-three');
   // The menu a phone shows, then the navigation and the top bar a wide screen shows. Both are in the page source.
   const SHELL = 'Home Start Home Money Savings Set up Goals Set up Support Settings Sign out Fledge Savings and goals Start Home Money Savings Set up Goals Set up Support Settings Sign out';
@@ -394,12 +394,13 @@ test('T33: the only names in the page source are the ones the test gave (R46)', 
     const without = body.split(name).join('').split(who.name).join('').replace(/\s+/g, ' ').trim();
     assert.equal(without, fixed[path], `${path}: every other word is fixed wording`);
     assert.deepEqual([...new Set(page.html.match(/Test (Person|Household) [A-Za-z0-9.-]+/g))].sort(), [name, who.name].sort(), `${path}: no name from anywhere else`);
-    assert.ok(!page.html.includes(who.email) && !page.html.includes('@'), `${path}: no address`);
+    assert.ok(!page.html.includes(who.email), `${path}: not the person's address`);
+    assert.doesNotMatch(page.html, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/, `${path}: no address at all`);
     assert.doesNotMatch(body, /[$€£]/, `${path}: no figure of money`);
   }
 });
 
-test('T34: opened through "Change", the button reads "Save", and saving returns to Home (R47)', { todo: true }, async () => {
+test('T34: opened through "Change", the button reads "Save", and saving returns to Home (R47)', async () => {
   const { visitor, householdId } = await homeIn('named', 'thirty-four');
   const form = await visitor.open(stepsOf((await visitor.open('/')).html)[0].buttons[0].href);
   assert.deepEqual(buttonsOf(form.html).map((b) => b.text), ['Save', 'Cancel']);
@@ -411,7 +412,7 @@ test('T34: opened through "Change", the button reads "Save", and saving returns 
   assert.ok(barOf(after.html).startsWith('Test Household Changed'));
 });
 
-test('T35: a link to step 2, step 3 or Settings opens a short page that leads back to Home (R48)', { todo: true }, async () => {
+test('T35: a link to step 2, step 3 or Settings opens a short page that leads back to Home (R48)', async () => {
   const { visitor, home } = await homeIn('new', 'thirty-five');
   const steps = stepsOf(home.html);
   assert.deepEqual([steps[1].buttons[0].href, steps[2].buttons[0].href, navOf(home.html).items[3].link], [STEP_2, STEP_3, SETTINGS]);

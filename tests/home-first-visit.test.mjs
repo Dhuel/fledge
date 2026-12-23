@@ -52,7 +52,7 @@ const nameOf = async (id) => (await rows('select name from households where id =
 const changesOf = (id) => rows('select * from change_log where household_id = $1 order by changed_at, id', [id]);
 const setName = (client, id, name) => client.query('select name_household($1, $2)', [id, name]);
 
-test('the second versioned script adds the record of changes, and the first script is not edited', { todo: true }, async () => {
+test('the second versioned script adds the record of changes, and the first script is not edited', async () => {
   const { versionFiles } = await import('../scripts/db-apply.mjs');
   assert.deepEqual(versionFiles(), ['001-sign-in.sql', '002-home-first-visit.sql']);
   const tables = (await rows("select table_name from information_schema.tables where table_schema = 'public' order by 1")).map((r) => r.table_name);
@@ -63,7 +63,7 @@ test('the second versioned script adds the record of changes, and the first scri
   assert.doesNotMatch(readFileSync('db/versions/001-sign-in.sql', 'utf8'), /change_log|name_household/, 'the first script is as it was');
 });
 
-test('T23: the database refuses an empty name and one of 61 characters (R37)', { todo: true }, async () => {
+test('T23: the database refuses an empty name and one of 61 characters (R37)', async () => {
   const mine = await household('twenty-three');
   for (const name of ['', '   ', null, 'x'.repeat(61)]) {
     await asApp(mine.personId, async (client) => {
@@ -79,13 +79,13 @@ test('T23: the database refuses an empty name and one of 61 characters (R37)', {
   assert.equal(await nameOf(mine.id), 'x'.repeat(60), 'a name of 60 characters is saved');
 });
 
-test('T23: the database removes the spaces around a name itself, and keeps those inside (R32, R37)', { todo: true }, async () => {
+test('T23: the database removes the spaces around a name itself, and keeps those inside (R32, R37)', async () => {
   const mine = await household('twenty-three-spaces');
   await asApp(mine.personId, (client) => setName(client, mine.id, '  Test  Household  Spaces  '), { keep: true });
   assert.equal(await nameOf(mine.id), 'Test  Household  Spaces');
 });
 
-test('T29: the database refuses to name a household the person does not belong to (access rules)', { todo: true }, async () => {
+test('T29: the database refuses to name a household the person does not belong to (access rules)', async () => {
   const mine = await household('twenty-nine-mine');
   const theirs = await household('twenty-nine-theirs', 'Test Household Theirs');
   await asApp(mine.personId, async (client) => {
@@ -100,7 +100,7 @@ test('T29: the database refuses to name a household the person does not belong t
   assert.deepEqual(await changesOf(theirs.id), [], 'and nothing was recorded');
 });
 
-test('T29: the app\'s database account cannot change a household row or the record of changes directly (access rules)', { todo: true }, async () => {
+test('T29: the app\'s database account cannot change a household row or the record of changes directly (access rules)', async () => {
   const mine = await household('twenty-nine-direct', 'Test Household Direct');
   await asApp(mine.personId, (client) => setName(client, mine.id, 'Test Household Direct Two'), { keep: true });
   const attempts = [
@@ -120,7 +120,7 @@ test('T29: the app\'s database account cannot change a household row or the reco
   assert.equal((await changesOf(mine.id)).length, 1, 'the one row is as it was');
 });
 
-test('T30: a member of one household gets nothing of another household\'s record of changes (access rules)', { todo: true }, async () => {
+test('T30: a member of one household gets nothing of another household\'s record of changes (access rules)', async () => {
   const mine = await household('thirty-mine');
   const theirs = await household('thirty-theirs');
   await asApp(mine.personId, (client) => setName(client, mine.id, 'Test Household Thirty Mine'), { keep: true });
@@ -138,7 +138,7 @@ test('T30: a member of one household gets nothing of another household\'s record
   });
 });
 
-test('T27: each save is one row with the person, the time, the name before and the name after (R40)', { todo: true }, async () => {
+test('T27: each save is one row with the person, the time, the name before and the name after (R40)', async () => {
   const mine = await household('twenty-seven-db');
   const second = await member(mine.id, 'twenty-seven-db-second');
   const started = new Date(Date.now() - 1000);
@@ -153,7 +153,7 @@ test('T27: each save is one row with the person, the time, the name before and t
   assert.equal(await nameOf(mine.id), 'Test Household Second', 'the newest save is the one kept (R39)');
 });
 
-test('the name and its record are saved in one step: when the record cannot be written, the name is not saved', { todo: true }, async () => {
+test('the name and its record are saved in one step: when the record cannot be written, the name is not saved', async () => {
   const mine = await household('one-step', 'Test Household Before');
   await rows('alter table change_log add constraint test_refuses_every_row check (false) not valid');
   try {
@@ -167,7 +167,7 @@ test('the name and its record are saved in one step: when the record cannot be w
   assert.deepEqual(await changesOf(mine.id), []);
 });
 
-test('T20, T21, T22: the app\'s own check of a name, before the database is asked (R32, R33, R34, R37)', { todo: true }, async () => {
+test('T20, T21, T22: the app\'s own check of a name, before the database is asked (R32, R33, R34, R37)', async () => {
   const { readName, NAME_LIMIT, NAME_MESSAGES } = await import('../lib/households.ts');
   assert.equal(NAME_LIMIT, 60);
   assert.deepEqual(NAME_MESSAGES, { empty: 'Enter a name for your household.', long: 'Use 60 characters or fewer.' });
@@ -182,7 +182,7 @@ test('T20, T21, T22: the app\'s own check of a name, before the database is aske
   assert.deepEqual(readName('\u{1F3E0}'.repeat(61)), { problem: 'long' });
 });
 
-test('the app names a household through the database rules, and reads what setup has reached (R3, R37)', { todo: true }, async () => {
+test('the app names a household through the database rules, and reads what setup has reached (R3, R37)', async () => {
   const { nameHousehold, setupOf } = await import('../lib/households.ts');
   const mine = await household('through-the-app');
   const theirs = await household('through-the-app-theirs', 'Test Household Not Mine');

@@ -1,4 +1,4 @@
-// The sign-in screens, as the built app draws them. Run `npm run build` first, then `npm run test:app`.
+// The sign-in screens, as the built app draws them. Home has its own file, home-first-visit-screens.test.mjs. Run `npm run build` first, then `npm run test:app`.
 // Acceptance test T14 from 02_Specification/sign-in.md: each screen is opened in a browser at 1440 and 390 pixels.
 // It needs Chrome, Chromium or Edge, like the width check. Nothing is sent anywhere but this computer.
 import { test, before, after } from 'node:test';
@@ -21,7 +21,6 @@ const SCREENS = [
   { id: 'welcome-join', source: 'Invite', values: { 'name from Google': NAME, 'household name': HOUSEHOLD } },
   { id: 'not-invited', source: 'Refused', values: { 'email from Google': REFUSED } },
   { id: 'not-verified', source: 'Unverified', values: { 'email from Google': UNVERIFIED } },
-  { id: 'home', source: null, values: {} },
 ];
 
 let app = null;
@@ -103,9 +102,7 @@ async function collect() {
 
   const starter = { sub: 'stand-in-screens-1', email: 'screens.one@test.example', email_verified: true, name: NAME };
   const { householdId: unnamed } = await app.invite(starter.email);
-  const first = app.visitor();
-  pages['welcome-new'] = (await first.signIn(starter)).landed;
-  pages.home = await first.open('/');
+  pages['welcome-new'] = (await app.visitor().signIn(starter)).landed;
 
   const { householdId } = await app.invite('screens.owner@test.example');
   await app.rows('update households set name = $2 where id = $1', [householdId, HOUSEHOLD]);

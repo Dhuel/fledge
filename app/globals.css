@@ -13,6 +13,8 @@
   --note: #f1f5f9;
   --blue: #2563eb;
   --amber: #b45309;
+  --green: #15803d;
+  --red: #b42318;
 }
 
 *,
@@ -327,4 +329,532 @@ button:focus-visible {
 
 .link.strong {
   font-weight: 600;
+}
+
+/* The signed-in pages: a frame with the navigation beside the page and a top bar.
+   The measurements follow the drawings on 01_Design/screens/2-home-first-visit.html. */
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  align-items: stretch;
+}
+
+.side {
+  flex: none;
+  width: 256px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-right: 1px solid var(--line);
+  background: var(--card);
+  padding: 20px 16px;
+}
+
+.shell nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grp + .grp {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.gh {
+  margin: 0;
+  padding: 0 12px 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* One line of the navigation. The drawing gives it 40 pixels. It is 44 here, the least any link may be (R44). */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0 12px;
+}
+
+.nav svg {
+  flex: none;
+}
+
+a.nav:hover,
+.nav.on {
+  background: var(--note);
+  color: var(--text);
+}
+
+/* "Set up" on a page whose step is not finished. */
+.nav .pill {
+  margin-left: auto;
+  min-height: 0;
+  border: 1px solid var(--muted);
+  background: var(--card);
+  color: var(--muted);
+  line-height: 20px;
+  padding: 0 6px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The top bar: the household name once it has one, the name Google gave, and Sign out. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  padding: 12px 32px;
+}
+
+.bar form,
+.who form {
+  margin: 0;
+  display: flex;
+}
+
+.household,
+.person {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 32px 40px;
+}
+
+.head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.setup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sethead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sethead h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  padding: 8px 12px;
+}
+
+/* The current step: a thicker purple outline (R10). */
+.item.current {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 1px var(--purple);
+}
+
+.stepName {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.item .btn {
+  flex: 0 0 224px;
+}
+
+/* Done, with a tick. Green on white, and the word carries the meaning (R11). */
+.good {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--green);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 2px 8px;
+}
+
+.good svg {
+  flex: none;
+}
+
+/* A button on a signed-in page. One on each screen is filled. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--text);
+}
+
+.btn.pri {
+  border-color: var(--purple);
+  background: var(--purple);
+  color: #ffffff;
+}
+
+.btn.pri:hover {
+  border-color: var(--purple-dark);
+  background: var(--purple-dark);
+}
+
+.btn.back {
+  align-self: flex-start;
+}
+
+/* The "?" and its note. The button is 44 pixels each way around a 20 pixel mark, and takes no extra room in its row. */
+.help {
+  position: relative;
+  display: inline-flex;
+}
+
+.q {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.qMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.q.open .qMark {
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+/* The note floats over the page, so nothing under it moves (R19). */
+.tip {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 260px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  padding: 12px;
+}
+
+.tip .btn {
+  align-self: flex-start;
+}
+
+/* A setup form: the trail, the heading, and a card with the field. */
+.crumb {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.lead {
+  margin: 0;
+}
+
+.formCard {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+}
+
+.f {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.l {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.in {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 0 12px;
+}
+
+/* A refused field: a thicker edge, with the message in words and an icon under it (R36). */
+.in.err {
+  border: 2px solid var(--red);
+  padding: 0 11px;
+}
+
+.h,
+.e {
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.h {
+  color: var(--muted);
+}
+
+.e {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.e svg {
+  flex: none;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* A phone: the navigation and the top bar fold into a menu under the logo tile (R23). */
+.top {
+  display: none;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  padding: 8px 12px;
+}
+
+.top .tile {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+}
+
+.menu summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: 52px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  list-style: none;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary svg {
+  flex: none;
+}
+
+.menu .chev {
+  margin-left: auto;
+}
+
+.menu[open] .chev {
+  transform: rotate(180deg);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px -12px -8px;
+  border-top: 1px solid var(--line);
+  padding: 8px 12px;
+}
+
+.panel nav {
+  gap: 4px;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  padding-top: 8px;
+}
+
+.whoNames {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .side,
+  .bar {
+    display: none;
+  }
+
+  .top {
+    display: block;
+  }
+
+  .body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Each button takes the full width under its step. */
+  .item .btn {
+    flex: 1 0 100%;
+  }
 }

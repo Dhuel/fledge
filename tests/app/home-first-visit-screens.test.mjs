@@ -77,6 +77,7 @@ function drawingWords(name, values = {}, { part = null } = {}) {
 }
 
 // Read in the page: the words on screen, in order. Hidden parts are left out.
+// A part inside a closed menu still has a box, so the browser itself is asked whether each part is shown.
 const WORDS = (within = 'body') => `(() => {
   const out = [];
   const root = document.querySelector(${JSON.stringify(within)});
@@ -84,7 +85,7 @@ const WORDS = (within = 'body') => `(() => {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node.parentElement;
     if (!node.textContent.trim() || el.closest('script, style, svg, template, noscript')) continue;
-    if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
+    if (!el.checkVisibility({ visibilityProperty: true })) continue;
     out.push(node.textContent.trim());
   }
   return out.join(' ').replace(/\\s+/g, ' ');
@@ -95,7 +96,7 @@ const PLACES = `JSON.stringify([...document.querySelectorAll('h1, h2, button.q, 
 
 // Read in the page: the measurements the drawings and the standards set.
 const MEASURES = `(() => {
-  const seen = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+  const seen = (el) => el.checkVisibility({ visibilityProperty: true });
   const box = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, top: b.top, width: b.width, height: b.height, right: b.right, bottom: b.bottom }; };
   const one = (selector) => { const el = [...document.querySelectorAll(selector)].find(seen); return el ? { ...box(el), size: parseFloat(getComputedStyle(el).fontSize), weight: getComputedStyle(el).fontWeight } : null; };
   const controls = [...document.querySelectorAll('a, button, summary, input:not([type=hidden])')].filter(seen).map((el) => {
@@ -135,13 +136,13 @@ const MEASURES = `(() => {
 const PAIRS = `(() => {
   const parse = (c) => { const m = c.match(/[\\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
   const over = (top, under) => ({ r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 });
-  const behind = (el) => { let color = { r: 255, g: 255, b: 255, a: 0 }; const stack = []; for (let at = el; at; at = at.parentElement) stack.push(parse(getComputedStyle(at).backgroundColor)); stack.push({ r: 255, g: 255, b: 255, a: 1 }); for (const layer of stack.reverse()) color = over(layer, color.a ? color : { ...color, a: 1 }); return color; };
+  const behind = (el) => { const layers = []; for (let at = el; at; at = at.parentElement) layers.push(parse(getComputedStyle(at).backgroundColor)); let color = { r: 255, g: 255, b: 255, a: 1 }; for (const layer of layers.reverse()) color = over(layer, color); return color; };
   const light = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   const pairs = new Map();
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node.parentElement;
-    if (!node.textContent.trim() || el.closest('script, style, svg, template, noscript') || !el.getClientRects().length) continue;
+    if (!node.textContent.trim() || el.closest('script, style, svg, template, noscript') || !el.checkVisibility({ visibilityProperty: true })) continue;
     const back = behind(el), text = over(parse(getComputedStyle(el).color), back);
     const a = light(text), b = light(back);
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -153,9 +154,9 @@ const PAIRS = `(() => {
 
 // Read in the page: the control that has focus, and the outline it shows.
 const FOCUSED = `(() => { const el = document.activeElement; if (!el || el === document.body) return null; const style = getComputedStyle(el); return { name: (el.getAttribute('aria-label') || el.textContent || el.name || '').trim(), help: el.matches('button.q'), style: style.outlineStyle, width: parseFloat(style.outlineWidth), color: style.outlineColor }; })()`;
-const CONTROLS = `[...document.querySelectorAll('a[href], button, summary, input:not([type=hidden])')].filter((el) => el.getClientRects().length > 0).length`;
+const CONTROLS = `[...document.querySelectorAll('a[href], button, summary, input:not([type=hidden])')].filter((el) => el.checkVisibility({ visibilityProperty: true })).length`;
 
-const noteShown = () => tab.read("(() => { const tip = document.querySelector('.tip'); return Boolean(tip) && tip.getClientRects().length > 0; })()");
+const noteShown = () => tab.read("(() => { const tip = document.querySelector('.tip'); return Boolean(tip) && tip.checkVisibility(); })()");
 const helpState = () => tab.read("document.querySelector('button.q').getAttribute('aria-expanded')");
 
 // Presses Tab until the "?" has focus.
@@ -174,7 +175,7 @@ function checkStandards(m, where) {
   for (const item of m.sizes) assert.ok(item.size >= 12, `${where}: "${item.text}" is ${item.size} pixels`);
 }
 
-test('T9: the "?" opens a note with its two sentences, Close removes it, and nothing else moves (R16, R19)', { todo: true }, async () => {
+test('T9: the "?" opens a note with its two sentences, Close removes it, and nothing else moves (R16, R19)', async () => {
   await visit('new', 'nine');
   for (const width of [WIDE, PHONE]) {
     await show('/', width);
@@ -198,7 +199,7 @@ test('T9: the "?" opens a note with its two sentences, Close removes it, and not
   }
 });
 
-test('T10: with the keyboard only, the note opens with Enter and Space and closes with Escape (R17, R18)', { todo: true }, async () => {
+test('T10: with the keyboard only, the note opens with Enter and Space and closes with Escape (R17, R18)', async () => {
   await visit('new', 'ten');
   await show('/', WIDE);
   await answering();
@@ -223,7 +224,7 @@ test('T10: with the keyboard only, the note opens with Enter and Space and close
   assert.ok((await tab.read(FOCUSED)).help);
 });
 
-test('T11: the note shows while the pointer rests on the "?" (R17)', { todo: true }, async () => {
+test('T11: the note shows while the pointer rests on the "?" (R17)', async () => {
   await visit('new', 'eleven');
   await show('/', WIDE);
   await answering();
@@ -236,7 +237,7 @@ test('T11: the note shows while the pointer rests on the "?" (R17)', { todo: tru
   await tab.until("!document.querySelector('.tip')", 'the note to go when the pointer leaves');
 });
 
-test('T14: at 390 pixels the navigation is behind a menu button, and opened it shows the same items and Sign out (R23)', { todo: true }, async () => {
+test('T14: at 390 pixels the navigation is behind a menu button, and opened it shows the same items and Sign out (R23)', async () => {
   await visit('new', 'fourteen');
   await show('/', WIDE);
   const wide = await tab.read(WORDS('aside.side nav'));
@@ -260,7 +261,7 @@ test('T14: at 390 pixels the navigation is behind a menu button, and opened it s
   await tab.scripts(true);
 });
 
-test('T24: the form saves a name with page scripts switched off (R38)', { todo: true }, async () => {
+test('T24: the form saves a name with page scripts switched off (R38)', async () => {
   const { householdId } = await visit('new', 'twenty-four');
   await tab.scripts(false);
   await show(FORM, WIDE);
@@ -280,7 +281,7 @@ test('T24: the form saves a name with page scripts switched off (R38)', { todo: 
   await tab.scripts(true);
 });
 
-test('T24: the form saves the same way with page scripts on, and keeps what was typed beside a message (R35, R38)', { todo: true }, async () => {
+test('T24: the form saves the same way with page scripts on, and keeps what was typed beside a message (R35, R38)', async () => {
   const { householdId } = await visit('new', 'twenty-four.scripts');
   await show(FORM, WIDE);
   await tab.until("(() => { const f = document.querySelector('form.formCard'); return Boolean(f) && Object.keys(f).some((k) => k.startsWith('__react')); })()", 'the page scripts to start');
@@ -298,9 +299,14 @@ test('T24: the form saves the same way with page scripts on, and keeps what was 
   await tab.click('.acts button');
   await tab.until("location.pathname === '/set-up/saving'", 'step 2 to open');
   assert.deepEqual(await app.rows('select name from households where id = $1', [householdId]), [{ name: 'Test Household With Scripts' }]);
+  // Going back to Home without loading the page afresh still shows the step as Done, and the name in the top bar.
+  await tab.click('main a.back');
+  await tab.until("location.pathname === '/' && Boolean(document.querySelector('ol.steps'))", 'Home to open');
+  assert.equal(await tab.read(WORDS('ol.steps > li')), '1. Name your household Done Change');
+  assert.ok((await tab.read(WORDS('.bar'))).startsWith('Test Household With Scripts'));
 });
 
-test('T31: Home in its three states matches its drawing at 1440 pixels and fits at 390 (R42, R44)', { todo: true }, async () => {
+test('T31: Home in its three states matches its drawing at 1440 pixels and fits at 390 (R42, R44)', async () => {
   const drawings = { new: 'Home on a first visit, as chosen', named: 'Home with 1 of 3 steps done, as chosen', saving: 'Home with 2 of 3 steps done, as chosen' };
   for (const [state, drawing] of Object.entries(drawings)) {
     const { who, name } = await visit(state, `thirty-one.${state}`);
@@ -349,7 +355,7 @@ test('T31: Home in its three states matches its drawing at 1440 pixels and fits 
   }
 });
 
-test('T31: the open note matches its drawing at both widths (R42)', { todo: true }, async () => {
+test('T31: the open note matches its drawing at both widths (R42)', async () => {
   const { who } = await visit('new', 'thirty-one.note');
   await show('/', WIDE);
   await answering();
@@ -369,7 +375,7 @@ test('T31: the open note matches its drawing at both widths (R42)', { todo: true
   checkStandards(m, 'the open note at 390');
 });
 
-test('T31: the step 1 form matches its drawing, and uses the same top bar and navigation as Home (R43, R44, R36)', { todo: true }, async () => {
+test('T31: the step 1 form matches its drawing, and uses the same top bar and navigation as Home (R43, R44, R36)', async () => {
   const { who } = await visit('new', 'thirty-one.form');
   await show('/', WIDE);
   const homeShell = [await tab.read(WORDS('aside.side')), await tab.read(WORDS('.bar'))];
@@ -410,7 +416,7 @@ test('T31: the step 1 form matches its drawing, and uses the same top bar and na
   assert.equal(squeeze(await tab.read(WORDS('main'))), squeeze(drawingWords('Name your household', {}, { part: '<p class="crumb">' })));
 });
 
-test('T32: every color pair reaches 4.5 to 1, and every control shows a focus outline (R45)', { todo: true }, async () => {
+test('T32: every color pair reaches 4.5 to 1, and every control shows a focus outline (R45)', async () => {
   const measured = [];
   const pairsOn = async (where) => { for (const pair of await tab.read(PAIRS)) measured.push({ where, ...pair }); };
   // Presses Tab through the whole page, and checks the outline at every stop.

@@ -38,8 +38,8 @@ export default async function Welcome() {
               ))}
             </ul>
           </div>
-          {/* Naming the household waits for its own specification, so both buttons lead to Home for now. */}
-          <Link className="button primary full" href="/">
+          {/* The first person names the household in step 1 of setup. A person who joins one is not asked to. */}
+          <Link className="button primary full" href={starting ? '/set-up/household' : '/'}>
             {starting ? 'Name your household' : 'Continue'}
           </Link>
           <SignOut label="Not you? Sign out" />
