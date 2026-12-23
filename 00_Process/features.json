@@ -302,7 +302,7 @@
     {
       "id": "home-first-visit",
       "title": "Home on a first visit",
-      "stage": "02_Specification",
+      "stage": "03_Build",
       "steps": {
         "01_Design": {
           "mockup-agreed": {
