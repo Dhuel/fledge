@@ -14,7 +14,7 @@ function standIn({ start, log = '' }) {
 }
 const never = () => new Promise(() => {});
 
-test('a database that never answers fails within the time limit, and says what to look at', { todo: true }, async () => {
+test('a database that never answers fails within the time limit, and says what to look at', async () => {
   const all = [];
   const make = async () => { const made = standIn({ start: never, log: 'FATAL: could not bind to the port' }); all.push(made); return made; };
   const began = Date.now();
@@ -30,7 +30,7 @@ test('a database that never answers fails within the time limit, and says what t
   assert.deepEqual(all.map((made) => made.discarded), [1, 1], 'each failed try is cleared away');
 });
 
-test('a database that fails once and then starts is used, after one more try', { todo: true }, async () => {
+test('a database that fails once and then starts is used, after one more try', async () => {
   const all = [];
   const make = async () => {
     const made = standIn({ start: all.length === 0 ? () => Promise.reject(new Error('ended early')) : async () => {} });
@@ -43,7 +43,7 @@ test('a database that fails once and then starts is used, after one more try', {
   assert.deepEqual(all.map((made) => made.discarded), [1, 0], 'only the failed one is cleared away');
 });
 
-test('a database program that ends before it is ready fails at once, not at the time limit', { todo: true }, async () => {
+test('a database program that ends before it is ready fails at once, not at the time limit', async () => {
   const make = async () => {
     const made = standIn({ start: never });
     const listeners = [];
@@ -56,9 +56,27 @@ test('a database program that ends before it is ready fails at once, not at the 
   assert.ok(Date.now() - began < 5000);
 });
 
-test('a database that starts the first time is not tried twice', { todo: true }, async () => {
+test('a database that starts the first time is not tried twice', async () => {
   let count = 0;
   const used = await helper.startWithLimit(async () => { count += 1; return standIn({ start: async () => {} }); }, { limitMs: 150, tries: 2 });
   assert.equal(count, 1);
   assert.equal(used.discarded, 0);
+});
+
+// Stopping. A worker the database program leaves behind keeps the program's output open.
+// The test process then cannot end, and the whole check waits with every test already passed.
+test('stopping lets go of the database program, so a worker left behind cannot keep the tests from ending', { todo: true }, () => {
+  const calls = [];
+  const stream = (name) => ({ destroy: () => calls.push(name) });
+  const program = { stdin: stream('in'), stdout: stream('out'), stderr: stream('err'), unref: () => calls.push('unref') };
+  helper.letGo(program);
+  assert.deepEqual(calls.sort(), ['err', 'in', 'out', 'unref']);
+  assert.doesNotThrow(() => helper.letGo(undefined), 'a database that never started has nothing to let go of');
+});
+
+test('a stop that never answers is given up on after its limit', { todo: true }, async () => {
+  const began = Date.now();
+  await helper.stopWithLimit({ stop: never }, 150);
+  assert.ok(Date.now() - began < 5000);
+  await helper.stopWithLimit({ stop: () => Promise.reject(new Error('already stopped')) }, 150);
 });

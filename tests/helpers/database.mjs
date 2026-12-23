@@ -1,5 +1,6 @@
 // A throwaway Postgres database for the tests. It runs on this computer only, in a temporary folder,
 // and is removed when the tests end. No hosted database is ever reached.
+import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -17,17 +18,86 @@ function freePort() {
   });
 }
 
+// How long one try at starting the database may take. A start usually takes a few seconds.
+const START_LIMIT_MS = 60_000;
+
+// Runs one try: sets the database up and starts it. It ends in one of three ways, whichever comes first:
+// the database answers, its program ends before it is ready, or the time limit passes.
+// The library alone waits forever in the second case when a worker it left behind keeps its output open.
+function oneTry(server, limitMs) {
+  return new Promise((done, fail) => {
+    let watching = null;
+    const timer = setTimeout(() => finish(fail, new Error(`it gave no answer in ${Math.round(limitMs / 1000)} seconds`)), limitMs);
+    const watch = setInterval(() => {
+      const program = server.process;
+      if (!program || program === watching) return;
+      watching = program;
+      if (program.exitCode !== null && program.exitCode !== undefined) finish(fail, new Error(`its program ended before it was ready (code ${program.exitCode})`));
+      else program.once('exit', (code) => finish(fail, new Error(`its program ended before it was ready (code ${code})`)));
+    }, 20);
+    function finish(how, value) {
+      clearTimeout(timer);
+      clearInterval(watch);
+      how(value);
+    }
+    (async () => { await server.initialise(); await server.start(); })().then(
+      () => finish(done),
+      (error) => finish(fail, error instanceof Error ? error : new Error('its program ended before it was ready')),
+    );
+  });
+}
+
+// Starts a database with a time limit, and tries once more before giving up.
+// `make` returns a fresh try: the server, a way to read what its program wrote, and a way to clear it away.
+// A failure says what happened on each try and what to look at, so the check ends with an error and never waits.
+export async function startWithLimit(make, { limitMs = START_LIMIT_MS, tries = 2 } = {}) {
+  const failures = [];
+  for (let attempt = 1; attempt <= tries; attempt += 1) {
+    const made = await make();
+    try {
+      await oneTry(made.server, limitMs);
+      return made;
+    } catch (error) {
+      const said = made.log().trim().split(/\r?\n/).slice(-6).join(' | ');
+      failures.push(`Try ${attempt}: ${error.message}.${said ? ` Its last output: ${said}` : ' It wrote no output.'}`);
+      await made.discard();
+    }
+  }
+  throw new Error(
+    `The test database did not start (${tries} tries, ${Math.round(limitMs / 1000)} seconds each). ${failures.join(' ')} `
+    + 'What to look at: a postgres program left running by an earlier test run that was stopped, and free space in the temporary folder. Stop the leftover program, then run the tests again.',
+  );
+}
+
+// Ends a database program that did not start, and the workers it left behind, then removes its folder.
+// Every step is allowed to fail: this runs only on the way to reporting an error.
+async function clearAway(server, dir) {
+  const program = server.process;
+  if (program?.pid) {
+    if (process.platform === 'win32') {
+      // Workers outlive the program on Windows, so they are found by the program that started them.
+      const find = `Get-CimInstance Win32_Process -Filter "ParentProcessId=${program.pid} AND Name='postgres.exe'" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`;
+      try { execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', find], { stdio: 'ignore', timeout: 15_000 }); } catch { /* nothing left to stop */ }
+    }
+    try { program.kill(); } catch { /* already ended */ }
+  }
+  try { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch { /* the folder is temporary, and the system clears it */ }
+}
+
 // Starts the database, applies the versioned scripts as the owner, and makes a sign-in account for the app.
 // `owner` connects as the database owner. `app` connects as the app does, under the household rules.
 export async function startDatabase() {
-  const dir = mkdtempSync(join(tmpdir(), 'fledge-test-db-'));
-  const port = await freePort();
   // Made fresh for each run and never written down.
   const ownerWord = randomBytes(18).toString('hex');
   const appWord = randomBytes(18).toString('hex');
-  const server = new EmbeddedPostgres({ databaseDir: dir, user: 'fledge_owner', password: ownerWord, port, persistent: false, onLog: () => {}, onError: () => {} });
-  await server.initialise();
-  await server.start();
+  const { server, dir, port } = await startWithLimit(async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'fledge-test-db-'));
+    const port = await freePort();
+    let written = '';
+    const keep = (message) => { written = (written + String(message?.message ?? message)).slice(-4000); };
+    const server = new EmbeddedPostgres({ databaseDir: dir, user: 'fledge_owner', password: ownerWord, port, persistent: false, onLog: keep, onError: keep });
+    return { server, dir, port, log: () => written, discard: () => clearAway(server, dir) };
+  });
   const at = `127.0.0.1:${port}/fledge_test`;
   const ownerUrl = `postgres://fledge_owner:${ownerWord}@${at}`;
   const appUrl = `postgres://fledge_web:${appWord}@${at}`;
