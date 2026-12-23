@@ -89,7 +89,7 @@ def shell(body, name, leads, phone=False, page=None, done=0):
     top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV_UP)
     panel = ('<div class="panel">%s<div class="who">%s<span class="btn" style="min-height:%dpx;padding:4px 12px">Sign out</span></div></div>'
              % (navs(tall=True, done=done), (ph('household name') if done else '') + ph('name from Google'), FIELD_H)) if phone else ''
-    bar = '<div class="bar">%s%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % (ph('household name') if done else '', ph('name from Google'))
+    bar = '<div class="bar">%s%s<span class="btn" style="padding:4px 12px">Sign out</span></div>' % (ph('household name') if done else '', ph('name from Google'))
     return ('<div class="d-frame"%s inert><div class="mk-entry opt%s">%s%s%s<div class="main">%s<div class="body">%s</div></div></div></div>'
             % (entry.attrs(page or PAGE_NO, name, leads + [('Savings or Goals in the navigation', 'Savings or Goals, once its step is done'), ('Settings in the navigation', 'Settings'), entry.OUT_SIGN]),
                ' phone' if phone else '', top if phone else '', panel, '' if phone else side, '' if phone else bar, body))
@@ -186,7 +186,7 @@ def compare():
 def measurements():
     return logo.rec([
         ('Button column in B', '%d pixels wide on a wide screen. On a phone each button takes the full width under its text.' % ACTION_W),
-        ('Navigation link', '40 pixels tall in the column and %d in the phone menu, with a 16 pixel icon and 12 pixels between icon and label.' % FIELD_H),
+        ('Navigation link', '%d pixels tall in the column and in the phone menu, with a 16 pixel icon and 12 pixels between icon and label.' % FIELD_H),
         ('Group heading', '12 pixel capitals, weight 600, with wide letter spacing.'),
         ('The "?"', 'A circle %d pixels across in an area %d pixels square. Its note is 260 pixels wide and floats above the page.' % (Q_DOT, Q_BOX)),
         ('First actions strip in C', '12 pixels of padding, three equal buttons %d pixels tall, 8 pixels apart.' % FIELD_H),

@@ -134,12 +134,10 @@ The specification left these to the build. The owner may change any of them.
 
 Home and the form were opened in a local run at 1440 and at 390 pixels, in each state, and compared with the drawings. The pictures taken for this were deleted after they were looked at.
 
-The words match the drawings exactly, and T31 checks that on every run. The differences are these:
+The words match the drawings exactly, and T31 checks that on every run. The drawings gave "Sign out" 32 pixels and each navigation line 40. They were corrected to 44 on December 23, 2026, to match R44 and the build. The differences left are these:
 
 | Difference | Why |
 |---|---|
-| "Sign out" in the top bar is 44 pixels tall. The drawing gives it 32 | R44 sets 44 pixels as the least for every button |
-| Each line of the navigation is 44 pixels tall. The drawing gives it 40 | R44 sets 44 pixels as the least for every link |
 | The form shows the navigation in Home's style, with groups and labels | The specification says the build follows Home |
 | On a phone, the household name sits in the open menu, above the person's name | No drawing shows a phone with a named household. See question 4 |
 | A refused field has a round warning icon | The drawing shows an icon and does not say which one |

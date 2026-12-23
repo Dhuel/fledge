@@ -24,7 +24,7 @@ CSS = '''
 .mk-entry *{box-sizing:border-box}
 .mk-entry .side{flex:1 0 %(nav)dpx;max-width:100%%;background:#fff;border-right:1px solid %(line)s;padding:20px 16px;display:flex;flex-direction:column;gap:24px}
 .mk-entry .navs{display:flex;flex-direction:column;gap:4px}
-.mk-entry .nav{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:6px;font-size:14px;font-weight:600;color:%(muted)s}
+.mk-entry .nav{display:flex;align-items:center;min-height:%(fh)dpx;padding:0 12px;border-radius:6px;font-size:14px;font-weight:600;color:%(muted)s}
 .mk-entry .nav.on{background:#f1f5f9;color:%(text)s}
 .mk-entry .main{flex:999 1 320px;min-width:0;display:flex;flex-direction:column}
 .mk-entry .bar{background:#fff;border-bottom:1px solid %(line)s;padding:12px %(padw)dpx;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;font-size:14px;font-weight:600}
@@ -154,7 +154,7 @@ def frame(crumb, title, fields, primary, leads, page='3', phone=False, menu_open
     top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV_UP if menu_open else CHEV)
     panel = ('<div class="panel">%s<div class="who">%s<span class="btn" style="min-height:%dpx;padding:4px 12px">Sign out</span></div></div>'
              % (navs, ph('name from Google'), FIELD_H)) if menu_open else ''
-    bar = '<div class="bar">%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % ph('name from Google')
+    bar = '<div class="bar">%s<span class="btn" style="padding:4px 12px">Sign out</span></div>' % ph('name from Google')
     more = '<span class="btn">%s</span>' % extra if extra else ''
     body = ('<div class="body"><p class="crumb">%s</p><h3 class="t">%s</h3><div class="card">%s'
             '<div class="acts"><span class="btn pri">%s</span>%s<span class="btn">Cancel</span></div></div></div>' % (crumb, title, ''.join(fields), primary, more))
@@ -173,7 +173,7 @@ def shell(body, page, name, leads, phone=False, household=False):
     """The app frame around a screen: navigation column when wide, top bar with a menu button on a phone."""
     side = '<div class="side">%s<div class="navs">%s</div></div>' % (logo.lockup_html(), NAVS)
     top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV)
-    bar = '<div class="bar">%s%s<span class="btn" style="min-height:32px;padding:4px 12px">Sign out</span></div>' % (ph('household name') if household else '', ph('name from Google'))
+    bar = '<div class="bar">%s%s<span class="btn" style="padding:4px 12px">Sign out</span></div>' % (ph('household name') if household else '', ph('name from Google'))
     return ('<div class="d-frame"%s inert><div class="mk-entry%s">%s%s<div class="main">%s<div class="body">%s</div></div></div></div>'
             % (attrs(page, name, leads + [OUT_NAV, OUT_SIGN]), ' phone' if phone else '', top, side, bar, body))
 
