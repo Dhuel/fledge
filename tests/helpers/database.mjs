@@ -133,7 +133,8 @@ export async function startDatabase() {
     await stopWithLimit(server);
     endWorkers(program);
     letGo(program);
-    rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+    // A folder the database has not let go of yet must not fail a test file whose tests passed.
+    try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* the folder is temporary, and the system clears it */ }
   };
   try {
     await server.createDatabase('fledge_test');
