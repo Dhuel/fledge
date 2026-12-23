@@ -391,7 +391,7 @@
     {
       "id": "information-entry",
       "title": "Entering your information",
-      "stage": "01_Design",
+      "stage": "02_Specification",
       "group": "Screens",
       "order": 3,
       "after": "home-first-visit",
@@ -424,6 +424,24 @@
           "owner-approved": {
             "done": "2026-12-21",
             "note": "Approved by the owner"
+          }
+        },
+        "02_Specification": {
+          "requirements-written": {
+            "done": "2026-12-22",
+            "note": "In the draft specification, part 3"
+          },
+          "acceptance-tests-described": {
+            "done": "2026-12-22",
+            "note": "In the draft specification, part 4"
+          },
+          "access-rules-written": {
+            "done": "2026-12-22",
+            "note": "In the draft specification, part 5"
+          },
+          "data-model-written": {
+            "done": "2026-12-22",
+            "note": "In the draft specification, part 6"
           }
         }
       },
