@@ -329,7 +329,8 @@ test('T22: the screens show the name and address the stand-in gave, and nothing 
     assert.ok(landed.text.includes(`Signed in as ${who.name}`), 'the welcome screen shows the name Google gave');
     const home = await visitor.open('/');
     assert.ok(home.text.includes(who.name), 'Home shows the name Google gave');
-    assert.doesNotMatch(home.text, /[$€£]|\d/, 'Home shows no figures');
+    // The numbers of the three setup steps are the only digits on Home.
+    assert.doesNotMatch(home.text.replace(/\b[123]\. /g, ''), /[$€£]|\d/, 'Home shows no figures');
   }
   const refused = person('twenty-two.refused', { email: 'Twenty-Two.Refused@Test.Example' });
   const { landed } = await app.visitor().signIn(refused);
@@ -363,11 +364,12 @@ test('Home shows the name from Google and the household name once it exists, and
   await visitor.signIn(who);
   const unnamed = await visitor.open('/');
   assert.equal((unnamed.html.match(/<h1\b/g) ?? []).length, 1);
-  assert.ok(unnamed.text.includes(`Signed in as ${who.name}`));
-  assert.doesNotMatch(unnamed.text, /household/i, 'a household with no name shows no name');
+  assert.ok(unnamed.text.includes(who.name));
+  assert.doesNotMatch(unnamed.text, /Test Household/, 'a household with no name shows no name');
   await app.rows('update households set name = $2 where id = $1', [householdId, 'Test Household Home']);
   const named = await visitor.open('/');
   assert.ok(named.text.includes('Test Household Home'));
-  const links = [...named.html.matchAll(/<a\b[^>]*href="([^"]*)"/gi)].map((m) => m[1]);
-  assert.deepEqual(links.filter((href) => href !== '/'), [], 'no link to a page that does not exist');
+  const links = [...new Set([...named.html.matchAll(/<a\b[^>]*href="([^"]*)"/gi)].map((m) => m[1]))];
+  assert.ok(links.length > 1 && links.every((href) => href.startsWith('/')), 'every link stays inside Fledge');
+  for (const href of links) assert.equal((await visitor.open(href)).status, 200, `${href} leads to a page that exists`);
 });

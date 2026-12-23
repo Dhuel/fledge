@@ -771,10 +771,10 @@ index = '''<!DOCTYPE html>
 <body>
 <div class="d-wrap">
 <div class="d-top">
-<div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 22, 2026.</p></div>
+<div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 23, 2026.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="../00_Process/index.html">Process: where every feature stands</a><a href="repository.html">Repository: what is in it</a></div>
 </div>
-<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">The draft specification for <a href="screens/3-information-entry.html">Entering your information</a> waits for the owner, with five questions. <a href="https://github.com/Dhuel/fledge/blob/main/02_Specification/information-entry.md">Read the specification</a>. The first-visit <a href="screens/2-home-first-visit.html">Home</a> is being built to its approved specification. <a href="screens/1-sign-in.html">Sign-in</a> is built and in review. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked.</p></div>
+<div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">The draft specification for <a href="screens/3-information-entry.html">Entering your information</a> waits for the owner, with five questions. <a href="https://github.com/Dhuel/fledge/blob/main/02_Specification/information-entry.md">Read the specification</a>. The first-visit <a href="screens/2-home-first-visit.html">Home</a> and naming the household are built and in review. <a href="screens/1-sign-in.html">Sign-in</a> is built and in review. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
 <li><b>Name chosen: Fledge.</b> 16 names were considered and 10 were ruled out because finance companies already use them.</li>
 <li><b>Mark chosen: the egg in the nest.</b> It was picked over the suggested feather because it shows something set aside for later.</li>
@@ -815,6 +815,7 @@ index = '''<!DOCTYPE html>
 <li><b>First-visit Home specification approved.</b> Home and step 1 are built first, and a household name is at most 60 characters.</li>
 <li><b>Older design pages name where every button goes.</b> The waiting list of the twelfth standard is empty.</li>
 <li><b>Entering your information specification drafted.</b> It covers the forms behind steps 2 and 3 and what ends setup, with 67 requirements and 49 tests in words. It waits for the owner.</li>
+<li><b>Home and step 1 built and merged.</b> The first-visit Home and naming the household pass all 35 acceptance tests. The owner kept the working answers of the build.</li>
 </ol></div></details>
 %s
 </div>

@@ -32,6 +32,21 @@ export function visibleText(page) {
     .trim();
 }
 
+const plain = (text) => text.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+// The form on a page that holds the named field: where it sends, and every field it would send.
+export function formWith(html, fieldName) {
+  for (const [, attributes, inner] of html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/g)) {
+    const fields = [...inner.matchAll(/<input\b[^>]*>/g)]
+      .map(([tag]) => [tag.match(/\bname="([^"]*)"/)?.[1], tag.match(/\bvalue="([^"]*)"/)?.[1] ?? ''])
+      .filter(([name]) => name !== undefined)
+      .map(([name, value]) => [plain(name), plain(value)]);
+    if (!fields.some(([name]) => name === fieldName)) continue;
+    return { action: plain(attributes.match(/\baction="([^"]*)"/)?.[1] ?? ''), fields };
+  }
+  return null;
+}
+
 // One visitor: a browser's memory of its cookies, and nothing else.
 class Visitor {
   constructor(origin) { this.origin = origin; this.cookies = new Map(); }
@@ -81,6 +96,25 @@ class Visitor {
   // Sends a form, as pressing its button would.
   post(path, fields = {}) {
     return this.request(path, { method: 'POST', headers: { origin: this.origin, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields).toString() });
+  }
+
+  // Fills in the form on a page and presses its button, as a browser with page scripts off would.
+  // `typed` is what the person typed, by field name. `origin` is the site the request says it came from, or null for none.
+  // `extra` is a field the form does not have, as a person who edits the page could add.
+  async submit(page, typed, { origin = this.origin, extra = {} } = {}) {
+    const form = formWith(page.html, Object.keys(typed)[0]);
+    if (!form) throw new Error(`The page at ${page.path} has no form with that field.`);
+    const body = new FormData();
+    for (const [name, value] of form.fields) body.append(name, name in typed ? typed[name] : value);
+    for (const [name, value] of Object.entries(extra)) body.append(name, value);
+    const reply = await this.request(form.action || page.path, { method: 'POST', headers: origin === null ? {} : { origin }, body });
+    const next = reply.headers.get('location');
+    if (reply.status >= 300 && reply.status < 400 && next) {
+      const target = new URL(next, this.origin);
+      return { sent: reply.status, ...(await this.open(target.pathname + target.search)) };
+    }
+    const html = await reply.text();
+    return { sent: reply.status, status: reply.status, path: page.path, html, text: visibleText(html) };
   }
 
   // Presses the sign-in button and returns the address Google would be asked to open.

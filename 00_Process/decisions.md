@@ -123,3 +123,7 @@ Three questions were put together on December 22, 2026. The answer was: "yes mer
 ### The first-visit Home specification
 
 - **The specification for the first-visit Home is approved, with the first option for each of its three questions.** "Approve, a for all". Home and step 1 are built first, and a link to a page not built yet opens a short page that leads back to Home. A household name is at most 60 characters. Saving a changed name returns to Home.
+
+### The first-visit Home build
+
+- **The build of Home and step 1 is merged, and its working answers are kept.** "keep all 5, push". The owner chose after seeing a picture of each choice. Buttons and navigation lines are 44 pixels tall, and the drawings are corrected to match. On a phone the household name sits in the open menu. A refusal message takes the help line's place. Every save of a name is recorded, even an unchanged one. The four points that do not show on screen stay as built.

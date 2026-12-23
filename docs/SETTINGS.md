@@ -38,9 +38,9 @@ The app and the owner's commands use different database accounts.
 | Account | Used by | What it may do |
 |---|---|---|
 | The database owner | `npm run db:apply` and `npm run invitations` | Make the tables, and read and change the invitation list |
-| The app's account | The running app, through `DATABASE_URL` | Sign people in, and read only the household of the person signed in |
+| The app's account | The running app, through `DATABASE_URL` | Sign people in, read only the household of the person signed in, and ask the database to name it |
 
-The app's account belongs to the `fledge_app` role, which the first database script makes. It cannot read the invitation list or switch the household rules off.
+The app's account belongs to the `fledge_app` role, which the first database script makes. It cannot read the invitation list, change a household row directly, or switch the household rules off.
 
 The owner's commands also read `DATABASE_URL`. Set it to the owner's connection in the terminal that runs them, for that run only.
 

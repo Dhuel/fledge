@@ -281,9 +281,9 @@ Each has options and a suggestion. The page is written to the suggested answer, 
 | Q45 | Are these limits right? A name of at most 60 characters. An amount from 0 to under 1 billion. A saving's date of today or earlier. A target above 0, with a date after today. | a. Yes, as listed. b. Name the limit to change. | a. They match the household name, and each can be loosened later without reshaping a table |
 | Q46 | May an amount be typed with commas, as on a statement? | a. Yes. "1,250.50" is accepted and stored as 1250.50. b. No. Digits and a point only. | a. People copy the figure from a statement, and the drawn message still fits |
 
-Five requirements follow working answers from the first-visit Home build, which the owner has not reviewed yet. If an answer changes there, the requirement here changes with it.
+Five requirements follow answers from the first-visit Home build. The owner kept each of them on December 23, 2026.
 
-| Requirement | Working answer it follows |
+| Requirement | Answer it follows |
 |---|---|
 | R63 | Every button and link is 44 pixels tall, where the drawing gives 32 and 40 |
 | R61 | On a phone, the household name sits in the open menu |

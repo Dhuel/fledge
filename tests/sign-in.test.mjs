@@ -254,7 +254,7 @@ test('the versioned script applies once, and a second run changes nothing', asyn
   const client = await ready().owner.connect();
   try { assert.deepEqual(await applyVersions(client), []); } finally { client.release(); }
   const tables = (await rows("select table_name from information_schema.tables where table_schema = 'public' order by 1")).map((r) => r.table_name);
-  assert.deepEqual(tables, ['household_members', 'households', 'invitations', 'linked_accounts', 'people', 'refused_sign_ins', 'schema_versions', 'sessions', 'verifications']);
+  assert.deepEqual(tables, ['change_log', 'household_members', 'households', 'invitations', 'linked_accounts', 'people', 'refused_sign_ins', 'schema_versions', 'sessions', 'verifications']);
 });
 
 // Every file git tracks, and every new file it would track.

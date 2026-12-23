@@ -241,6 +241,7 @@ This feature adds no setting. It uses the six the sign-in specification lists.
 
 1. Written on December 22, 2026, from the simpler Home the owner approved that day. It has 48 requirements and 35 tests.
 2. The owner approved it the same day and answered its three questions.
+3. Built on December 22, 2026. The build met eight points this page left open, listed in part 6 of [its build record](../03_Build/home-first-visit.md). The owner kept each working answer on December 23, 2026.
 
 Options considered, with the one chosen:
 

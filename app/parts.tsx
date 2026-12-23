@@ -50,10 +50,11 @@ export function Lock() {
 }
 
 // R15: ends the session and returns to the sign-in screen. A form, so it works before any script has loaded.
-export function SignOut({ label }: Readonly<{ label: string }>) {
+// On the sign-in screens it is drawn as a link. In the top bar and the phone menu it is drawn as a button.
+export function SignOut({ label, className = 'link' }: Readonly<{ label: string; className?: string }>) {
   return (
     <form action="/sign-out" method="post">
-      <button type="submit" className="link">
+      <button type="submit" className={className}>
         {label}
       </button>
     </form>
