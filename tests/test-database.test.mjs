@@ -65,7 +65,7 @@ test('a database that starts the first time is not tried twice', async () => {
 
 // Stopping. A worker the database program leaves behind keeps the program's output open.
 // The test process then cannot end, and the whole check waits with every test already passed.
-test('stopping lets go of the database program, so a worker left behind cannot keep the tests from ending', { todo: true }, () => {
+test('stopping lets go of the database program, so a worker left behind cannot keep the tests from ending', () => {
   const calls = [];
   const stream = (name) => ({ destroy: () => calls.push(name) });
   const program = { stdin: stream('in'), stdout: stream('out'), stderr: stream('err'), unref: () => calls.push('unref') };
@@ -74,7 +74,7 @@ test('stopping lets go of the database program, so a worker left behind cannot k
   assert.doesNotThrow(() => helper.letGo(undefined), 'a database that never started has nothing to let go of');
 });
 
-test('a stop that never answers is given up on after its limit', { todo: true }, async () => {
+test('a stop that never answers is given up on after its limit', async () => {
   const began = Date.now();
   await helper.stopWithLimit({ stop: never }, 150);
   assert.ok(Date.now() - began < 5000);

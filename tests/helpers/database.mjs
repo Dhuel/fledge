@@ -69,18 +69,41 @@ export async function startWithLimit(make, { limitMs = START_LIMIT_MS, tries = 2
   );
 }
 
+// Ends the workers a database program left behind. On Windows a worker can outlive the program.
+// It is found by the program that started it, and it is allowed to be gone already.
+function endWorkers(program) {
+  if (!program?.pid || process.platform !== 'win32') return;
+  const find = `Get-CimInstance Win32_Process -Filter "ParentProcessId=${program.pid} AND Name='postgres.exe'" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`;
+  try { execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', find], { stdio: 'ignore', timeout: 15_000 }); } catch { /* nothing left to stop */ }
+}
+
+// Lets go of a database program's input and output.
+// A worker left behind keeps that output open, and a test process cannot end while it holds it.
+// This was the cause of a check that waited forever with every test already passed.
+export function letGo(program) {
+  if (!program) return;
+  for (const stream of [program.stdin, program.stdout, program.stderr]) {
+    try { stream?.destroy(); } catch { /* already closed */ }
+  }
+  try { program.unref?.(); } catch { /* already ended */ }
+}
+
+// Asks the database to stop, and gives up waiting after a limit.
+// The library waits for the program to end, which never comes if it had already ended.
+export function stopWithLimit(server, limitMs = 15_000) {
+  return new Promise((done) => {
+    const timer = setTimeout(done, limitMs);
+    Promise.resolve().then(() => server.stop()).catch(() => {}).then(() => { clearTimeout(timer); done(); });
+  });
+}
+
 // Ends a database program that did not start, and the workers it left behind, then removes its folder.
 // Every step is allowed to fail: this runs only on the way to reporting an error.
 async function clearAway(server, dir) {
   const program = server.process;
-  if (program?.pid) {
-    if (process.platform === 'win32') {
-      // Workers outlive the program on Windows, so they are found by the program that started them.
-      const find = `Get-CimInstance Win32_Process -Filter "ParentProcessId=${program.pid} AND Name='postgres.exe'" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`;
-      try { execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command', find], { stdio: 'ignore', timeout: 15_000 }); } catch { /* nothing left to stop */ }
-    }
-    try { program.kill(); } catch { /* already ended */ }
-  }
+  endWorkers(program);
+  try { program?.kill(); } catch { /* already ended */ }
+  letGo(program);
   try { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch { /* the folder is temporary, and the system clears it */ }
 }
 
@@ -106,7 +129,10 @@ export async function startDatabase() {
   const stop = async () => {
     if (app) await app.end().catch(() => {});
     if (owner) await owner.end().catch(() => {});
-    await server.stop().catch(() => {});
+    const program = server.process;
+    await stopWithLimit(server);
+    endWorkers(program);
+    letGo(program);
     rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
   };
   try {
