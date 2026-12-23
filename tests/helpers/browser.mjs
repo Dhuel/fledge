@@ -40,11 +40,17 @@ export async function openBrowser() {
   if (!path) throw new Error('No Chrome, Chromium or Edge was found. Install one, or set CHROME_PATH.');
   const dir = mkdtempSync(join(tmpdir(), 'fledge-test-browser-'));
   const { program, address } = startProgram(path, dir);
+  // The browser is asked to close, which lets its own helper programs end and let go of the folder.
+  // It is ended outright only if it has not gone in five seconds. Then its temporary folder is removed.
+  let ask = null;
+  const ended = new Promise((done) => program.once('exit', done));
   const close = async () => {
+    if (ask) await Promise.race([ask('Browser.close').catch(() => {}), pause(2000)]);
+    await Promise.race([ended, pause(5000)]);
     try { program.kill(); } catch { /* already ended */ }
     try { program.stderr.destroy(); } catch { /* already closed */ }
     await pause(300);
-    try { rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* the folder is temporary, and the system clears it */ }
+    try { rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }); } catch { /* the folder is temporary, and the system clears it */ }
   };
   let socket = null;
   try {
@@ -73,6 +79,7 @@ export async function openBrowser() {
     waiting.set(last, { done, fail });
     socket.send(JSON.stringify({ id: last, method, params, ...(sessionId ? { sessionId } : {}) }));
   });
+  ask = send;
   // Resolves the next time the browser reports the named event for one tab.
   const once = (method, sessionId, limit = 20000) => new Promise((done, fail) => {
     const timer = setTimeout(() => { watchers.delete(watcher); fail(new Error(`The browser did not report ${method} in ${limit / 1000} seconds.`)); }, limit);
@@ -163,5 +170,5 @@ export async function openBrowser() {
     return tab;
   }
 
-  return { page, close: async () => { try { socket.close(); } catch { /* already closed */ } await close(); } };
+  return { page, close: async () => { await close(); try { socket.close(); } catch { /* already closed */ } } };
 }
