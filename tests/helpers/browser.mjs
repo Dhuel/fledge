@@ -104,7 +104,10 @@ export async function openBrowser() {
       // The screen's size, in pixels. The scroll bars are hidden, so the page is as wide as the screen.
       size: (width, height = 900) => call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }),
       // Signs the tab in as a visitor of the test, by handing it that visitor's cookies.
+      // The tab leaves the page it was on first. A late reply for that page would otherwise hand the tab
+      // the earlier visitor's cookie again, after the new one was set.
       async signInAs(visitor) {
+        await tab.open('about:blank');
         await call('Network.clearBrowserCookies');
         for (const [name, value] of visitor.cookies) await call('Network.setCookie', { name, value, url: visitor.origin, httpOnly: true });
       },
