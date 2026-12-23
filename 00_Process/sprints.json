@@ -88,7 +88,8 @@
         },
         {
           "title": "First-visit Home: specification written and approved",
-          "feature": "home-first-visit"
+          "feature": "home-first-visit",
+          "done": "2026-12-22"
         },
         {
           "title": "Move the script that builds the design pages into the repository",

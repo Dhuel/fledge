@@ -350,6 +350,10 @@
           "data-model-written": {
             "done": "2026-12-22",
             "note": "Written in 02_Specification/home-first-visit.md"
+          },
+          "owner-approved": {
+            "done": "2026-12-22",
+            "note": "Approved by the owner, with the recommended answers to Q39, Q40 and Q41"
           }
         }
       },

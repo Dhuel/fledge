@@ -78,7 +78,7 @@ Home with everything entered was added on December 22, 2026, at the owner's requ
 
 Sign-in was built on December 22, 2026, ahead of the plan, which reached only its specification in this sprint. It was built tests first, reviewed by a second agent and merged. It is not live: the hosted copy, the database tables, the Google credentials and the privacy notice are still to come, each on the owner's word.
 
-The specification for the first-visit Home was added on December 22, 2026, also ahead of the plan. The owner had approved its simpler design that day. It is written and waits for the owner's approval.
+The specification for the first-visit Home was added on December 22, 2026, also ahead of the plan. The owner had approved its simpler design that day. The owner approved it the same day.
 
 Both were approved by the owner on December 21, 2026. Still to design, and proposed for the plan of sprint 002: the Savings, Goals and Settings pages, which also hold removing a saving or a goal and exporting or deleting a household's records.
 

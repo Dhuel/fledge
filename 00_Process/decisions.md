@@ -119,3 +119,7 @@ Three questions were put together on December 22, 2026. The answer was: "yes mer
 ### Keeping the repository organized
 
 - **The repository stays tight and organized, and a repository page is linked with the design pages.** "good, keep the repo nice tight and organized but those pages need to be linked so i can through them, design and repo.html". The page shows what is in the repository and where each feature stands. It is built from the repository and the stage records, and it links to the design hub and the process page.
+
+### The first-visit Home specification
+
+- **The specification for the first-visit Home is approved, with the first option for each of its three questions.** "Approve, a for all". Home and step 1 are built first, and a link to a page not built yet opens a short page that leads back to Home. A household name is at most 60 characters. Saving a changed name returns to Home.

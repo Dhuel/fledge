@@ -117,7 +117,7 @@ Additions to the data model in part 6:
 ## 5. What is not built
 
 - **Naming the household.** The welcome screen's "Name your household" button leads to Home for now. The step waits for its own specification.
-- **Home on a first visit.** Its specification is written and waits for the owner's approval. The page shows its title, the name Google gave, the household's name once it has one, and "Sign out". It shows no setup steps, no savings, no goals and no figures.
+- **Home on a first visit.** Its specification was approved on December 22, 2026, and it is not built yet. The page shows its title, the name Google gave, the household's name once it has one, and "Sign out". It shows no setup steps, no savings, no goals and no figures.
 - **The privacy notice.** It is outside the sign-in specification, and it is a step of the release.
 - **A screen for the invitation list.** The first version uses the owner's commands.
 

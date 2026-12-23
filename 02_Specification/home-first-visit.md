@@ -4,10 +4,10 @@
 |---|---|
 | Feature | Home on a first visit, with naming the household |
 | Design record | [2. Home on a first visit](../01_Design/screens/2-home-first-visit.html), approved December 22, 2026 |
-| State | Written December 22, 2026. Waiting for the owner to read it and answer three questions |
+| State | Approved by the owner on December 22, 2026 |
 | Sprint | 001, Data and sign-in |
 
-This page says what the first-visit Home and the form behind its first step do. It also says how they are tested, who may do what, and what is stored. Nothing is built until the owner approves it.
+This page says what the first-visit Home and the form behind its first step do. It also says how they are tested, who may do what, and what is stored. The owner approved it on December 22, 2026, so the Build stage may begin.
 
 ## 1. What was already decided
 
@@ -24,6 +24,9 @@ This page says what the first-visit Home and the form behind its first step do. 
 | The first person in a household names it. A person who joins later is not asked to. | Home on a first visit design record |
 | Every member of a household can change it, and each change is recorded. | Sprint 001 plan |
 | Every household uses United States dollars for now. No currency choice is shown. | Database design record |
+| Home and step 1 are built first. A link to a page not built yet opens a short page that leads back to Home. Nothing is released until the forms exist. | Decisions ledger, December 22, 2026 |
+| A household name is at most 60 characters. | Decisions ledger, December 22, 2026 |
+| Saving a changed name returns to Home, and its button reads "Save". | Decisions ledger, December 22, 2026 |
 | Nothing shown is invented, and there is no sample household. | Decisions ledger, December 21, 2026 |
 
 ## 2. What this page covers
@@ -33,7 +36,7 @@ It covers two screens:
 - Home, in the three states a person sees before setup ends.
 - The form behind step 1, "Name your household".
 
-It does not cover the forms behind steps 2 and 3. They are drawn on [Entering your information](../01_Design/screens/3-information-entry.html) and get their own specification. Question Q39 in part 9 asks how the build handles their buttons until then.
+It does not cover the forms behind steps 2 and 3. They are drawn on [Entering your information](../01_Design/screens/3-information-entry.html) and get their own specification. R48 says what their buttons do until then.
 
 ## 3. Requirements
 
@@ -224,23 +227,7 @@ This feature adds no setting. It uses the six the sign-in specification lists.
 - A drawing at tablet width. It is part of the Mockups item.
 - Exporting and deleting a household's records.
 
-## 9. Questions for the owner
-
-| No. | Question | Options | Recommended |
-|---|---|---|---|
-| Q39 | Three links on this screen lead to pages that are not specified yet: step 2, step 3 and Settings. What does the build do with them? | a. Build Home and step 1 now. Until each page is built, its link opens a short page that says so and leads back to Home. Nothing is released until the forms exist. b. Wait, and build Home with all three forms together. | a |
-| Q40 | How long may a household name be? | a. 60 characters. b. 100 characters. | a |
-| Q41 | After a member changes a saved name through "Change", where does "Save and continue" lead? | a. Back to Home, with the button reading "Save". b. To step 2, as on a first naming. | a |
-
-Why each is asked:
-
-- Q39. No screen may be a dead end. Option a keeps that rule with a way back, and lets the work be checked in smaller parts.
-- Q40. The design record sets no limit. A limit keeps a long name from breaking the top bar at 390 pixels.
-- Q41. The drawing shows the first naming only. The entry screens record says a form reads "Save" outside setup, and Home fits a change better than step 2.
-
-R34, R47 and R48 are written for the recommended answers. They change if the owner chooses otherwise.
-
-## 10. Steps to finish Specification
+## 9. Steps to finish Specification
 
 | Step | State |
 |---|---|
@@ -248,8 +235,17 @@ R34, R47 and R48 are written for the recommended answers. They change if the own
 | Acceptance tests described in words | Done December 22, 2026, in part 4 |
 | Access rules written | Done December 22, 2026, in part 5 |
 | Data model written | Done December 22, 2026, in part 6 |
-| Owner approves the specification | Open |
+| Owner approves the specification | Done December 22, 2026 |
 
-## 11. How it got here
+## 10. How it got here
 
 1. Written on December 22, 2026, from the simpler Home the owner approved that day. It has 48 requirements and 35 tests.
+2. The owner approved it the same day and answered its three questions.
+
+Options considered, with the one chosen:
+
+| No. | Question | Options | Chosen |
+|---|---|---|---|
+| Q39 | Step 2, step 3 and Settings lead to pages that are not specified yet. What does the build do with them? | a. Build Home and step 1 now. Until each page is built, its link opens a short page that says so and leads back to Home. Nothing is released until the forms exist. b. Wait, and build Home with all three forms together. | a |
+| Q40 | How long may a household name be? | a. 60 characters. b. 100 characters. | a |
+| Q41 | After a member changes a saved name through "Change", where does saving lead? | a. Back to Home, with the button reading "Save". b. To step 2, as on a first naming. | a |
