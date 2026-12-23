@@ -2,7 +2,7 @@
 # It reuses the app frame, the placeholders and the measured sizes of screens 3 and 4.
 import logo_usage as logo
 import screen_entry as entry
-from screen_entry import ph, fig, shell, ways_out, FIELD_H, TEXT, WHITE, MUTED, PURPLE, GREEN, PAGE, FIELD_EDGE, LINE, BLUE
+from screen_entry import ph, fig, shell, OPENS, ways_out, FIELD_H, TEXT, WHITE, MUTED, PURPLE, GREEN, PAGE, FIELD_EDGE, LINE, BLUE
 
 PAGE_NO = '5'
 AMBER = '#b45309'                               # the lock on the refused screen already uses it
@@ -104,7 +104,7 @@ def mockups():
         'Every figure is a dashed box. Nothing is invented, so every progress bar is drawn empty.',
     ])
     return (points + '<div class="e-frames">'
-            + fig(home(), 'Home with everything entered, on a wide screen. Three savings, one of them counting toward no goal. Four goals, one in each state.')
+            + fig(home(), 'Home with everything entered, on a wide screen. Three savings, one of them counting toward no goal. Four goals, one in each state.' + OPENS)
             + fig(home(phone=True), 'The same on a phone, 390 pixels wide. The tiles sit two to a row, and each row\'s buttons move under its text.')
             + fig(home(opened='total'), 'With the "?" beside Total saved open. The note sits under its figure and closes with its own button, the Escape key, or a tap outside it.')
             + '</div>')

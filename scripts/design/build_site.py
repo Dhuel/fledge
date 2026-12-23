@@ -225,10 +225,26 @@ css_new, home_new = mock('HomeNew', [
     ('>Total saved</h2>', '>Total saved ' + pt % 4 + '</h2>'),
     ('name from Google</span></span>', 'name from Google</span>' + pt % 5 + '</span>'),
 ])
+# Standard 12: each drawing has a caption that names the screens its buttons open.
+SAYS = {
+    'SignIn': 'The sign-in screen. Sign in with Google opens the welcome screen on a first visit, Home on a later visit, or the screen for an account that is not invited.',
+    'Welcome': 'The welcome screen on a first visit. Name your household opens setup step 1, drawn on <a href="2-home-first-visit.html#mockups">Home on a first visit</a>.',
+    'Invite': 'For a person joining a household that has a name. Continue opens Home.',
+    'Refused': 'For an account that is not invited. Use another account opens Google sign-in, which is a page of Google.',
+    'Unverified': 'For an address Google has not confirmed. Sign out opens the sign-in screen.',
+}
+
+
+def said(stem, html):
+    return '<figure class="d-fig">%s<figcaption>%s</figcaption></figure>' % (html, SAYS[stem])
+
+
 css_si, si = mock('SignIn')
-small = [mock(s) for s in ('Welcome', 'Invite', 'Refused', 'Unverified')]
+si = said('SignIn', si)
+SMALL = ('Welcome', 'Invite', 'Refused', 'Unverified')
+small = [mock(s) for s in SMALL]
 css_small = '\n'.join(c for c, _ in small)
-small_html = '<div class="d-strip">' + ''.join(h for _, h in small) + '</div>'
+small_html = '<div class="d-strip">' + ''.join(said(s, h) for s, (_, h) in zip(SMALL, small)) + '</div>'
 
 
 import json
@@ -554,7 +570,7 @@ PAGES = [
                    ('What the first run found', 'The process page scrolled sideways on a phone. It was fixed the same day.'),
                    ('Ways out', 'Every drawn screen lists at least one action and where it leads. This is the check for standard 11.'),
                    ('Where buttons go', 'Every screen a button opens is drawn on the same page or named in a caption on it. This is the check for standard 12.'),
-                   ('What its first run found', 'Four records drawn before the standard do not name every screen their buttons open: sign-in, entering your information, Home once set up and the parked Home. They are listed for redrawing, and the check fails if a new page joins them.'),
+                   ('What its first run found', 'Four records drawn before the standard do not name every screen their buttons open: sign-in, entering your information, Home once set up and the parked Home. Each was given captions that name those screens on December 22, 2026, and the list is now empty. The check fails if a page joins it.'),
                ]), '12 standards', True, 'standards')
          + blk('How it got here', h_proc, '11 versions, oldest first', False)),
 ]

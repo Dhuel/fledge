@@ -60,6 +60,9 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 .d-frame a{pointer-events:none}
 .d-strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
 .d-strip .d-frame{flex:none}
+.d-fig{margin:0 0 12px;display:flex;flex-direction:column;gap:6px}
+.d-strip .d-fig{flex:none;margin:0}
+.d-fig figcaption{font-size:13px;line-height:20px;color:#667085;max-width:60ch}
 .d-pt{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#b45309;color:#fff;font-size:11px;line-height:1;font-weight:600;letter-spacing:0;vertical-align:middle;margin-left:4px;flex:none}
 .d-points{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .d-points li{display:flex;gap:8px;align-items:flex-start}

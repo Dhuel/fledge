@@ -291,6 +291,12 @@ STEP3 = [
 ]
 
 
+# Standard 12: the screens Home's buttons open, named for a page that does not draw them.
+OPENS = (' Its buttons open the saving form, the balance form for that saving and the goal form.'
+         ' Edit opens the saving form with its saved values, or the goal form with its saved values.'
+         ' Each is drawn on <a href="3-information-entry.html#mockups">entering your information</a>. Sign out opens the sign-in screen.')
+
+
 def fig(inner, caption):
     return '<figure class="e-fig">%s<figcaption>%s</figcaption></figure>' % (inner, caption)
 
@@ -309,7 +315,7 @@ def mockups():
     s2 = [('Save and continue', 'step 3'), ('Cancel', 'Home, where step 1 is ticked')]
     s3 = [('Save and finish', 'Home once set up'), ('Skip for now', 'Home once set up, with no goal yet'), ('Cancel', 'Home, where two steps are ticked')]
     setup = ('<h3 class="e-h">During setup</h3><div class="e-frames">'
-             + fig(frame(step(1), 'Name your household', STEP1, 'Save and continue', s1), 'Step 1. One field. Saving opens step 2.')
+             + fig(frame(step(1), 'Name your household', STEP1, 'Save and continue', s1), 'Step 1. One field. Saving opens step 2. On every screen, Sign out opens the sign-in screen, drawn on <a href="1-sign-in.html">sign-in</a>.')
              + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2), 'Step 2. A saving is a balance and the date it was true. Saving opens step 3.')
              + fig(frame(step(3), 'Set your first goal', STEP3, 'Save and finish', s3, extra='Skip for now'), 'Step 3. A goal can be saved now or skipped. Both open Home once set up.')
              + fig(home_setup('3'), 'Where Save and finish leads: Home once set up. Its full record is <a href="4-home-set-up.html">the next screen</a>.')
@@ -317,11 +323,11 @@ def mockups():
              + '</div>')
     after = ('<h3 class="e-h">After setup, from Home</h3>'
              '<p style="margin:0">The same forms, reached from Home. Each button says what it does, and each returns to Home.</p><div class="e-frames">'
-             + fig(add_saving_frame(), 'Add a saving. It has one more field than step 2: the goal the saving counts toward.')
-             + fig(update_frame(), 'Update balance. Two fields. The earlier amount is kept.')
-             + fig(edit_saving_frame(), 'Edit saving. This is where a saving is moved to another goal, or to none.')
-             + fig(goal_frame(), 'Add a goal. The savings that count toward it are picked here.')
-             + fig(goal_frame(edit=True), 'Edit goal. The same form with its saved values. Savings can be added to the goal or taken off it.')
+             + fig(add_saving_frame(), 'The saving form, opened by Add a saving. It has one more field than step 2: the goal the saving counts toward.')
+             + fig(update_frame(), 'The balance form for that saving, opened by Update balance. Two fields. The earlier amount is kept.')
+             + fig(edit_saving_frame(), 'The saving form with its saved values, opened by Edit saving. This is where a saving is moved to another goal, or to none.')
+             + fig(goal_frame(), 'The goal form, opened by Add a goal. The savings that count toward it are picked here.')
+             + fig(goal_frame(edit=True), 'The goal form with its saved values, opened by Edit goal. Savings can be added to the goal or taken off it.')
              + '</div>')
     states = ('<h3 class="e-h">An error, and a phone</h3><div class="e-frames">'
               + fig(frame(step(2), 'Add your first saving', STEP2_ERR, 'Save and continue', s2), 'Step 2 with a field left empty. The message says what to do, and the person stays on the screen.')
@@ -466,7 +472,7 @@ def home_mockups():
         'Every button leads to a screen that is drawn. None leads to a page that is not designed.',
     ])
     return (points + '<div class="e-frames">'
-            + fig(home_setup('4'), 'Home once set up, straight after setup, on a wide screen.')
+            + fig(home_setup('4'), 'Home once set up, straight after setup, on a wide screen.' + OPENS)
             + fig(home_setup('4', phone=True), 'The same on a phone, 390 pixels wide. The tiles sit two to a row.')
             + fig(home_setup('4', goal=False), 'When the goal was skipped. The Goals part says what a goal is and offers Add a goal.')
             + fig(home_setup('4', note=False), 'On a later visit, after the line is dismissed.')
