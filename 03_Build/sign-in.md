@@ -28,7 +28,7 @@ Sign-in is not live. No hosted database, no Google credentials and no hosted cop
 | Sign out | `app/sign-out/route.ts` | Ends the session at once |
 | Daily job | `lib/jobs.ts`, `app/api/jobs/remove-old-refusals/route.ts`, `vercel.json` | Removes refusal records older than 30 days, for a request that carries its secret |
 | Screens | `app/sign-in`, `app/welcome`, `app/not-invited` | The five drawings on the sign-in design record |
-| Home | `app/page.tsx` | A landing page. See part 5 |
+| Home | `app/page.tsx` | A landing page, since replaced by the first-visit Home. See part 5 |
 | Owner's commands | `scripts/invitations.mjs` | Adds an address, removes an address, and shows the list |
 
 ## 2. Which test covers which requirement
@@ -116,8 +116,7 @@ Additions to the data model in part 6:
 
 ## 5. What is not built
 
-- **Naming the household.** The welcome screen's "Name your household" button leads to Home for now. The step waits for its own specification.
-- **Home on a first visit.** Its specification was approved on December 22, 2026, and it is not built yet. The page shows its title, the name Google gave, the household's name once it has one, and "Sign out". It shows no setup steps, no savings, no goals and no figures.
+- **Naming the household and Home on a first visit.** They were built later the same day, as their own feature. See [its build record](home-first-visit.md). The welcome screen's "Name your household" button now opens the step 1 form.
 - **The privacy notice.** It is outside the sign-in specification, and it is a step of the release.
 - **A screen for the invitation list.** The first version uses the owner's commands.
 

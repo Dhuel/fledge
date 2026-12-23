@@ -9,3 +9,4 @@ The code itself is not kept in this folder. The app is in [`app`](../app/) and [
 | Feature | Build record | State |
 |---|---|---|
 | Sign-in screens | [sign-in.md](sign-in.md) | Built December 22, 2026. Waiting for review |
+| Home on a first visit | [home-first-visit.md](home-first-visit.md) | Built December 22, 2026. Waiting for review |

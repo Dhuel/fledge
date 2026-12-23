@@ -302,7 +302,7 @@
     {
       "id": "home-first-visit",
       "title": "Home on a first visit",
-      "stage": "03_Build",
+      "stage": "04_Review",
       "steps": {
         "01_Design": {
           "mockup-agreed": {
@@ -354,6 +354,20 @@
           "owner-approved": {
             "done": "2026-12-22",
             "note": "Approved by the owner, with the recommended answers to Q39, Q40 and Q41"
+          }
+        },
+        "03_Build": {
+          "tests-written-first": {
+            "done": "2026-12-22",
+            "note": "35 acceptance tests committed first, marked as not done, in commit 342c400"
+          },
+          "tests-pass": {
+            "done": "2026-12-22",
+            "note": "All 35 acceptance tests pass, with a stand-in for Google, a throwaway database and a real browser"
+          },
+          "checks-pass": {
+            "done": "2026-12-22",
+            "note": "npm run check passes: 139 tests and 66 app tests"
           }
         }
       },

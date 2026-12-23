@@ -10,7 +10,7 @@ It holds no financial records, by design. Fledge never shows invented figures: y
 
 ## Status
 
-Most of Fledge is in the design stage. Sign-in is built and tested against a stand-in for Google, and it waits for review. No hosted copy is open yet. The table shows each part of the first version, the stage it is in, and how many of that stage's steps are complete.
+Most of Fledge is in the design stage. Sign-in is built and tested against a stand-in for Google, and it waits for review. So do the first-visit Home and naming the household. No hosted copy is open yet. The table shows each part of the first version, the stage it is in, and how many of that stage's steps are complete.
 
 <!-- status:start -->
 | Area | Stage | Progress |
@@ -21,7 +21,7 @@ Most of Fledge is in the design stage. Sign-in is built and tested against a sta
 | Database | Design | All 7 steps complete |
 | Services | Design | All 7 steps complete |
 | Sign-in screens | Review | 1 of 3 steps complete |
-| Home on a first visit | Build | 0 of 3 steps complete |
+| Home on a first visit | Review | 0 of 3 steps complete |
 | Entering your information | Design | All 7 steps complete |
 | Home once set up | Design | All 7 steps complete |
 | Home with everything entered | Design | 3 of 7 steps complete |
