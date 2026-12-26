@@ -47,6 +47,6 @@
     "embedded-postgres": "18.7.0-beta.19",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
