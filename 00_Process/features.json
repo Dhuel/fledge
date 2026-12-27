@@ -260,6 +260,10 @@
           "second-review-done": {
             "done": "2026-12-22",
             "note": "Reviewed by the overseer agent, which did not write it: every check run, the sign-in code read, four sign-ins tried"
+          },
+          "matches-mockup": {
+            "done": "2026-12-26",
+            "note": "All five built screens opened beside their drawings at 1440 and 390 pixels. Each matches"
           }
         }
       },
