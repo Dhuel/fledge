@@ -576,6 +576,10 @@
           "data-model-written": {
             "done": "2026-12-26",
             "note": "In the draft specification, 02_Specification/home-set-up.md"
+          },
+          "owner-approved": {
+            "done": "2026-12-26",
+            "note": "Approved by the owner, by button"
           }
         }
       },

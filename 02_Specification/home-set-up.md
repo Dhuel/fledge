@@ -4,10 +4,10 @@
 |---|---|
 | Feature | Home once set up, with the five forms used after setup |
 | Design record | [4. Home once set up](../01_Design/screens/4-home-set-up.html), approved December 21, 2026 |
-| State | Draft, written December 26, 2026. The owner answered its six questions the same day. Waiting for the owner's approval |
+| State | Approved by the owner on December 26, 2026 |
 | Sprint | 001, Data and sign-in |
 
-This page says what Home shows once setup has ended, and what the five forms reached from it do. It also says how they are tested, who may do what, and what is stored. Nothing is built from it until the owner approves it.
+This page says what Home shows once setup has ended, and what the five forms reached from it do. It also says how they are tested, who may do what, and what is stored. The owner approved it on December 26, 2026, so the build may start from it.
 
 ## 1. What was already decided
 
@@ -390,7 +390,7 @@ This feature adds no setting. It uses the six the sign-in specification lists.
 | Acceptance tests described in words | Done December 26, 2026, in part 4 |
 | Access rules written | Done December 26, 2026, in part 5 |
 | Data model written | Done December 26, 2026, in part 6 |
-| Owner approves the specification | Waiting for the owner. The six questions are answered |
+| Owner approves the specification | Done December 26, 2026 |
 
 ## 10. Questions for the owner
 
@@ -422,3 +422,4 @@ Six requirements follow answers from the first-visit Home build and from the ent
 2. The owner approved the entry specification on December 26, 2026. Its answer to Q43 means no page stands in for this screen. The step 2 and step 3 forms are built together with it.
 3. Written on December 26, 2026, from the two design records. It has 106 requirements, 69 tests and six questions for the owner.
 4. The owner answered Q47 to Q52 on December 26, 2026, by button, one at a time. Each answer was the suggested one, so no requirement changed.
+5. The owner approved it on December 26, 2026.
