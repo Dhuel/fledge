@@ -147,6 +147,13 @@ def pick(inner, off=''):
     return '<div class="pick%s"><span class="box"></span>%s%s</div>' % (' off' if off else '', inner, '<span class="why">%s</span>' % off if off else '')
 
 
+def form_body(crumb, title, fields, primary, extra=''):
+    """The inside of a form screen: its trail, its heading, and the card with its fields and buttons."""
+    more = '<span class="btn">%s</span>' % extra if extra else ''
+    return ('<p class="crumb">%s</p><h3 class="t">%s</h3><div class="card">%s'
+            '<div class="acts"><span class="btn pri">%s</span>%s<span class="btn">Cancel</span></div></div>' % (crumb, title, ''.join(fields), primary, more))
+
+
 def frame(crumb, title, fields, primary, leads, page='3', phone=False, menu_open=False, extra=''):
     """A form screen. `leads` says where each button goes; `extra` is a third button, drawn between the other two."""
     navs = '<span class="nav on">Home</span><span class="nav">Savings</span><span class="nav">Goals</span><span class="nav">Settings</span>'
@@ -155,9 +162,7 @@ def frame(crumb, title, fields, primary, leads, page='3', phone=False, menu_open
     panel = ('<div class="panel">%s<div class="who">%s<span class="btn" style="min-height:%dpx;padding:4px 12px">Sign out</span></div></div>'
              % (navs, ph('name from Google'), FIELD_H)) if menu_open else ''
     bar = '<div class="bar">%s<span class="btn" style="padding:4px 12px">Sign out</span></div>' % ph('name from Google')
-    more = '<span class="btn">%s</span>' % extra if extra else ''
-    body = ('<div class="body"><p class="crumb">%s</p><h3 class="t">%s</h3><div class="card">%s'
-            '<div class="acts"><span class="btn pri">%s</span>%s<span class="btn">Cancel</span></div></div></div>' % (crumb, title, ''.join(fields), primary, more))
+    body = '<div class="body">%s</div>' % form_body(crumb, title, fields, primary, extra)
     return ('<div class="d-frame"%s inert><div class="mk-entry%s">%s%s%s<div class="main">%s%s</div></div></div>'
             % (attrs(page, title, leads + [OUT_NAV, OUT_SIGN]), ' phone' if phone else '', top, panel, side, bar, body))
 

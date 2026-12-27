@@ -1,9 +1,1 @@
-{
-  "name-household": {
-    "Start": { "call": "mockup", "note": "The drawing shows the navigation before it was grouped. It is redrawn to match Home." },
-    "Money": { "call": "mockup", "note": "The drawing shows the navigation before it was grouped. It is redrawn to match Home." },
-    "Savings Set up": { "call": "mockup", "note": "The drawing has no Set up tag on Savings. It is redrawn to match Home." },
-    "Goals Set up": { "call": "mockup", "note": "The drawing has no Set up tag on Goals. It is redrawn to match Home." },
-    "Support": { "call": "mockup", "note": "The drawing shows the navigation before it was grouped. It is redrawn to match Home." }
-  }
-}
+{}

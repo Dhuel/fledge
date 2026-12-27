@@ -1009,7 +1009,7 @@
         {
           "id": "name-household",
           "name": "Name your household",
-          "drawingHash": "e05f6431fc47e053",
+          "drawingHash": "148b60117f9f21fc",
           "pictures": {
             "390": "name-household.390.png",
             "1440": "name-household.1440.png",
@@ -1045,18 +1045,33 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
               "status": "same"
             },
             {
               "kind": "Text",
-              "text": "Savings",
+              "text": "Money",
               "status": "same"
             },
             {
               "kind": "Text",
-              "text": "Goals",
+              "text": "Savings Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
@@ -1104,31 +1119,6 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Savings Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Goals Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
             }
           ]
         }

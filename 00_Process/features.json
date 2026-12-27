@@ -382,6 +382,10 @@
           "second-review-done": {
             "done": "2026-12-23",
             "note": "Reviewed by the overseer agent, which did not write it: every check run, the code and database script read, the screens opened"
+          },
+          "matches-mockup": {
+            "done": "2026-12-26",
+            "note": "All six built screens match their drawings at 1440 and 390 pixels, shown in the gallery"
           }
         }
       },

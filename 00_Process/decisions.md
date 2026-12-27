@@ -147,3 +147,7 @@ The owner answered the five questions of the specification by button, one at a t
 ### The sign-in build
 
 - **The sign-in build is approved.** "Approve the build". The owner approved it by button. Before that, all five built screens were checked against their drawings at 1440 and 390 pixels. Sign-in is not live. Hosting, the database tables, the Google credentials and the privacy notice each wait for the owner's word.
+### The gallery
+
+- **A gallery shows each built screen beside its drawing.** "I want a similar setup here so i can visually see what is being done easi;ly", then "Build the gallery". It follows the way the owner reviews mockups elsewhere: every built screen is pictured, compared with its drawing, and each difference is called a bug or a drawing out of date.
+- **The step 1 form is redrawn with the navigation Home has.** "Redraw it". The gallery found the drawing behind the build. The build was right, so the drawing changed and the app did not.

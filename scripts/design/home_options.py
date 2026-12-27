@@ -274,8 +274,8 @@ def proposed():
             + '</div><h3 class="e-h">Where a step\'s button leads</h3>'
             '<p style="margin:0">Each step opens its own form. This is the form behind step 1, as approved on <a href="3-information-entry.html#mockups">entering your information</a>. '
             '<b>Save and continue</b> saves the step and opens the next one. <b>Cancel</b> returns to Home with nothing saved. Step 3 also has <b>Skip for now</b>.</p><div class="e-frames">'
-            + '<figure class="e-fig o-frame">%s<figcaption>The form behind "Name your household", which is setup step 1. Setup step 2 and setup step 3 have the same shape and are drawn on entering your information. Its navigation is in the earlier style and is redrawn with the other mockups.</figcaption></figure>'
-            % entry.frame(entry.step(1), 'Name your household', entry.STEP1, 'Save and continue', [('Save and continue', 'step 2'), ('Cancel', 'Home, with nothing saved')], CHOSEN_PAGE)
+            + '<figure class="e-fig o-frame">%s<figcaption>The form behind "Name your household", which is setup step 1. Setup step 2 and setup step 3 have the same shape and are drawn on entering your information. Its navigation is the same as on Home.</figcaption></figure>'
+            % shell(entry.form_body(entry.step(1), 'Name your household', entry.STEP1, 'Save and continue'), 'Name your household', [('Save and continue', 'step 2'), ('Cancel', 'Home, with nothing saved')], page=CHOSEN_PAGE)
             + '</div><h3 class="e-h">Where each button leads</h3>' + entry.ways_out(CHOSEN_PAGE)
             + '<h3 class="e-h">What it changed elsewhere</h3>' + logo.rec([
                 ('Entering your information', 'Its drawing of Home with one step done is redrawn to match, and its wording now says "the current step".'),
