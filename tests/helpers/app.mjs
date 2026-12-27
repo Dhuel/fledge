@@ -42,7 +42,12 @@ export function formWith(html, fieldName) {
       .map(([tag]) => ({ name: tag.match(/\bname="([^"]*)"/)?.[1], value: tag.match(/\bvalue="([^"]*)"/)?.[1] ?? '', box: /\btype="checkbox"/.test(tag), ticked: /\schecked\b/.test(tag), off: /\sdisabled\b/.test(tag) }))
       .filter((input) => input.name !== undefined)
       .map((input) => ({ ...input, name: plain(input.name), value: plain(input.value) }));
-    const fields = inputs.filter((input) => !input.box && !input.off).map((input) => [input.name, input.value]);
+    // A list to pick from sends the option that is picked, or its first option when none is.
+    const lists = [...inner.matchAll(/<select\b([^>]*)>([\s\S]*?)<\/select>/g)].map(([, select, options]) => {
+      const all = [...options.matchAll(/<option\b([^>]*)>/g)].map(([, option]) => ({ value: plain(option.match(/\bvalue="([^"]*)"/)?.[1] ?? ''), picked: /\sselected\b/.test(option) }));
+      return [plain(select.match(/\bname="([^"]*)"/)?.[1] ?? ''), (all.find((option) => option.picked) ?? all[0])?.value ?? ''];
+    });
+    const fields = [...inputs.filter((input) => !input.box && !input.off).map((input) => [input.name, input.value]), ...lists];
     const boxes = inputs.filter((input) => input.box);
     if (![...fields, ...boxes.map((box) => [box.name])].some(([name]) => name === fieldName)) continue;
     return { action: plain(attributes.match(/\baction="([^"]*)"/)?.[1] ?? ''), fields, boxes };

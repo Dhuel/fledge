@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { getPool } from '@/lib/db.ts';
 import { setupOf } from '@/lib/households.ts';
@@ -23,6 +23,14 @@ export async function signedIn(): Promise<{ person: Person; setup: Setup }> {
   const setup = await setupOf(getPool(), person.id);
   if (!setup) notFound();
   return { person, setup };
+}
+
+// For the five forms used after setup (02_Specification/home-set-up.md, R51 and R52).
+// Before setup has ended, the address of each form sends the person to Home, where the current step is marked.
+export async function signedInAfterSetup(): Promise<{ person: Person; setup: Setup }> {
+  const found = await signedIn();
+  if (!found.setup.ended) redirect('/');
+  return found;
 }
 
 const icon = { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: false } as const;

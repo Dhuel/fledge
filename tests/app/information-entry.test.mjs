@@ -655,8 +655,8 @@ test('T36: once setup has ended, by a save and by a skip, the address of each fo
   }
 });
 
-// Stage 2 builds Home once set up, and removes this mark. See R2 and R3 of 02_Specification/home-set-up.md.
-test('T36: once setup has ended, Home shows no setup steps, and no page stands in for Home once set up (R47, R48)', { todo: 'Home once set up is built with its own specification, home-set-up.md' }, async () => {
+// Home once set up is built from 02_Specification/home-set-up.md. See its R2 and R3.
+test('T36: once setup has ended, Home shows no setup steps, and no page stands in for Home once set up (R47, R48)', async () => {
   for (const how of ['save', 'skip']) {
     const made = await ended(`thirty-six.home.${how}`, how);
     const home = await made.visitor.open('/');
@@ -700,8 +700,8 @@ test('T38: when the goal is removed after setup ended, setup has still ended (R4
   for (const path of [STEP_2, STEP_3]) assert.equal((await made.visitor.open(path)).path, '/', `${path} still opens Home, so setup has not started again`);
 });
 
-// Stage 2 builds Home once set up, and removes this mark. See R2 of 02_Specification/home-set-up.md.
-test('T39: two members of a household whose setup has ended both see the same Home, with no setup steps (R47)', { todo: 'Home once set up is built with its own specification, home-set-up.md' }, async () => {
+// Home once set up is built from 02_Specification/home-set-up.md. See its R2.
+test('T39: two members of a household whose setup has ended both see the same Home, with no setup steps (R47)', async () => {
   const first = await ended('thirty-nine', 'save');
   const second = await joiner('thirty-nine.second', first.householdId);
   const main = (html) => visibleText(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '');

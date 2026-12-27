@@ -32,6 +32,10 @@ export type SavingTyped = { name: string; amount: string; date: string };
 export type SavingValues = { name: string; amount: string; date: string };
 export type SavingProblems = { name?: string; amount?: string; date?: string };
 
+export type BalanceTyped = { amount: string; date: string };
+export type BalanceValues = { amount: string; date: string };
+export type BalanceProblems = { amount?: string; date?: string };
+
 export type GoalTyped = { name: string; target: string; date: string };
 export type GoalValues = { name: string; target: string; date: string };
 export type GoalProblems = { name?: string; target?: string; date?: string };
@@ -66,11 +70,24 @@ export function dayFromToday(days: number, now: Date = new Date()): string {
 }
 
 // R16 and R17, for a saving or a goal: the spaces around a name are removed and are not counted.
-function readEntryName(typed: string): { name: string } | { problem: 'nameEmpty' | 'nameLong' } {
+export function readEntryName(typed: string): { name: string } | { problem: 'nameEmpty' | 'nameLong' } {
   const name = typed.trim();
   if (name === '') return { problem: 'nameEmpty' };
   if ([...name].length > NAME_LIMIT) return { problem: 'nameLong' };
   return { name };
+}
+
+// R18 to R23: the app's own check of an amount and the date it was true. The balance form after setup uses it alone.
+export function readBalance(typed: BalanceTyped, now: Date = new Date()): { values: BalanceValues } | { problems: BalanceProblems } {
+  const problems: BalanceProblems = {};
+  const amount = readAmount(typed.amount);
+  if ('problem' in amount) problems.amount = amount.problem === 'big' ? SAVING_MESSAGES.amountBig : SAVING_MESSAGES.amount;
+  const date = readDay(typed.date);
+  if (date === null) problems.date = SAVING_MESSAGES.date;
+  // R23: one day of margin, so no time zone is refused its own today.
+  else if (date > dayFromToday(1, now) || date < EARLIEST_DAY) problems.date = SAVING_MESSAGES.dateRange;
+  if ('problem' in amount || date === null || problems.date) return { problems };
+  return { values: { amount: amount.amount, date } };
 }
 
 // R16 to R23: the app's own check of the step 2 form. The database checks each value again (R52).
@@ -79,19 +96,16 @@ export function readSaving(typed: SavingTyped, now: Date = new Date()): { values
   const problems: SavingProblems = {};
   const name = readEntryName(typed.name);
   if ('problem' in name) problems.name = SAVING_MESSAGES[name.problem];
-  const amount = readAmount(typed.amount);
-  if ('problem' in amount) problems.amount = amount.problem === 'big' ? SAVING_MESSAGES.amountBig : SAVING_MESSAGES.amount;
-  const date = readDay(typed.date);
-  if (date === null) problems.date = SAVING_MESSAGES.date;
-  // R23: one day of margin, so no time zone is refused its own today.
-  else if (date > dayFromToday(1, now) || date < EARLIEST_DAY) problems.date = SAVING_MESSAGES.dateRange;
-  if ('problem' in name || 'problem' in amount || date === null || problems.date) return { problems };
-  return { values: { name: name.name, amount: amount.amount, date } };
+  const balance = readBalance(typed, now);
+  if ('problems' in balance) Object.assign(problems, balance.problems);
+  if ('problem' in name || 'problems' in balance) return { problems };
+  return { values: { name: name.name, ...balance.values } };
 }
 
 // R41 to R44: the app's own check of the step 3 form.
 // The target date is checked here and not by the table, because a goal's date passes as time goes on (part 6).
-export function readGoal(typed: GoalTyped, now: Date = new Date()): { values: GoalValues } | { problems: GoalProblems } {
+// `savedDate` is the date a goal already has. It is accepted while it is unchanged, even once it has passed (home-set-up.md, R87).
+export function readGoal(typed: GoalTyped, now: Date = new Date(), savedDate: string | null = null): { values: GoalValues } | { problems: GoalProblems } {
   const problems: GoalProblems = {};
   const name = readEntryName(typed.name);
   if ('problem' in name) problems.name = GOAL_MESSAGES[name.problem];
@@ -100,7 +114,7 @@ export function readGoal(typed: GoalTyped, now: Date = new Date()): { values: Go
   else if (target.amount === '0.00') problems.target = GOAL_MESSAGES.targetZero;
   const date = readDay(typed.date);
   if (date === null) problems.date = GOAL_MESSAGES.date;
-  else if (date <= dayFromToday(0, now)) problems.date = GOAL_MESSAGES.datePast;
+  else if (date <= dayFromToday(0, now) && date !== savedDate) problems.date = GOAL_MESSAGES.datePast;
   if ('problem' in name || 'problem' in target || date === null || problems.target || problems.date) return { problems };
   return { values: { name: name.name, target: target.amount, date } };
 }
@@ -143,7 +157,7 @@ export function savingsToPick(pool: Pool, personId: string, householdId: string)
 type Refused = { code?: string; constraint?: string };
 
 // The database's own rules, for a value the app's check let through. Each is shown beside its field.
-function savingProblemsFrom(error: unknown): SavingProblems | null {
+export function savingProblemsFrom(error: unknown): SavingProblems | null {
   const refused = error as Refused;
   if (refused.code !== '23514') return null;
   if (refused.constraint === 'savings_name_length') return { name: SAVING_MESSAGES.nameLong };
@@ -213,13 +227,21 @@ export async function setFirstGoal(pool: Pool, personId: string, householdId: st
     });
     return { saved: true, made: made !== null };
   } catch (error) {
-    const refused = error as Refused;
-    if (refused.code === '23505' && refused.constraint === 'goal_savings_pkey') return { saved: false, taken: true };
-    if (refused.code === '23514' && refused.constraint === 'goals_name_length') return { saved: false, problems: { name: GOAL_MESSAGES.nameLong } };
-    if (refused.code === '23514' && refused.constraint === 'goals_name_not_empty') return { saved: false, problems: { name: GOAL_MESSAGES.nameEmpty } };
-    if (refused.code === '23514' && refused.constraint === 'goals_target_amount_range') return { saved: false, problems: { target: GOAL_MESSAGES.targetZero } };
+    const refused = goalRefusalFrom(error);
+    if (refused) return refused;
     throw error;
   }
+}
+
+// The database's own rules for a goal, for a value the app's check let through.
+// R36: a ticked saving that came to count toward another goal is refused by the table, and nothing is saved.
+export function goalRefusalFrom(error: unknown): { saved: false; problems: GoalProblems } | { saved: false; taken: true } | null {
+  const refused = error as Refused;
+  if (refused.code === '23505' && refused.constraint === 'goal_savings_pkey') return { saved: false, taken: true };
+  if (refused.code === '23514' && refused.constraint === 'goals_name_length') return { saved: false, problems: { name: GOAL_MESSAGES.nameLong } };
+  if (refused.code === '23514' && refused.constraint === 'goals_name_not_empty') return { saved: false, problems: { name: GOAL_MESSAGES.nameEmpty } };
+  if (refused.code === '23514' && refused.constraint === 'goals_target_amount_range') return { saved: false, problems: { target: GOAL_MESSAGES.targetZero } };
+  return null;
 }
 
 // R39 and R45: ends setup with no goal, for one member of the household, and records the skip.

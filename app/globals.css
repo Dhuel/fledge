@@ -334,6 +334,7 @@ button:focus-visible {
 /* The signed-in pages: a frame with the navigation beside the page and a top bar.
    The measurements follow the drawings on 01_Design/screens/2-home-first-visit.html. */
 summary:focus-visible,
+select:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
@@ -792,6 +793,16 @@ input[type='date'].in::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
+/* A list to pick from, such as the goal a saving counts toward. The browser draws its arrow and its options. */
+select.in {
+  cursor: pointer;
+}
+
+.crumb,
+.formTitle {
+  overflow-wrap: anywhere;
+}
+
 /* A saving to tick. The whole row is the label, and it is 44 pixels tall. */
 .pick {
   display: flex;
@@ -834,6 +845,203 @@ input[type='date'].in::-webkit-calendar-picker-indicator {
   padding-left: 26px;
   font-size: 12px;
   line-height: 16px;
+}
+
+/* Home once set up. The measurements follow the drawings on 01_Design/screens/4-home-set-up.html. */
+.homeHead h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* The content is at most 720 pixels wide, so lines stay short on a wide screen. */
+.wide {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The line that confirms setup: green on white, with a tick, and the words carry the meaning. */
+.doneLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 14px;
+  line-height: 20px;
+  padding: 8px 12px;
+}
+
+.doneLine .msg {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.doneLine .msg svg {
+  flex: none;
+}
+
+.doneLine form {
+  margin: 0;
+  display: flex;
+}
+
+/* Three tiles in a row on a wide screen and two on a phone, 12 pixels apart. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fig {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+.fig .k {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.fig .v {
+  min-height: 32px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+/* Words in the place of a figure, such as "No goal yet". */
+.fig .v.words {
+  font-size: 16px;
+}
+
+.fig .s {
+  min-height: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* Savings and Goals: a card with 16 pixels of padding and 12 pixels between its rows. */
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 16px;
+}
+
+.partHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.partHead h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.rows {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+/* One saving or one goal. Its buttons sit at the right, or under the text when the row is narrow. */
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 8px 12px;
+}
+
+.entry .txt {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.entryName {
+  font-weight: 600;
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* The progress bar, 12 pixels tall. Its fill is the green of the line, and its edge is the color of a field's edge. */
+.track {
+  height: 12px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--page);
+  overflow: hidden;
+}
+
+.track .fill {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+
+/* What the Goals part says while the household has no goal. */
+.none {
+  margin: 0;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 /* A phone: the navigation and the top bar fold into a menu under the logo tile (R23). */
@@ -939,5 +1147,15 @@ input[type='date'].in::-webkit-calendar-picker-indicator {
   /* Each button takes the full width under its step. */
   .item .btn {
     flex: 1 0 100%;
+  }
+
+  /* The tiles sit two to a row. */
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The text of a row takes the whole row, so its buttons sit under it. */
+  .entry .txt {
+    flex-basis: 100%;
   }
 }

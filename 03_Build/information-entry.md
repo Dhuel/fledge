@@ -4,7 +4,7 @@
 |---|---|
 | Feature | Entering your information: the forms behind setup steps 2 and 3 |
 | Specification | [information-entry.md](../02_Specification/information-entry.md), approved December 26, 2026 |
-| State | Built December 27, 2026, as the first of two parts. Home once set up is the second part, and is not built yet |
+| State | Built December 27, 2026, as the first of two parts. Home once set up is the second part, and its record is [home-set-up.md](home-set-up.md) |
 | Packages | None added. The browser tests drive Chrome, Chromium or Edge directly |
 
 This page says what was built, which test covers which requirement, what could not be tested, and what was chosen where the records were silent.
@@ -86,10 +86,10 @@ Every test uses the stand-in for Google and a throwaway Postgres database on the
 | T33 | Passes | R41, R42, R43, R44 | App file and database file |
 | T34 | Passes | R44 | App file and database file |
 | T35 | Passes | R36 | App file and database file |
-| T36 | Passes in part | R5 and R67 pass. R47 and R48 wait for Home once set up | App file |
+| T36 | Passes | R5, R47, R48, R67 | App file |
 | T37 | Passes | R49 | App file |
 | T38 | Passes | R46 | App file and database file |
-| T39 | Passes in part | R47: setup has ended for every member. What Home then shows waits for Home once set up | App file |
+| T39 | Passes | R47 | App file |
 | T40 | Passes | R55, R57 | App file and database file |
 | T41 | Passes | R56, R57 | App file and database file |
 | T42 | Passes | R57 | App file and database file |
@@ -101,9 +101,9 @@ Every test uses the stand-in for Google and a throwaway Postgres database on the
 | T48 | Passes | R64, R65 | Browser file |
 | T49 | Passes | R66 | App file |
 
-Of the 67 requirements, 65 are covered by a test that passes. R47 and R48 are covered in part, as the next paragraph says.
+Of the 67 requirements, all 67 are covered by a test that passes.
 
-T36 and T39 each have a second test, marked as not done. Each asks that Home shows no setup steps once setup has ended. Both fail today, and the mark keeps the checks passing. The build of Home once set up removes the mark.
+T36 and T39 each have a second test. Each asks that Home shows no setup steps once setup has ended. Both were marked as not done until Home once set up was built. The mark is removed, and both pass.
 
 Notes on six tests:
 
@@ -130,7 +130,6 @@ One test helper changed as well. The stand-in browser now sends a box only when 
 
 | Not tested | Why | What covers it instead |
 |---|---|---|
-| Home once setup has ended (R47, R48) | That screen is the second part of this build | Two tests are written and marked as not done. T36 checks that no short page stands in |
 | The calendar icon of the date field (R12) | The browser draws it, and no test can see inside the field | T3 checks that the field is a date picker with a calendar to open. The built screen was looked at |
 | A date typed key by key in a real browser | The keys a date picker takes depend on the browser's language | The browser tests set the field's value. The app tests send each date as a browser would |
 | The edge of the box to tick (R64) | The browser draws the box | The row is measured for its height and its words. The typed fields have their edges measured |
@@ -184,15 +183,13 @@ The words match the drawings exactly, and T47 checks that on every run. The diff
 | The box to tick is the browser's own, in the purple of the filled button when ticked | The drawing shows an empty box only |
 | Step 3 lists one saving on a first setup | The drawing shows two, one of them already counting toward another goal. That state cannot be reached before setup ends |
 
-The gallery has no picture of these two forms yet. Its check fails until the pictures are taken again, because the app changed.
+The gallery pictures were taken again when the second part was built. Part 5 of [home-set-up.md](home-set-up.md) lists the rows that differ.
 
 ## 6. What Home shows once setup has ended
 
 The specification says Home then shows Home once set up, and that no page stands in for it. That screen is the second part of this build.
 
-Until it is built, Home keeps the first-visit page with all three steps marked Done. No wording is added. The spot is marked in `app/page.tsx` with R2 of the specification of Home once set up.
-
-On that page, "Change" on steps 2 and 3 leads back to Home, as R5 says. This state is never released. The second part replaces it before any release.
+It is built. Home shows it as soon as setup has ended, and no setup step shows there again. Its record is [home-set-up.md](home-set-up.md).
 
 ## 7. Points for the owner
 
@@ -203,8 +200,7 @@ On that page, "Change" on steps 2 and 3 leads back to Home, as R5 says. This sta
 
 ## 8. What is not built
 
-- **Home once set up**, and the five forms reached from it. They are the second part.
-- **The step that dismisses the line** on Home once set up. Its column exists, and nothing sets it.
+- **Home once set up**, the five forms reached from it, and the step that dismisses its line. The second part built them. See [home-set-up.md](home-set-up.md).
 - **The Savings, Goals and Settings pages.** Each waits for its own design record.
 - **Removing or closing a saving or a goal.**
 - **A screen that shows the record of changes.** The rows are kept so a later screen can show them.
@@ -221,6 +217,6 @@ No step here was done in the build. No secret was read, asked for or written, an
 
 | Step | State |
 |---|---|
-| Tests written before the code | Not shown by this record. The tests and the code of the forms were written in one sitting, and neither is committed yet. The two tests of Home once set up are written ahead of its code, and marked as not done |
-| Tests pass | Done December 27, 2026, for this part. 47 acceptance tests pass, and T36 and T39 pass in part |
-| Automated checks pass | Not done. The gallery check fails until the pictures are taken again. Every other check that was run passes |
+| Tests written before the code | Not shown by this record. The tests and the code of the forms were written in one sitting, and neither is committed yet. The two tests of Home once set up were written ahead of its code, and pass now that it is built |
+| Tests pass | Done December 27, 2026. All 49 acceptance tests pass, T36 and T39 in full since the second part was built |
+| Automated checks pass | The pictures were taken again with the second part. The gallery check waits for the calls that [home-set-up.md](home-set-up.md) lists. Every other check passes |

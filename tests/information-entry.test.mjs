@@ -72,7 +72,7 @@ const columnsOf = async (table) => (await rows("select column_name from informat
 
 test('the third versioned script adds the four tables and the columns, and the first two scripts are not edited (part 6)', async () => {
   const { versionFiles } = await import('../scripts/db-apply.mjs');
-  assert.deepEqual(versionFiles(), ['001-sign-in.sql', '002-home-first-visit.sql', '003-information-entry.sql']);
+  assert.deepEqual(versionFiles().slice(0, 3), ['001-sign-in.sql', '002-home-first-visit.sql', '003-information-entry.sql']);
   const tables = (await rows("select table_name from information_schema.tables where table_schema = 'public' order by 1")).map((r) => r.table_name);
   for (const table of ['savings', 'saving_balances', 'goals', 'goal_savings']) assert.ok(tables.includes(table), `${table} is made`);
   // The columns of part 6. created_at on a saving and a goal is the column Home once set up orders its rows by.
@@ -82,7 +82,7 @@ test('the third versioned script adds the four tables and the columns, and the f
   assert.deepEqual(await columnsOf('goal_savings'), ['goal_id', 'saving_id', 'household_id']);
   assert.ok((await columnsOf('households')).includes('setup_ended_at'), 'the household holds the date setup ended');
   assert.ok((await columnsOf('household_members')).includes('setup_line_dismissed_at'), 'the column Home once set up needs');
-  assert.deepEqual(await columnsOf('change_log'), ['id', 'household_id', 'person_id', 'changed_at', 'item', 'field', 'before', 'after'], 'the record of changes keeps its columns');
+  assert.deepEqual((await columnsOf('change_log')).slice(0, 8), ['id', 'household_id', 'person_id', 'changed_at', 'item', 'field', 'before', 'after'], 'the record of changes keeps its columns');
   const amount = (await rows("select numeric_precision, numeric_scale from information_schema.columns where table_name = 'saving_balances' and column_name = 'amount'"))[0];
   assert.deepEqual([amount.numeric_precision, amount.numeric_scale], [11, 2], 'an exact decimal with two places (R59)');
   for (const file of ['001-sign-in.sql', '002-home-first-visit.sql']) {

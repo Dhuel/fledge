@@ -59,7 +59,8 @@ test('the second versioned script adds the record of changes, and the first scri
   assert.ok(tables.includes('change_log'), 'the record of changes is made');
   assert.doesNotMatch(readFileSync('db/versions/002-home-first-visit.sql', 'utf8'), /\bsavings\b/, 'the savings table is left to the script that needs it, the third');
   const columns = (await rows("select column_name from information_schema.columns where table_name = 'change_log' order by ordinal_position")).map((r) => r.column_name);
-  assert.deepEqual(columns, ['id', 'household_id', 'person_id', 'changed_at', 'item', 'field', 'before', 'after'], 'the columns in part 6 of the specification');
+  // The fourth script adds one more column, item_id, after these. See 03_Build/home-set-up.md.
+  assert.deepEqual(columns.slice(0, 8), ['id', 'household_id', 'person_id', 'changed_at', 'item', 'field', 'before', 'after'], 'the columns in part 6 of the specification');
   assert.doesNotMatch(readFileSync('db/versions/001-sign-in.sql', 'utf8'), /change_log|name_household/, 'the first script is as it was');
 });
 

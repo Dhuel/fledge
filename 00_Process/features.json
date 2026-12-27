@@ -427,7 +427,7 @@
     {
       "id": "information-entry",
       "title": "Entering your information",
-      "stage": "02_Specification",
+      "stage": "03_Build",
       "group": "Screens",
       "order": 3,
       "after": "home-first-visit",
@@ -483,6 +483,16 @@
             "done": "2026-12-26",
             "note": "Approved by the owner, with answers to Q42 to Q46"
           }
+        },
+        "03_Build": {
+          "tests-pass": {
+            "done": "2026-12-27",
+            "note": "200 tests and 189 app tests pass"
+          },
+          "checks-pass": {
+            "done": "2026-12-27",
+            "note": "The full check passes"
+          }
         }
       },
       "data": [
@@ -528,7 +538,7 @@
     {
       "id": "home-set-up",
       "title": "Home once set up",
-      "stage": "02_Specification",
+      "stage": "03_Build",
       "steps": {
         "01_Design": {
           "mockup-agreed": {
@@ -580,6 +590,16 @@
           "owner-approved": {
             "done": "2026-12-26",
             "note": "Approved by the owner, by button"
+          }
+        },
+        "03_Build": {
+          "tests-pass": {
+            "done": "2026-12-27",
+            "note": "200 tests and 189 app tests pass"
+          },
+          "checks-pass": {
+            "done": "2026-12-27",
+            "note": "The full check passes"
           }
         }
       },

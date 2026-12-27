@@ -12,6 +12,7 @@ import { resolve } from 'node:path';
 import { startApp } from '../tests/helpers/app.mjs';
 import { openBrowser } from '../tests/helpers/browser.mjs';
 import { addSaving } from '../tests/helpers/savings-stand-in.mjs';
+import { day, endSetup, saves } from '../tests/helpers/set-up-household.mjs';
 import { FEATURES, GALLERY_DIR, RECORD, appHashNow, compareBlocks, drawingFragment, hashText, readJson } from './check-gallery.mjs';
 
 const WIDTHS = [1440, 390];
@@ -20,6 +21,14 @@ const PERSON = 'Test Person';
 const HOUSEHOLD = 'Test Household';
 const OPEN_NOTE = { ready: 'button.q', click: 'button.q', until: "document.querySelector('button.q').getAttribute('aria-expanded') === 'true'" };
 const OPEN_MENU = { click: 'details.menu > summary', until: "document.querySelector('details.menu').open" };
+const SAVING = 'Test Saving';
+const GOAL = 'Test Goal';
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shown = (date) => { const [y, m, d] = date.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+// What Home once set up shows for the made-up household: one saving of 250.00, which counts toward a goal of 500.00.
+// A label that is drawn more than once has one value, so the saving, the total and the amount still needed are all 250.00.
+const HOME_NO_GOAL = { 'saving name': SAVING, 'number of savings': '1 saving', amount: '$250.00', date: shown(day(-1)), name: PERSON };
+const HOME = { ...HOME_NO_GOAL, 'goal name': GOAL, 'number of goals': '1 goal', 'target amount': '$500.00', 'target date': shown(day(30)) };
 
 // Each screen: the drawing it was built from, how the built screen is reached, and what fills each dashed box.
 const SCREENS = [
@@ -41,6 +50,20 @@ const SCREENS = [
   { feature: 'information-entry', states: [
     { id: 'first-saving', name: 'Add your first saving', household: 'named', path: '/set-up/saving' },
     { id: 'first-goal', name: 'Set your first goal', household: 'saving', path: '/set-up/goal', values: { 'saving name': 'Test Saving' } },
+    { id: 'entry-name-household', name: 'Name your household', household: 'new', path: '/set-up/household' },
+    { id: 'entry-home-named', name: 'Home with 1 of 3 steps done', household: 'named', path: '/' },
+    { id: 'entry-home-set-up', name: 'Home once set up', household: 'set-up', path: '/', values: HOME },
+    { id: 'entry-home-no-goal', name: 'Home once set up, with no goal yet', household: 'no-goal', path: '/', values: HOME_NO_GOAL },
+    { id: 'add-saving', name: 'Add a saving', household: 'no-goal', path: '/savings/add', values: { 'goal name': 'No goal yet' } },
+    { id: 'update-balance', name: 'Update the balance', household: 'set-up', path: ({ savingId }) => `/savings/${savingId}/balance`, values: { 'saving name': SAVING } },
+    { id: 'edit-saving', name: 'Edit the saving', household: 'set-up', path: ({ savingId }) => `/savings/${savingId}/edit`, values: { 'saving name': SAVING, 'goal name': GOAL } },
+    { id: 'add-goal', name: 'Add a goal', household: 'pick', path: '/goals/add', values: { 'saving name': SAVING } },
+    { id: 'edit-goal', name: 'Edit the goal', household: 'pick', path: ({ goalId }) => `/goals/${goalId}/edit`, values: { 'saving name': SAVING, 'goal name': GOAL } },
+  ] },
+  { feature: 'home-set-up', states: [
+    { id: 'home-set-up', name: 'Home once set up', household: 'set-up', path: '/', values: HOME },
+    { id: 'home-no-goal', name: 'Home once set up, with no goal yet', household: 'no-goal', path: '/', values: HOME_NO_GOAL },
+    { id: 'home-later', name: 'Home once set up, on a later visit', household: 'later', path: '/', values: HOME },
   ] },
 ];
 
@@ -63,6 +86,8 @@ const BLOCKS = `(root) => {
   };
   const walk = (el) => {
     if (/^(script|style|svg|template)$/i.test(el.tagName) || !el.checkVisibility({ visibilityProperty: true })) return;
+    // A list to pick from shows the option that is picked.
+    if (el.tagName === 'SELECT') { if (el.selectedOptions[0]) out.push({ kind: 'Text', text: el.selectedOptions[0].textContent }); return; }
     if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) { out.push({ kind: kindOf(el), text: words(el) }); return; }
     for (const child of el.children) walk(child);
   };
@@ -74,7 +99,11 @@ const BLOCKS = `(root) => {
 const ISOLATE = (name) => `(() => {
   const el = document.querySelector('[data-screen=${JSON.stringify(name)}]');
   if (!el) return null;
+  // Each dashed box is marked while the words are read, so its label is never taken for a word of the drawing.
+  const boxes = [...el.querySelectorAll('.ph')].map((box) => [box, box.textContent]);
+  for (const [box, label] of boxes) box.textContent = '\u27E6' + label.trim() + '\u27E7';
   const blocks = (${BLOCKS})(el);
+  for (const [box, label] of boxes) box.textContent = label;
   const box = el.getBoundingClientRect();
   el.style.boxSizing = 'border-box'; el.style.width = box.width + 'px'; el.style.flex = 'none'; el.style.margin = '0';
   for (let at = el; at !== document.body; at = at.parentElement) {
@@ -91,7 +120,7 @@ const ISOLATE = (name) => `(() => {
     if (box.width && box.height && part.checkVisibility({ visibilityProperty: true })) right = Math.max(right, box.right);
   }
   const width = Math.min(Math.ceil(now.width), Math.ceil(right - now.left) + 1);
-  return { blocks, x: now.left, y: now.top, width, height: Math.ceil(now.height) };
+  return { blocks, marked: [...new Set(boxes.map(([, label]) => label.trim()))], x: now.left, y: now.top, width, height: Math.ceil(now.height) };
 })()`;
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -143,6 +172,27 @@ async function main() {
       await visitor.signIn(who);
       members[kind] = visitor;
     }
+    // Households whose setup has ended. `ids` holds the saving and the goal each form is opened for.
+    //   set-up:  one saving, which counts toward the goal.
+    //   no-goal: one saving, and the goal was skipped.
+    //   later:   as set-up, after "Dismiss".
+    //   pick:    a goal with no saving, one saving that is free, and one that counts toward a second goal.
+    const ids = {};
+    for (const kind of ['set-up', 'no-goal', 'later', 'pick']) {
+      const who = { ...person(kind), name: PERSON };
+      const { householdId } = await app.invite(who.email);
+      await app.rows('update households set name = $2 where id = $1', [householdId, HOUSEHOLD]);
+      const visitor = app.visitor();
+      await visitor.signIn(who);
+      const [{ id: personId }] = await app.rows('select id from people where email = $1', [who.email]);
+      ids[kind] = await endSetup(app, householdId, personId, { goal: kind !== 'no-goal', saving: SAVING, amount: '250', goalName: GOAL, target: '500', ticked: kind !== 'pick' });
+      if (kind === 'pick') {
+        const taken = await saves.addSaving(app, personId, householdId, { name: SAVING });
+        await saves.addGoal(app, personId, householdId, { name: GOAL, savings: [taken] });
+      }
+      if (kind === 'later') await visitor.post('/setup-line/dismiss');
+      members[kind] = visitor;
+    }
 
     const record = { captured: today(), appHash: appHashNow(), features: [] };
     for (const { feature: id, states } of SCREENS) {
@@ -161,7 +211,7 @@ async function main() {
           await tab.scripts(true);
           if (state.snapshot) { await tab.signInAs({ cookies: new Map(), origin: app.origin }); } else await tab.signInAs(members[state.household]);
           await tab.size(width, HEIGHTS[width]);
-          await tab.open(state.snapshot ? `${snapshots}${state.snapshot}.html` : app.origin + state.path);
+          await tab.open(state.snapshot ? `${snapshots}${state.snapshot}.html` : app.origin + (typeof state.path === 'function' ? state.path(ids[state.household]) : state.path));
           await tab.until("document.readyState === 'complete'", 'the page to load');
           await tab.until('document.fonts.status === "loaded"', 'the typeface to load');
           if (state.act) {
@@ -189,7 +239,8 @@ async function main() {
         pictures.drawing = `${state.id}.drawing.png`;
         await tab.picture(`${GALLERY_DIR}/${pictures.drawing}`, { x: drawn.x, y: drawn.y, width: drawn.width, height: drawn.height });
 
-        const rows = compareBlocks(drawn.blocks, built, values);
+        // A label that was marked in the drawing is filled by its mark. Any other is filled wherever its words stand.
+        const rows = compareBlocks(drawn.blocks, built, Object.fromEntries(Object.entries(values).map(([label, value]) => [drawn.marked.includes(label) ? `\u27E6${label}\u27E7` : label, value])));
         out.states.push({ id: state.id, name: state.name, drawingHash: hashText(drawingFragment(designHtml, state.name)), pictures, sizes: { drawing: [drawn.width, drawn.height], ...sizes }, fits, rows });
         const differ = rows.filter((r) => r.status !== 'same').length;
         console.log(`${state.id}: ${rows.length} rows, ${differ} different`);

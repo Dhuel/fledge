@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getPool } from '@/lib/db.ts';
+import { homeOf } from '@/lib/home.ts';
+import { HomeSetUp } from './home-set-up.tsx';
 import { SetupHelp } from './setup-help.tsx';
 import { Shell, signedIn } from './shell.tsx';
 
@@ -26,11 +29,18 @@ function Tick() {
 // When setup has ended, Home once set up takes this screen's place (R6). That screen has its own specification.
 export default async function Home() {
   const { person, setup } = await signedIn();
-  // Stage 2 replaces this spot. R2 of 02_Specification/home-set-up.md: once setup has ended, Home shows Home once set up.
-  // Until that screen is built, a household whose setup has ended sees the steps below, all three finished.
-  // No wording is added for it, and no page stands in (R48 of 02_Specification/information-entry.md).
-  // R3: a step is finished when what it asks for exists. Step 3 is finished when setup has ended (R67 of information-entry.md).
-  const finished = [setup.household.name !== null, setup.hasSaving, setup.ended];
+  // R2 and R3 of 02_Specification/home-set-up.md: once setup has ended, Home shows Home once set up, to every member.
+  // It shows no setup steps, and no page stands in for it (R47 and R48 of 02_Specification/information-entry.md).
+  if (setup.ended) {
+    const home = await homeOf(getPool(), person.id, setup.household.id);
+    return (
+      <Shell person={person} setup={setup} inView="home">
+        <HomeSetUp household={setup.household.name} home={home} />
+      </Shell>
+    );
+  }
+  // R3: a step is finished when what it asks for exists. Setup has not ended, so step 3 is not finished.
+  const finished = [setup.household.name !== null, setup.hasSaving, false];
   // R4: the current step is the first one that is not finished.
   const current = finished.indexOf(false);
   return (
