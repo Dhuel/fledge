@@ -98,7 +98,8 @@
         },
         {
           "title": "Entering your information: specification written and approved",
-          "feature": "information-entry"
+          "feature": "information-entry",
+          "done": "2026-12-26"
         },
         {
           "title": "Move the script that builds the design pages into the repository",

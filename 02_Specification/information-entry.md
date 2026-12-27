@@ -4,10 +4,10 @@
 |---|---|
 | Feature | Entering your information: the forms behind setup steps 2 and 3 |
 | Design record | [3. Entering your information](../01_Design/screens/3-information-entry.html), approved December 21, 2026 |
-| State | Draft, written December 22, 2026. The owner answered its five questions on December 26, 2026. Waiting for the owner's approval |
+| State | Approved by the owner on December 26, 2026 |
 | Sprint | 001, Data and sign-in |
 
-This page says what the forms behind steps 2 and 3 do, and what ends setup. It also says how they are tested, who may do what, and what is stored. Nothing here is built until the owner approves it.
+This page says what the forms behind steps 2 and 3 do, and what ends setup. It also says how they are tested, who may do what, and what is stored. The owner approved it on December 26, 2026. Its build waits for the specification of Home once set up, because the two are built together.
 
 ## 1. What was already decided
 
@@ -267,7 +267,7 @@ This feature adds no setting. It uses the six the sign-in specification lists.
 | Acceptance tests described in words | Done December 22, 2026, in part 4 |
 | Access rules written | Done December 22, 2026, in part 5 |
 | Data model written | Done December 22, 2026, in part 6 |
-| Owner approves the specification | Waiting |
+| Owner approves the specification | Done December 26, 2026 |
 
 ## 10. Questions for the owner
 
@@ -297,3 +297,4 @@ Five requirements follow answers from the first-visit Home build. The owner kept
 
 1. Written on December 22, 2026, from the design record the owner approved on December 21, 2026. It has 67 requirements and 49 tests.
 2. The owner answered Q42 to Q46 on December 26, 2026. Q43 took the second option, so no page stands in for Home once set up, and these forms are built together with it.
+3. The owner approved it on December 26, 2026.

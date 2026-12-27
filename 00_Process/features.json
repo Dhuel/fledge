@@ -462,6 +462,10 @@
           "data-model-written": {
             "done": "2026-12-22",
             "note": "In the draft specification, part 6"
+          },
+          "owner-approved": {
+            "done": "2026-12-26",
+            "note": "Approved by the owner, with answers to Q42 to Q46"
           }
         }
       },
