@@ -127,3 +127,19 @@ Three questions were put together on December 22, 2026. The answer was: "yes mer
 ### The first-visit Home build
 
 - **The build of Home and step 1 is merged, and its working answers are kept.** "keep all 5, push". The owner chose after seeing a picture of each choice. Buttons and navigation lines are 44 pixels tall, and the drawings are corrected to match. On a phone the household name sits in the open menu. A refusal message takes the help line's place. Every save of a name is recorded, even an unchanged one. The four points that do not show on screen stay as built.
+
+## December 26, 2026
+
+### Work resumes
+
+- **The pause on Fledge is lifted.** "Yes, lift the pause". The owner paused the work on December 23, 2026, and answered by button on the new computer. Nothing is published without a yes typed in the Fledge session.
+
+### The Entering your information specification
+
+The owner answered the five questions of the specification by button, one at a time. Each quote is the button chosen.
+
+- **The end of setup is one date on the household (Q42).** "One date on the household". It is set once by "Save and finish" or "Skip for now" and never cleared.
+- **The forms are built together with Home once set up (Q43).** "Wait and build together". This was the second option, not the suggested one. No page stands in for Home once set up, and the specification is rewritten to say so.
+- **"Change" on step 2 opens the name, the amount and the date (Q44).** "Name, amount and date". A new amount or date adds a balance and keeps the earlier one.
+- **The limits stand as listed (Q45).** "Yes, as listed". A name of at most 60 characters. An amount from 0 to under 1 billion. A saving's date of today or earlier. A target above 0, with a date after today.
+- **An amount may be typed with commas (Q46).** "Yes, accept commas". "1,250.50" is accepted and stored as 1250.50.

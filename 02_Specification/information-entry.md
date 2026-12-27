@@ -4,7 +4,7 @@
 |---|---|
 | Feature | Entering your information: the forms behind setup steps 2 and 3 |
 | Design record | [3. Entering your information](../01_Design/screens/3-information-entry.html), approved December 21, 2026 |
-| State | Draft, written December 22, 2026. Waiting for the owner's approval and five answers |
+| State | Draft, written December 22, 2026. The owner answered its five questions on December 26, 2026. Waiting for the owner's approval |
 | Sprint | 001, Data and sign-in |
 
 This page says what the forms behind steps 2 and 3 do, and what ends setup. It also says how they are tested, who may do what, and what is stored. Nothing here is built until the owner approves it.
@@ -116,7 +116,7 @@ Each requirement has a number, so a test and a line of code can point back to it
 | R46 | The date is set once. It is never cleared, and removing a goal later does not restart setup. |
 | R67 | Step 3 is finished when setup has ended. This completes R3 of the first-visit Home specification. |
 | R47 | Once setup has ended, Home no longer shows the setup steps. It shows Home once set up, for every member of the household. |
-| R48 | Until Home once set up is built, Home shows a short page in its place. It reads "Setup is complete. This page is not built yet." |
+| R48 | No page stands in for Home once set up. These forms are built together with that screen, and Home shows it as soon as setup has ended. |
 | R49 | Once setup has ended, Goals in the navigation is a link with no label. That holds whether the goal was saved or skipped. |
 
 ### Every save
@@ -187,7 +187,7 @@ Each test is written in the Build stage before the code that passes it. Tests us
 | T33 | The step 3 form | It is saved with the name empty, the target empty, a target of zero, and no date | Each is refused with its own message | R41, R42, R43, R44 |
 | T34 | The step 3 form | It is saved with today's date as the target date | It is refused with "Use a date after today." | R44 |
 | T35 | A saving that counts toward a goal, and a second goal | The second goal's form is read, then the database is asked to link the saving to it | The saving cannot be ticked and shows why. The database refuses the link | R36 |
-| T36 | A household whose setup has ended, by a save and by a skip | A member opens Home, then the address of each form | Home shows no setup steps and the line of R48. Each form's address opens Home | R5, R47, R48, R67 |
+| T36 | A household whose setup has ended, by a save and by a skip | A member opens Home, then the address of each form | Home shows no setup steps. It shows Home once set up, and no page that stands in for it. Each form's address opens Home | R5, R47, R48, R67 |
 | T37 | The same two households | The navigation is read | Savings and Goals are links with no label | R49 |
 | T38 | A household whose setup ended and whose goal is then removed in the test | A member opens Home | Setup has still ended | R46 |
 | T39 | Two members of a household whose setup has ended | Each opens Home | Both see the same Home, with no setup steps | R47 |
@@ -252,7 +252,7 @@ This feature adds no setting. It uses the six the sign-in specification lists.
 ## 8. Outside this specification
 
 - The five forms used after setup: add a saving, update the balance, edit the saving, add a goal and edit the goal. They are specified with Home once set up.
-- Home once set up itself. R48 says what shows in its place until it is built.
+- Home once set up itself. It gets its own specification, and R48 says these forms are built together with it.
 - The Savings, Goals and Settings pages. Each gets its own design record.
 - Removing or closing a saving or a goal.
 - A currency other than United States dollars.
@@ -271,15 +271,17 @@ This feature adds no setting. It uses the six the sign-in specification lists.
 
 ## 10. Questions for the owner
 
-Each has options and a suggestion. The page is written to the suggested answer, so another answer is a small edit.
+Each had options and a suggestion. The owner answered all five on December 26, 2026, and the answers are in the last column.
 
-| No. | Question | Options | Suggested |
-|---|---|---|---|
-| Q42 | A goal can be skipped. How is the end of setup remembered? | a. One date on the household, set by "Save and finish" or "Skip for now" and never cleared. b. A separate record of the skip, with the end of setup worked out from a goal or a skip existing. | a. It is one fact in one place. Removing a goal later cannot restart setup |
-| Q43 | Step 3 opens Home once set up, which is not built yet. What shows until it is? | a. A short page on Home: "Setup is complete. This page is not built yet." Nothing is released until Home once set up exists. b. Wait, and build these forms with Home once set up. | a. It is the same answer as Q39, and the forms can be tried sooner |
-| Q44 | What may be changed through "Change" on step 2? | a. The name, the amount and the date. A new amount or date adds a balance and keeps the earlier one. b. The name only. The amount waits for "Update balance" on Home once set up. | a. The design record says the step opens with its saved values, and a mistyped figure can be put right at once |
-| Q45 | Are these limits right? A name of at most 60 characters. An amount from 0 to under 1 billion. A saving's date of today or earlier. A target above 0, with a date after today. | a. Yes, as listed. b. Name the limit to change. | a. They match the household name, and each can be loosened later without reshaping a table |
-| Q46 | May an amount be typed with commas, as on a statement? | a. Yes. "1,250.50" is accepted and stored as 1250.50. b. No. Digits and a point only. | a. People copy the figure from a statement, and the drawn message still fits |
+Q43 took the second option. R48, test T36 and part 8 are rewritten to it. The other four took the suggested answer, which the page already followed.
+
+| No. | Question | Options | Suggested | Answer |
+|---|---|---|---|---|
+| Q42 | A goal can be skipped. How is the end of setup remembered? | a. One date on the household, set by "Save and finish" or "Skip for now" and never cleared. b. A separate record of the skip, with the end of setup worked out from a goal or a skip existing. | a. It is one fact in one place. Removing a goal later cannot restart setup | a |
+| Q43 | Step 3 opens Home once set up, which is not built yet. What shows until it is? | a. A short page on Home: "Setup is complete. This page is not built yet." Nothing is released until Home once set up exists. b. Wait, and build these forms with Home once set up. | a. It is the same answer as Q39, and the forms can be tried sooner | b |
+| Q44 | What may be changed through "Change" on step 2? | a. The name, the amount and the date. A new amount or date adds a balance and keeps the earlier one. b. The name only. The amount waits for "Update balance" on Home once set up. | a. The design record says the step opens with its saved values, and a mistyped figure can be put right at once | a |
+| Q45 | Are these limits right? A name of at most 60 characters. An amount from 0 to under 1 billion. A saving's date of today or earlier. A target above 0, with a date after today. | a. Yes, as listed. b. Name the limit to change. | a. They match the household name, and each can be loosened later without reshaping a table | a |
+| Q46 | May an amount be typed with commas, as on a statement? | a. Yes. "1,250.50" is accepted and stored as 1250.50. b. No. Digits and a point only. | a. People copy the figure from a statement, and the drawn message still fits | a |
 
 Five requirements follow answers from the first-visit Home build. The owner kept each of them on December 23, 2026.
 
@@ -294,3 +296,4 @@ Five requirements follow answers from the first-visit Home build. The owner kept
 ## 11. How it got here
 
 1. Written on December 22, 2026, from the design record the owner approved on December 21, 2026. It has 67 requirements and 49 tests.
+2. The owner answered Q42 to Q46 on December 26, 2026. Q43 took the second option, so no page stands in for Home once set up, and these forms are built together with it.
