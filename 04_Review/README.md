@@ -4,4 +4,4 @@ A feature arrives here once it is built and its tests pass. An agent that did no
 
 | Feature | Review record | State |
 |---|---|---|
-| Sign-in screens | [sign-in.md](sign-in.md) | Second review done and screens checked against the drawings. The owner's approval is open |
+| Sign-in screens | [sign-in.md](sign-in.md) | Approved by the owner on December 26, 2026. Not live |

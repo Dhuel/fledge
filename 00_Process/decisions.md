@@ -144,3 +144,6 @@ The owner answered the five questions of the specification by button, one at a t
 - **The limits stand as listed (Q45).** "Yes, as listed". A name of at most 60 characters. An amount from 0 to under 1 billion. A saving's date of today or earlier. A target above 0, with a date after today.
 - **An amount may be typed with commas (Q46).** "Yes, accept commas". "1,250.50" is accepted and stored as 1250.50.
 - **The specification for Entering your information is approved.** "Approve". The owner approved it by button after the five answers were written in. Its build waits for the specification of Home once set up.
+### The sign-in build
+
+- **The sign-in build is approved.** "Approve the build". The owner approved it by button. Before that, all five built screens were checked against their drawings at 1440 and 390 pixels. Sign-in is not live. Hosting, the database tables, the Google credentials and the privacy notice each wait for the owner's word.

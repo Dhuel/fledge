@@ -5,7 +5,7 @@
 | Feature | Sign-in screens |
 | Build record | [sign-in.md](../03_Build/sign-in.md) |
 | Specification | [sign-in.md](../02_Specification/sign-in.md) |
-| State | Second review done on December 22, 2026. Screens checked against the drawings on December 26, 2026. One step open |
+| State | Approved by the owner on December 26, 2026. Every Review step is done |
 
 Sign-in is not live. No hosted copy, hosted database or Google credentials exist yet.
 
@@ -15,7 +15,7 @@ Sign-in is not live. No hosted copy, hosted database or Google credentials exist
 |---|---|
 | Reviewed by an agent that did not write it | Done December 22, 2026 |
 | Built screen checked against the numbered mockup | Done December 26, 2026. See part 3 |
-| Owner approves the build | Open |
+| Owner approves the build | Done December 26, 2026 |
 
 ## 2. What the second review did
 
@@ -38,7 +38,7 @@ The four sign-ins used a stand-in for Google on the reviewer's computer. The sta
 
 - All five built screens were opened beside their drawings at 1440 and 390 pixels on December 26, 2026. The reviewer was an agent that did not write them. Each matches its drawing, with nothing clipped and no sideways scroll. The screens ran on the reviewer's computer with the stand-in for Google and made-up people.
 - Nothing has run against the real Google or a hosted database.
-- The owner tried the build on December 22, 2026, and said it may go ahead. That is recorded in the decisions ledger. It is not yet the approval of the build.
+- The owner tried the build on December 22, 2026, and said it may go ahead. That is recorded in the decisions ledger. The owner approved the build on December 26, 2026, which is recorded there too.
 
 ## 4. Points raised by the review
 

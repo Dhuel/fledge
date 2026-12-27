@@ -76,7 +76,7 @@ The two screens not yet drawn were added on December 21, 2026, at the owner's re
 
 Home with everything entered was added on December 22, 2026, at the owner's request. The owner asked to see Home with all its data before anything is built. After seeing the first drawing the same day, the owner parked it until after the first build. The sign-in build may start, landing on the first-visit Home, and that Home is reworked to sit closer to the current app. The parked item stays in the list, not done. The owner then chose a simpler first-visit Home from three drawn options and approved it on December 22, 2026. It replaces the screen approved the day before.
 
-Sign-in was built on December 22, 2026, ahead of the plan, which reached only its specification in this sprint. It was built tests first, reviewed by a second agent and merged. It is not live: the hosted copy, the database tables, the Google credentials and the privacy notice are still to come, each on the owner's word.
+Sign-in was built on December 22, 2026, ahead of the plan, which reached only its specification in this sprint. It was built tests first, reviewed by a second agent and merged. It is not live: the hosted copy, the database tables, the Google credentials and the privacy notice are still to come, each on the owner's word. The owner approved the build on December 26, 2026, after its screens were checked against their drawings.
 
 The specification for the first-visit Home was added on December 22, 2026, also ahead of the plan. The owner had approved its simpler design that day. The owner approved it the same day.
 
