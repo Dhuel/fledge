@@ -528,7 +528,7 @@
     {
       "id": "home-set-up",
       "title": "Home once set up",
-      "stage": "01_Design",
+      "stage": "02_Specification",
       "steps": {
         "01_Design": {
           "mockup-agreed": {
@@ -558,6 +558,24 @@
           "owner-approved": {
             "done": "2026-12-21",
             "note": "Approved by the owner"
+          }
+        },
+        "02_Specification": {
+          "requirements-written": {
+            "done": "2026-12-26",
+            "note": "In the draft specification, 02_Specification/home-set-up.md"
+          },
+          "acceptance-tests-described": {
+            "done": "2026-12-26",
+            "note": "In the draft specification, 02_Specification/home-set-up.md"
+          },
+          "access-rules-written": {
+            "done": "2026-12-26",
+            "note": "In the draft specification, 02_Specification/home-set-up.md"
+          },
+          "data-model-written": {
+            "done": "2026-12-26",
+            "note": "In the draft specification, 02_Specification/home-set-up.md"
           }
         }
       },
