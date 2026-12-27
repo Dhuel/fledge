@@ -5,7 +5,7 @@
 | Features | Entering your information, and Home once set up |
 | Build records | [information-entry.md](../03_Build/information-entry.md) and [home-set-up.md](../03_Build/home-set-up.md) |
 | Specifications | [information-entry.md](../02_Specification/information-entry.md) and [home-set-up.md](../02_Specification/home-set-up.md) |
-| State | Reviewed on December 27, 2026. Waiting for the owner, with four questions |
+| State | Reviewed on December 27, 2026. Approved by the owner the same day. Not live |
 
 The two features were built together, as the owner decided, so they are reviewed together. Neither is live. No hosted copy, hosted database or Google credentials exist yet.
 
@@ -21,7 +21,7 @@ Both features are still in Build in the records. One Build step is open, and par
 | Reviewed by an agent that did not write it | Done December 27, 2026. See parts 2 and 3 |
 | Built screens checked against their drawings | Done December 27, 2026, in [the gallery](../01_Design/gallery.html). See part 4 |
 | Clean-up pass | Done December 27, 2026. See part 6. The owner has not yet confirmed this step |
-| Owner approves the build | Waiting for the owner |
+| Owner approves the build | Approved by button on December 27, 2026 |
 
 ## 2. What the overseer's review did
 

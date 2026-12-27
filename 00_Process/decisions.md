@@ -177,3 +177,8 @@ The owner typed these to the overseer of all sections, which relayed them.
 - **Questions pass a reviewer before they reach the owner.** "I want questions to go through a reviewer before they come to me". The overseer of all sections checks each question against earlier answers and standing rules first.
 - **The Home and form drawings are redrawn with the built navigation.** The reviewer ruled this settled by the earlier "Redraw it", given for the same kind of difference. The owner sees the result at approval.
 - **An unknown saving or goal address gets a page with a way back.** The reviewer ruled this settled by the standing rule that no screen is a dead end.
+### The build of setup steps 2 and 3 and Home once set up
+
+- **The five commits of the build are published.** "Yes, push them". The owner typed this in the Fledge session on December 27, 2026.
+- **The build is approved.** "Approve the build". The owner approved it by button on December 27, 2026. It covers setup steps 2 and 3, Home once set up and the five forms. It is not live.
+- **Tests written after the code are accepted for this build.** The approval question said so in one line. Tests came after the code for stage 1 and partly for stage 2. All 69 specified tests exist and pass, and tests are written first from now on.

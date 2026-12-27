@@ -435,7 +435,7 @@
     {
       "id": "information-entry",
       "title": "Entering your information",
-      "stage": "03_Build",
+      "stage": "04_Review",
       "group": "Screens",
       "order": 3,
       "after": "home-first-visit",
@@ -500,6 +500,28 @@
           "checks-pass": {
             "done": "2026-12-27",
             "note": "The full check passes"
+          },
+          "tests-written-first": {
+            "done": "2026-12-27",
+            "note": "Kept in part only. Tests came after the code for stage 1 and partly for stage 2. All 69 specified tests exist and pass. The owner accepted this for this build"
+          }
+        },
+        "04_Review": {
+          "second-review-done": {
+            "done": "2026-12-27",
+            "note": "The overseer and an independent QA session, neither of which wrote it. No faults"
+          },
+          "matches-mockup": {
+            "done": "2026-12-27",
+            "note": "24 of 25 screens match in the gallery. The one call left is a state that cannot occur in setup"
+          },
+          "cleaned-up": {
+            "done": "2026-12-27",
+            "note": "Two values narrowed and a helper renamed. Full check passed afterwards. In 04_Review/home-set-up.md"
+          },
+          "owner-approved": {
+            "done": "2026-12-27",
+            "note": "Approved by the owner by button on December 27, 2026"
           }
         }
       },
@@ -546,7 +568,7 @@
     {
       "id": "home-set-up",
       "title": "Home once set up",
-      "stage": "03_Build",
+      "stage": "04_Review",
       "steps": {
         "01_Design": {
           "mockup-agreed": {
@@ -608,6 +630,28 @@
           "checks-pass": {
             "done": "2026-12-27",
             "note": "The full check passes"
+          },
+          "tests-written-first": {
+            "done": "2026-12-27",
+            "note": "Kept in part only. Tests came after the code for stage 1 and partly for stage 2. All 69 specified tests exist and pass. The owner accepted this for this build"
+          }
+        },
+        "04_Review": {
+          "second-review-done": {
+            "done": "2026-12-27",
+            "note": "The overseer and an independent QA session, neither of which wrote it. No faults"
+          },
+          "matches-mockup": {
+            "done": "2026-12-27",
+            "note": "24 of 25 screens match in the gallery. The one call left is a state that cannot occur in setup"
+          },
+          "cleaned-up": {
+            "done": "2026-12-27",
+            "note": "Two values narrowed and a helper renamed. Full check passed afterwards. In 04_Review/home-set-up.md"
+          },
+          "owner-approved": {
+            "done": "2026-12-27",
+            "note": "Approved by the owner by button on December 27, 2026"
           }
         }
       },
