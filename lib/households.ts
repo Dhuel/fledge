@@ -13,9 +13,9 @@ export const NAME_LIMIT = 60;
 // R33 and R34: the words shown beside the field.
 export const NAME_MESSAGES = { empty: 'Enter a name for your household.', long: 'Use 60 characters or fewer.' } as const;
 
-export type NameProblem = keyof typeof NAME_MESSAGES;
+type NameProblem = keyof typeof NAME_MESSAGES;
 
-export type NameResult = { saved: true; first: boolean; name: string } | { saved: false; problem: NameProblem };
+type NameResult = { saved: true; first: boolean; name: string } | { saved: false; problem: NameProblem };
 
 // R32 to R34: the app's own check of a typed name. The database checks it again (R37).
 // Spaces around the name are removed and are not counted. A character counts once, as the database counts it.

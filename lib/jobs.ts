@@ -4,7 +4,7 @@ import type { Pool } from 'pg';
 // R34: the daily job runs only for a request that carries its secret.
 // The hosting provider sends the value of this setting with each scheduled request, as "Bearer" and the value.
 // The name is the one Vercel uses. Its value is never in the repository (R21).
-export const JOB_SETTING = 'CRON_SECRET';
+const JOB_SETTING = 'CRON_SECRET';
 
 export const jobSetting = (): string | undefined => process.env[JOB_SETTING];
 
@@ -13,7 +13,7 @@ const digest = (value: string) => createHash('sha256').update(value).digest();
 // True only when the setting has a value and the request carries exactly that value.
 // A missing or empty setting refuses every request, so the job is never open by accident.
 // Both sides are hashed and then compared in constant time, so the answer's timing says nothing about the value.
-export function carriesJobSecret(request: Request, setting: string | undefined): boolean {
+function carriesJobSecret(request: Request, setting: string | undefined): boolean {
   if (!setting) return false;
   const sent = request.headers.get('authorization') ?? '';
   return timingSafeEqual(digest(sent), digest(`Bearer ${setting}`));

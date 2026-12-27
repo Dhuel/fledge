@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const VERSIONS_DIR = 'db/versions';
+const VERSIONS_DIR = 'db/versions';
 
 // The scripts on disk, oldest first. A name is three digits, a dash and a few words.
 export function versionFiles(dir = VERSIONS_DIR) {

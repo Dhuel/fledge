@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 export const GALLERY_DIR = '01_Design/gallery';
 export const RECORD = `${GALLERY_DIR}/gallery.json`;
-export const CALLS = `${GALLERY_DIR}/calls.json`;
+const CALLS = `${GALLERY_DIR}/calls.json`;
 export const FEATURES = '00_Process/features.json';
 // A feature is compared once it is built. These are the stages from Build on.
 const BUILT_STAGES = ['03_Build', '04_Review', '05_Release', '06_Learn'];
@@ -35,7 +35,7 @@ export function drawingFragment(html, name) {
 }
 
 // Every drawing a design page holds, by name, with a short code that changes when the drawing does.
-export function drawingHashesOf(html) {
+function drawingHashesOf(html) {
   const hashes = {};
   for (const [, name] of html.matchAll(/data-screen="([^"]*)"/g)) hashes[name] = hashText(drawingFragment(html, name));
   return hashes;
@@ -98,7 +98,7 @@ export function appHashNow() {
 }
 
 // The drawings of every feature that has a screen record, read from the design pages.
-export function drawingHashesNow(features) {
+function drawingHashesNow(features) {
   const hashes = {};
   for (const feature of features) {
     const page = feature.design && `01_Design/${feature.design}`;

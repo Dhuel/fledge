@@ -6,7 +6,7 @@
 export const day = (offset) => { const now = new Date(); return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset)).toISOString().slice(0, 10); };
 
 // Runs one step for one member of a household, and returns what the step answered.
-export async function asMember(app, personId, sql, params) {
+async function asMember(app, personId, sql, params) {
   const client = await app.db.owner.connect();
   try {
     await client.query('begin');

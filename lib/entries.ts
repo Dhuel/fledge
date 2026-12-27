@@ -29,15 +29,15 @@ export const GOAL_MESSAGES = {
 const EARLIEST_DAY = '1900-01-01';
 
 export type SavingTyped = { name: string; amount: string; date: string };
-export type SavingValues = { name: string; amount: string; date: string };
+type SavingValues = { name: string; amount: string; date: string };
 export type SavingProblems = { name?: string; amount?: string; date?: string };
 
 export type BalanceTyped = { amount: string; date: string };
-export type BalanceValues = { amount: string; date: string };
+type BalanceValues = { amount: string; date: string };
 export type BalanceProblems = { amount?: string; date?: string };
 
 export type GoalTyped = { name: string; target: string; date: string };
-export type GoalValues = { name: string; target: string; date: string };
+type GoalValues = { name: string; target: string; date: string };
 export type GoalProblems = { name?: string; target?: string; date?: string };
 
 // R18 and R20: an amount is digits, with an optional point and up to two digits after it.
@@ -167,7 +167,7 @@ export function savingProblemsFrom(error: unknown): SavingProblems | null {
   return null;
 }
 
-export type SavingResult = { saved: true; added: boolean } | { saved: false; problems: SavingProblems };
+type SavingResult = { saved: true; added: boolean } | { saved: false; problems: SavingProblems };
 
 // R14, R24, R56 and R57: adds a household's first saving and its first balance for one of its members.
 // The app's database account cannot write to the tables. It asks the database, which checks who is asking.
@@ -206,7 +206,7 @@ export async function changeFirstSaving(pool: Pool, personId: string, householdI
   }
 }
 
-export type GoalResult =
+type GoalResult =
   | { saved: true; made: boolean }
   | { saved: false; problems: GoalProblems }
   // R36: a ticked saving came to count toward another goal before this save. Nothing was saved.

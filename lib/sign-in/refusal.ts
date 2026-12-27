@@ -7,7 +7,7 @@ export const REFUSAL_COOKIE = 'fledge_refused';
 export const REFUSAL_SECONDS = 10 * 60;
 
 export type RefusalReason = 'not_on_list' | 'not_verified';
-export type Refusal = { email: string; reason: RefusalReason };
+type Refusal = { email: string; reason: RefusalReason };
 
 const sign = (body: string, secret: string) => createHmac('sha256', secret).update(`fledge-refusal:${body}`).digest('base64url');
 

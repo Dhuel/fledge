@@ -12,7 +12,7 @@ import { Logo, SignOut } from './parts.tsx';
 // It follows the drawings on 01_Design/screens/2-home-first-visit.html.
 // The R numbers point at 02_Specification/home-first-visit.md.
 
-export type PageInView = 'home' | 'savings' | 'goals' | 'settings';
+type PageInView = 'home' | 'savings' | 'goals' | 'settings';
 
 const PAGE_NAMES: Record<PageInView, string> = { home: 'Home', savings: 'Savings', goals: 'Goals', settings: 'Settings' };
 

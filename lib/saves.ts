@@ -72,7 +72,7 @@ export function savingsToPickFor(pool: Pool, personId: string, householdId: stri
 // A save that named a saving or a goal the household does not have. Nothing was saved.
 type Missing = { saved: false; missing: true };
 
-export type AddSavingResult = { saved: true } | { saved: false; problems: SavingProblems } | Missing;
+type AddSavingResult = { saved: true } | { saved: false; problems: SavingProblems } | Missing;
 
 // R60 to R62: adds a saving with its first balance and its goal, in one step. `goal` is empty for "No goal yet".
 export async function addSaving(pool: Pool, personId: string, householdId: string, typed: SavingTyped, goal: string): Promise<AddSavingResult> {
@@ -90,7 +90,7 @@ export async function addSaving(pool: Pool, personId: string, householdId: strin
   }
 }
 
-export type BalanceResult = { saved: true; added: boolean } | { saved: false; problems: BalanceProblems } | Missing;
+type BalanceResult = { saved: true; added: boolean } | { saved: false; problems: BalanceProblems } | Missing;
 
 // R66 to R69: adds a balance to a saving. `added` is false when the amount and the date were those of the current amount (R68).
 export async function addBalance(pool: Pool, personId: string, householdId: string, savingId: string, typed: BalanceTyped): Promise<BalanceResult> {
@@ -114,7 +114,7 @@ export async function addBalance(pool: Pool, personId: string, householdId: stri
   }
 }
 
-export type ChangeSavingResult = { saved: true } | { saved: false; problems: { name?: string } } | Missing;
+type ChangeSavingResult = { saved: true } | { saved: false; problems: { name?: string } } | Missing;
 
 // R74 to R76: renames a saving and sets the goal it counts toward. `goal` is empty for "No goal yet".
 export async function changeSaving(pool: Pool, personId: string, householdId: string, savingId: string, typedName: string, goal: string | null): Promise<ChangeSavingResult> {

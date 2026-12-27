@@ -11,7 +11,7 @@ import { createInterface } from 'node:readline';
 const ADDRESS = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // A mistake the owner can fix: the message is shown, with no stack of code under it.
-export class CommandError extends Error {}
+class CommandError extends Error {}
 
 function cleanAddress(typed) {
   const email = String(typed ?? '').trim();
@@ -65,13 +65,13 @@ export async function removeInvitation(client, typed) {
   });
 }
 
-export async function listInvitations(client) {
+async function listInvitations(client) {
   const { rows } = await client.query('select i.email, h.name as household, i.accepted_at from invitations i join households h on h.id = i.household_id order by i.created_at');
   return rows;
 }
 
 // Reads the command line. A word that is not a known choice is refused, so an address cannot be given there.
-export function readArguments(argv) {
+function readArguments(argv) {
   const [command, ...rest] = argv;
   const options = { command, household: null };
   for (let i = 0; i < rest.length; i += 1) {

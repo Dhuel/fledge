@@ -49,3 +49,16 @@ The four sign-ins used a stand-in for Google on the reviewer's computer. The sta
 | The people table is not under the household rules | Stated on the Database record and in the specification |
 | The test database is a large beta package | Accepted for now. It slows the install on each check run |
 | The specification missed two tables and three columns | Corrected in part 6 of the specification |
+
+## 5. The clean-up pass
+
+The owner added a clean-up review before final approval on December 27, 2026. This build was approved before that, so the pass was run afterwards. It also covers the first-visit Home build.
+
+| Looked for | Found | What was done |
+|---|---|---|
+| Files no screen or test uses | None | Nothing to do |
+| Styles no screen uses | None | Nothing to do |
+| Values shared with files that never use them | 23, across the app, its scripts and one test helper | Each is now kept inside its own file |
+| Working files left in the repository | None | Nothing to do |
+
+Nothing a person sees or does was changed. The full check passed afterwards, and all 25 gallery pictures were retaken, with the same result as before.

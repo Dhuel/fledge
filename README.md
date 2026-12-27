@@ -20,8 +20,8 @@ Most of Fledge is in the design stage. Sign-in is built and tested against a sta
 | Logo usage | Design | All 7 steps complete |
 | Database | Design | All 7 steps complete |
 | Services | Design | All 7 steps complete |
-| Sign-in screens | Review | 3 of 4 steps complete |
-| Home on a first visit | Review | 3 of 4 steps complete |
+| Sign-in screens | Review | All 4 steps complete |
+| Home on a first visit | Review | All 4 steps complete |
 | Entering your information | Build | 2 of 3 steps complete |
 | Home once set up | Build | 2 of 3 steps complete |
 | Home with everything entered | Design | 3 of 7 steps complete |

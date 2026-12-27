@@ -4,7 +4,7 @@ import { REFUSAL_COOKIE, REFUSAL_SECONDS, sealRefusal } from './refusal.ts';
 import type { RefusalReason } from './refusal.ts';
 
 // Sign-in, set up to the specification in 02_Specification/sign-in.md. The R numbers point at its requirements.
-export type SignInSettings = {
+type SignInSettings = {
   pool: Pool;
   baseURL: string;
   secret: string;
@@ -12,7 +12,7 @@ export type SignInSettings = {
   googleClientSecret: string;
 };
 
-export const SESSION_SECONDS = 7 * 24 * 60 * 60;
+const SESSION_SECONDS = 7 * 24 * 60 * 60;
 
 // Where sign-in sends a person. The library adds an error code to the refused address, and never an email address.
 export const AFTER_SIGN_IN = { callbackURL: '/', newUserCallbackURL: '/welcome', errorCallbackURL: '/not-invited' };
