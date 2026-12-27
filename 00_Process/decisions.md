@@ -167,3 +167,4 @@ The owner answered the six questions of the specification by button, one at a ti
 - **Home shows the amount with the latest date (Q50).** "Latest date's amount". A balance saved with an earlier date is kept in the history, and Home shows no change.
 - **A goal that is reached or past its date keeps the same row (Q51).** "Same row, no new wording". The amount still needed stops at zero, and the bar stops at full.
 - **The progress bar fills in green (Q52).** "Green". It is the green of the confirming line. Purple stays for the one filled button.
+- **The specification for Home once set up is approved.** "Approve". The owner approved it by button after the six answers were written in. Its build covers Home after setup, the five forms, and setup steps 2 and 3.
