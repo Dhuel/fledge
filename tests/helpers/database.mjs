@@ -115,6 +115,17 @@ function printWhatEndsTheFile() {
   process.on('uncaughtExceptionMonitor', (error, origin) => console.error(`The test file is ending on an error outside its tests (${origin}):`, error));
 }
 
+// A connection the database drops raises an error on its pool. While the tests run, that still fails the file.
+// Once the database is being stopped, a dropped connection is expected: it is printed and goes no further.
+// `isStopping` answers whether the stop has begun. Whatever is caught is always printed.
+export function watchPool(pool, name, isStopping, print = console.error) {
+  pool.on('error', (error) => {
+    const stopping = isStopping();
+    print(`The ${name} test connection raised an error${stopping ? ' while the database was stopping' : ''}:`, error);
+    if (!stopping) throw error;
+  });
+}
+
 // Starts the database, applies the versioned scripts as the owner, and makes a sign-in account for the app.
 // `owner` connects as the database owner. `app` connects as the app does, under the household rules.
 export async function startDatabase() {
@@ -136,12 +147,7 @@ export async function startDatabase() {
   let app = null;
   let stopping = false;
   printWhatEndsTheFile();
-  // A connection the database drops raises an error on its pool. While the tests run, that still fails the file.
-  // Once the database is being stopped, a dropped connection is expected: it is printed and goes no further.
-  const watch = (pool, name) => pool.on('error', (error) => {
-    console.error(`The ${name} test connection raised an error${stopping ? ' while the database was stopping' : ''}:`, error);
-    if (!stopping) throw error;
-  });
+  const watch = (pool, name) => watchPool(pool, name, () => stopping);
   const stop = async () => {
     stopping = true;
     if (app) await app.end().catch(() => {});

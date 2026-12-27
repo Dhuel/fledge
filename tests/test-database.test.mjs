@@ -1,6 +1,7 @@
 // The throwaway test database must fail with a clear message when it does not start.
 // A start that never answers once left the whole check waiting with no error.
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import { test } from 'node:test';
 import * as helper from './helpers/database.mjs';
 
@@ -79,4 +80,29 @@ test('a stop that never answers is given up on after its limit', async () => {
   await helper.stopWithLimit({ stop: never }, 150);
   assert.ok(Date.now() - began < 5000);
   await helper.stopWithLimit({ stop: () => Promise.reject(new Error('already stopped')) }, 150);
+});
+
+// Connections. On GitHub a test file sometimes ended on an error after all of its tests had passed, with nothing printed.
+test('a connection error while the tests run is printed and still fails the file', () => {
+  const pool = new EventEmitter();
+  const printed = [];
+  helper.watchPool(pool, 'app', () => false, (...words) => printed.push(words));
+  const dropped = new Error('the connection was dropped');
+  assert.throws(() => pool.emit('error', dropped), (error) => error === dropped, 'the error goes on, so the file fails');
+  assert.equal(printed.length, 1);
+  assert.match(printed[0][0], /^The app test connection raised an error:$/);
+  assert.equal(printed[0][1], dropped, 'the error itself is printed');
+});
+
+test('a connection error once the database is stopping is printed and goes no further', () => {
+  const pool = new EventEmitter();
+  const printed = [];
+  let stopping = false;
+  helper.watchPool(pool, 'owner', () => stopping, (...words) => printed.push(words));
+  stopping = true;
+  const dropped = new Error('the connection was dropped');
+  assert.doesNotThrow(() => pool.emit('error', dropped));
+  assert.equal(printed.length, 1);
+  assert.match(printed[0][0], /owner test connection raised an error while the database was stopping/);
+  assert.equal(printed[0][1], dropped);
 });
