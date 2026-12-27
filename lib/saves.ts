@@ -11,7 +11,7 @@ import { asPerson } from './households.ts';
 const IDENTIFIER = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Whether a piece of an address or a form field has the shape of an identifier. Anything else names nothing (R53).
-export const isIdentifier = (text: string): boolean => IDENTIFIER.test(text);
+const isIdentifier = (text: string): boolean => IDENTIFIER.test(text);
 
 type Refused = { code?: string; constraint?: string };
 // The database's answer when the household has no such saving or goal, or the goal picked is not its own.

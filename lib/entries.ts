@@ -26,7 +26,7 @@ export const GOAL_MESSAGES = {
 } as const;
 
 // R22: the earliest date a balance may carry.
-export const EARLIEST_DAY = '1900-01-01';
+const EARLIEST_DAY = '1900-01-01';
 
 export type SavingTyped = { name: string; amount: string; date: string };
 export type SavingValues = { name: string; amount: string; date: string };
