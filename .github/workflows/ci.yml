@@ -39,6 +39,8 @@ jobs:
         run: node scripts/readme-status.mjs --check
       - name: Design pages match the script that builds them
         run: python3 scripts/design/build_site.py --check
+      - name: Gallery pictures are current with the app and the drawings
+        run: node scripts/check-gallery.mjs
       - name: Design pages meet the design standards
         run: node scripts/check-design.mjs
       - name: Design pages fit a desktop and a phone screen

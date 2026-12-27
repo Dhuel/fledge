@@ -105,9 +105,10 @@ The designs for Services, Database, Sign-in and the first-visit Home were all ap
 
 ## Lessons so far
 
-Lessons are written at the sprint review. This one is recorded early, at the owner's request.
+Lessons are written at the sprint review. These are recorded early.
 
 1. **Design across record boundaries, and check the last screen of a flow as carefully as the first.** On December 21, 2026, the end of setup was drawn as a finished list with nothing after it. The design had been split where one record ends and the next begins, and the reviews before the owner's passed it. The owner caught it. Setup now ends on Home once set up, the first visit is walked step by step, and the design standards say that no screen is a dead end.
+2. **A fresh copy of the repository needs its own commit address set before the first commit.** On December 26, 2026, seven commits were published from a new computer with the computer's own address, not the private GitHub address used before. The setting lives in each copy and did not come across. The files and the messages were checked before publishing, and the author field was not. The author check now reads it before every commit.
 
 ## New this sprint
 

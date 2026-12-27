@@ -28,8 +28,9 @@
     "check:design": "node scripts/check-design.mjs",
     "check:widths": "node scripts/check-widths.mjs",
     "check:gallery": "node scripts/check-gallery.mjs",
+    "check:authors": "node scripts/check-authors.mjs",
     "gallery:capture": "node scripts/gallery-capture.mjs",
-    "check": "npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:built && npm run check:gallery && npm run check:design && npm run check:widths && npm test && npm run typecheck && npm run lint && npm run build && npm run test:app",
+    "check": "npm run check:authors && npm run check:files && npm run check:text && npm run check:stages && npm run check:readme && npm run check:built && npm run check:gallery && npm run check:design && npm run check:widths && npm test && npm run typecheck && npm run lint && npm run build && npm run test:app",
     "hooks": "git config core.hooksPath .githooks",
     "db:apply": "node scripts/db-apply.mjs",
     "invitations": "node scripts/invitations.mjs"

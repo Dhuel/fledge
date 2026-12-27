@@ -154,3 +154,6 @@ The owner answered the five questions of the specification by button, one at a t
 ### The first-visit Home build
 
 - **The build of Home and step 1 is approved.** "Approve the build". The owner approved it by button, with the gallery open on its six screens, each matching its drawing at 1440 and 390 pixels. It is not live, and nothing is released until the forms behind steps 2 and 3 exist.
+### Commit addresses
+
+- **The seven commits of December 26, 2026 stay as they are, and later commits use the private address.** "leave them, it's fine but fix going forward". The owner typed this to the overseer of all sections, which relayed it. The seven commits carry a different author address from the earlier ones, because this copy of the repository was made fresh on a new computer. A check now stops a commit that does not use a private GitHub address.

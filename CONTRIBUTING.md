@@ -29,6 +29,14 @@ Then turn the checks on once:
 npm run hooks
 ```
 
+Set a private GitHub address for your commits in this copy. Fledge is public, and a fresh copy takes your computer's own address unless you set one here:
+
+```
+git config user.email "<your private GitHub address>"
+```
+
+The address ends in `users.noreply.github.com`, and GitHub shows it in your email settings.
+
 Run the app on your computer. It opens at `http://localhost:3000`:
 
 ```
@@ -49,12 +57,14 @@ npm run check
 
 | Check | What it stops |
 |---|---|
+| Author check | A commit made with a personal email address. It reads the address git would use next, and every commit not yet on GitHub |
 | File check | Secrets, personal folder paths, email addresses, data files and files over 1 MB |
 | Wording check | Long sentences, filler words, unfinished text and mixed spelling |
 | Stage check | A feature moving to the next stage with steps still open |
 | README check | A status table in the README that no longer matches the records |
 | Build check | A design page that was edited by hand, or that no longer matches the script that builds it |
 | Design check | A drawing with no text description, or a contrast figure that does not match its two colors. A drawn screen with no way out, or a button that opens a screen the page neither draws nor names |
+| Gallery check | A built screen with no picture beside its drawing, a picture older than the app or its drawing, or a difference with no call |
 | Width check | A design page that scrolls sideways at desktop or phone width |
 | Tests | Any change that breaks a tested rule. The sign-in tests also start the throwaway database |
 | Type check | App code that uses a value in a way its type does not allow |
