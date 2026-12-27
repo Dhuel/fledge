@@ -107,6 +107,14 @@ async function clearAway(server, dir) {
   try { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch { /* the folder is temporary, and the system clears it */ }
 }
 
+// Prints what ends a test file from outside its tests, so a run on GitHub shows the cause. It changes nothing else.
+let watching = false;
+function printWhatEndsTheFile() {
+  if (watching) return;
+  watching = true;
+  process.on('uncaughtExceptionMonitor', (error, origin) => console.error(`The test file is ending on an error outside its tests (${origin}):`, error));
+}
+
 // Starts the database, applies the versioned scripts as the owner, and makes a sign-in account for the app.
 // `owner` connects as the database owner. `app` connects as the app does, under the household rules.
 export async function startDatabase() {
@@ -126,7 +134,16 @@ export async function startDatabase() {
   const appUrl = `postgres://fledge_web:${appWord}@${at}`;
   let owner = null;
   let app = null;
+  let stopping = false;
+  printWhatEndsTheFile();
+  // A connection the database drops raises an error on its pool. While the tests run, that still fails the file.
+  // Once the database is being stopped, a dropped connection is expected: it is printed and goes no further.
+  const watch = (pool, name) => pool.on('error', (error) => {
+    console.error(`The ${name} test connection raised an error${stopping ? ' while the database was stopping' : ''}:`, error);
+    if (!stopping) throw error;
+  });
   const stop = async () => {
+    stopping = true;
     if (app) await app.end().catch(() => {});
     if (owner) await owner.end().catch(() => {});
     const program = server.process;
@@ -139,6 +156,7 @@ export async function startDatabase() {
   try {
     await server.createDatabase('fledge_test');
     owner = new pg.Pool({ connectionString: ownerUrl, max: 4 });
+    watch(owner, 'owner');
     const setup = await owner.connect();
     try {
       await applyVersions(setup);
@@ -147,6 +165,7 @@ export async function startDatabase() {
       setup.release();
     }
     app = new pg.Pool({ connectionString: appUrl, max: 4 });
+    watch(app, 'app');
   } catch (error) {
     // A database that could not be set up is stopped, so the tests end and do not wait on it.
     await stop();
