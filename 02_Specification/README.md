@@ -16,4 +16,4 @@ Nothing is built until the owner approves the specification. The Build stage the
 | Sign-in screens | [sign-in.md](sign-in.md) | Approved December 22, 2026 |
 | Home on a first visit | [home-first-visit.md](home-first-visit.md) | Approved December 22, 2026 |
 | Entering your information | [information-entry.md](information-entry.md) | Approved December 26, 2026. Built together with Home once set up |
-| Home once set up | [home-set-up.md](home-set-up.md) | Draft written December 26, 2026. Waiting for the owner, with six questions |
+| Home once set up | [home-set-up.md](home-set-up.md) | Draft written December 26, 2026, and its six questions answered. Waiting for the owner's approval |

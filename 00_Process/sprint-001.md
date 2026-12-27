@@ -84,7 +84,7 @@ Home and step 1 were built on December 22, 2026, tests first, and merged on Dece
 
 The specification for Entering your information was drafted on December 22, 2026, ahead of the plan. It covers the forms behind setup steps 2 and 3, and it waits for the owner with five questions. The owner answered the five on December 26, 2026. The forms are built together with Home once set up, so their build waits for that screen's specification. The owner approved the specification the same day.
 
-The specification for Home once set up was drafted on December 26, 2026, also ahead of the plan. It covers Home after setup and the five forms reached from it, and it waits for the owner with six questions.
+The specification for Home once set up was drafted on December 26, 2026, also ahead of the plan. It covers Home after setup and the five forms reached from it, and the owner answered its six questions the same day. It waits for the owner's approval.
 
 Both were approved by the owner on December 21, 2026. Still to design, and proposed for the plan of sprint 002: the Savings, Goals and Settings pages, which also hold removing a saving or a goal and exporting or deleting a household's records.
 

@@ -4,7 +4,7 @@
 |---|---|
 | Feature | Home once set up, with the five forms used after setup |
 | Design record | [4. Home once set up](../01_Design/screens/4-home-set-up.html), approved December 21, 2026 |
-| State | Draft, written December 26, 2026. Waiting for the owner's approval and 6 answers |
+| State | Draft, written December 26, 2026. The owner answered its six questions the same day. Waiting for the owner's approval |
 | Sprint | 001, Data and sign-in |
 
 This page says what Home shows once setup has ended, and what the five forms reached from it do. It also says how they are tested, who may do what, and what is stored. Nothing is built from it until the owner approves it.
@@ -51,7 +51,7 @@ The five forms are drawn on [Entering your information](../01_Design/screens/3-i
 
 It finishes two earlier requirements. R6 of the [first-visit Home specification](home-first-visit.md) says this screen takes Home's place when setup ends. R47 and R48 of the entry specification say the same, and that no page stands in for it. Tests T2 and T3 here cover them.
 
-It does not cover Home with everything entered. That record is parked and not approved. The approved drawing shows one saving and one goal, and the forms here can add more. Part 10 asks the owner what Home does then.
+It does not cover Home with everything entered. That record is parked and not approved. The approved drawing shows one saving and one goal, and the forms here can add more. Part 10 holds the owner's answers on what Home does then.
 
 ## 3. Requirements
 
@@ -364,7 +364,7 @@ Six points:
 - A target date in the past is refused by the app and not by the table, as the entry specification says.
 - The three columns and the new steps are made by a fourth versioned script. The first three are not edited.
 
-The design record says nothing new is stored for this screen. Two things here are stored: the dismissal, and the time a saving or a goal was added. Q47 and Q48 in part 10 ask about each.
+The design record says nothing new is stored for this screen. Two things here are stored: the dismissal, and the time a saving or a goal was added. The owner's answers to Q47 and Q48 in part 10 allow each.
 
 ## 7. Settings
 
@@ -390,20 +390,20 @@ This feature adds no setting. It uses the six the sign-in specification lists.
 | Acceptance tests described in words | Done December 26, 2026, in part 4 |
 | Access rules written | Done December 26, 2026, in part 5 |
 | Data model written | Done December 26, 2026, in part 6 |
-| Owner approves the specification | Waiting for the owner, with six answers |
+| Owner approves the specification | Waiting for the owner. The six questions are answered |
 
 ## 10. Questions for the owner
 
-Each has options and a suggestion. The page is written to the suggested answer, and is changed if the owner chooses another.
+Each has options and a suggestion. The owner answered all six on December 26, 2026, and chose the suggested answer each time. The page is written to those answers.
 
-| No. | Question | Options | Suggested |
-|---|---|---|---|
-| Q47 | The approved drawing shows one saving and one goal. The forms can add more. In what order does Home list them? | a. Every saving and every goal has a row like the drawn one, in the order added, oldest first. b. The same rows, in order of name, A to Z. | a. The first saving stays where the person first saw it, and a rename moves nothing. It adds one column to each table |
-| Q48 | How is a dismissed line remembered? | a. For each member, in the database. It stays dismissed on every device, and each member dismisses their own. b. In a cookie in that browser. Nothing new is stored, and the line shows again on another device. | a. A person dismisses it once. It adds one column, where the design record says nothing new is stored |
-| Q49 | Which date follows "Updated" on a saving's row, and shows in the "Last updated" tile? | a. The date the amount was true, as the person typed it. b. The day the amount was entered into Fledge. | a. It is shown as typed, so no clock or time zone can change it. The name beside it is still the member who entered it |
-| Q50 | A balance is saved with a date before the saving's current one. Which amount does Home show? | a. The one with the latest date, as now. The older one is kept in the history. b. The one entered last, whatever its date. | a. The Database record and R26 of the entry specification both say the latest date. Home then shows no change after that save |
-| Q51 | A goal can be reached, and its date can pass. The approved drawing has one row for a goal. What does that row show then? | a. The same sentence. The amount still needed stops at zero, and the bar stops at full. b. Decide a wording for each state now, which answers a parked question of Home with everything entered. | a. It uses only wording the owner approved, and the parked record stays parked |
-| Q52 | The progress bar is drawn empty. What color fills it? | a. The green of the confirming line, in a track with a solid gray edge. b. The purple of the filled button, in the same track. | a. Purple stays for the one filled button. The green already means done on these screens |
+| No. | Question | Options | Suggested | Answer |
+|---|---|---|---|---|
+| Q47 | The approved drawing shows one saving and one goal. The forms can add more. In what order does Home list them? | a. Every saving and every goal has a row like the drawn one, in the order added, oldest first. b. The same rows, in order of name, A to Z. | a. The first saving stays where the person first saw it, and a rename moves nothing. It adds one column to each table | a |
+| Q48 | How is a dismissed line remembered? | a. For each member, in the database. It stays dismissed on every device, and each member dismisses their own. b. In a cookie in that browser. Nothing new is stored, and the line shows again on another device. | a. A person dismisses it once. It adds one column, where the design record says nothing new is stored | a |
+| Q49 | Which date follows "Updated" on a saving's row, and shows in the "Last updated" tile? | a. The date the amount was true, as the person typed it. b. The day the amount was entered into Fledge. | a. It is shown as typed, so no clock or time zone can change it. The name beside it is still the member who entered it | a |
+| Q50 | A balance is saved with a date before the saving's current one. Which amount does Home show? | a. The one with the latest date, as now. The older one is kept in the history. b. The one entered last, whatever its date. | a. The Database record and R26 of the entry specification both say the latest date. Home then shows no change after that save | a |
+| Q51 | A goal can be reached, and its date can pass. The approved drawing has one row for a goal. What does that row show then? | a. The same sentence. The amount still needed stops at zero, and the bar stops at full. b. Decide a wording for each state now, which answers a parked question of Home with everything entered. | a. It uses only wording the owner approved, and the parked record stays parked | a |
+| Q52 | The progress bar is drawn empty. What color fills it? | a. The green of the confirming line, in a track with a solid gray edge. b. The purple of the filled button, in the same track. | a. Purple stays for the one filled button. The green already means done on these screens | a |
 
 Six requirements follow answers from the first-visit Home build and from the entry specification. The owner kept each of them.
 
@@ -421,3 +421,4 @@ Six requirements follow answers from the first-visit Home build and from the ent
 1. The design record was approved by the owner on December 21, 2026, in its first state: one saving and one goal, or no goal yet.
 2. The owner approved the entry specification on December 26, 2026. Its answer to Q43 means no page stands in for this screen. The step 2 and step 3 forms are built together with it.
 3. Written on December 26, 2026, from the two design records. It has 106 requirements, 69 tests and six questions for the owner.
+4. The owner answered Q47 to Q52 on December 26, 2026, by button, one at a time. Each answer was the suggested one, so no requirement changed.

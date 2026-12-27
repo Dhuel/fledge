@@ -157,3 +157,13 @@ The owner answered the five questions of the specification by button, one at a t
 ### Commit addresses
 
 - **The seven commits of December 26, 2026 stay as they are, and later commits use the private address.** "leave them, it's fine but fix going forward". The owner typed this to the overseer of all sections, which relayed it. The seven commits carry a different author address from the earlier ones, because this copy of the repository was made fresh on a new computer. A check now stops a commit that does not use a private GitHub address.
+### The Home once set up specification
+
+The owner answered the six questions of the specification by button, one at a time. Each quote is the button chosen.
+
+- **Home lists savings and goals in the order they were added (Q47).** "Order added". Oldest first, so a rename moves nothing. Each saving and each goal holds when it was added.
+- **A dismissed line is remembered for each member (Q48).** "Per member, saved". It is stored in the database, and it stays dismissed on every device.
+- **"Updated" shows the date the amount was true (Q49).** "Date amount was true". It is the date the person typed. The name beside it is the member who entered it.
+- **Home shows the amount with the latest date (Q50).** "Latest date's amount". A balance saved with an earlier date is kept in the history, and Home shows no change.
+- **A goal that is reached or past its date keeps the same row (Q51).** "Same row, no new wording". The amount still needed stops at zero, and the bar stops at full.
+- **The progress bar fills in green (Q52).** "Green". It is the green of the confirming line. Purple stays for the one filled button.
