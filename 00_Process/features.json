@@ -386,6 +386,10 @@
           "matches-mockup": {
             "done": "2026-12-26",
             "note": "All six built screens match their drawings at 1440 and 390 pixels, shown in the gallery"
+          },
+          "owner-approved": {
+            "done": "2026-12-26",
+            "note": "Approved by the owner. Not live"
           }
         }
       },

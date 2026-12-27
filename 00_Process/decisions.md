@@ -151,3 +151,6 @@ The owner answered the five questions of the specification by button, one at a t
 
 - **A gallery shows each built screen beside its drawing.** "I want a similar setup here so i can visually see what is being done easi;ly", then "Build the gallery". It follows the way the owner reviews mockups elsewhere: every built screen is pictured, compared with its drawing, and each difference is called a bug or a drawing out of date.
 - **The step 1 form is redrawn with the navigation Home has.** "Redraw it". The gallery found the drawing behind the build. The build was right, so the drawing changed and the app did not.
+### The first-visit Home build
+
+- **The build of Home and step 1 is approved.** "Approve the build". The owner approved it by button, with the gallery open on its six screens, each matching its drawing at 1440 and 390 pixels. It is not live, and nothing is released until the forms behind steps 2 and 3 exist.
