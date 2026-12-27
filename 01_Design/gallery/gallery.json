@@ -1,6 +1,6 @@
 {
-  "captured": "2026-12-26",
-  "appHash": "100bfda569a1c87c",
+  "captured": "2026-12-27",
+  "appHash": "058aa3e0ece927e1",
   "features": [
     {
       "id": "sign-in",
@@ -1119,6 +1119,350 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "information-entry",
+      "states": [
+        {
+          "id": "first-saving",
+          "name": "Add your first saving",
+          "drawingHash": "606072bcbde9e5b6",
+          "pictures": {
+            "390": "first-saving.390.png",
+            "1440": "first-saving.1440.png",
+            "drawing": "first-saving.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              874,
+              645
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Settings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Home / Set up / Step 2 of 3",
+              "status": "same"
+            },
+            {
+              "kind": "Heading",
+              "text": "Add your first saving",
+              "status": "same"
+            },
+            {
+              "kind": "Label",
+              "text": "Name of the saving",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "What you call it, such as the account or the pot it sits in.",
+              "status": "same"
+            },
+            {
+              "kind": "Label",
+              "text": "Amount",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "$",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "The balance as it stands. Type the figure from your own statement.",
+              "status": "same"
+            },
+            {
+              "kind": "Label",
+              "text": "Date the amount was true",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Today, unless you are reading it from an older statement.",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Save and continue",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Cancel",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Start",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings Set up",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "extra"
+            }
+          ]
+        },
+        {
+          "id": "first-goal",
+          "name": "Set your first goal",
+          "drawingHash": "1a5a16bb8a41ae03",
+          "pictures": {
+            "390": "first-goal.390.png",
+            "1440": "first-goal.1440.png",
+            "drawing": "first-goal.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              874,
+              815
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Savings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Settings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Home / Set up / Step 3 of 3",
+              "status": "same"
+            },
+            {
+              "kind": "Heading",
+              "text": "Set your first goal",
+              "status": "same"
+            },
+            {
+              "kind": "Label",
+              "text": "Name of the goal",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "What you are saving toward.",
+              "status": "same"
+            },
+            {
+              "kind": "Label",
+              "text": "Target amount",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "$",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "How much the goal needs in all.",
+              "status": "same"
+            },
+            {
+              "kind": "Label",
+              "text": "Target date",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "When you want to reach it.",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings that count toward this goal",
+              "status": "same"
+            },
+            {
+              "kind": "Label",
+              "text": "Test Saving",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Label",
+              "text": "Test Saving",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Text",
+              "text": "Already counts toward another goal",
+              "status": "missing"
+            },
+            {
+              "kind": "Text",
+              "text": "A saving counts toward one goal at most.",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Save and finish",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Skip for now",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Cancel",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Start",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "extra"
             }
           ]
         }

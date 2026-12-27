@@ -53,7 +53,7 @@ async function joiner(key, householdId) {
   return { who, visitor, householdId, landed, personId: await idOf(who) };
 }
 
-// Home in each of the three states a person sees before setup ends.
+// Home in each of the three states a person sees before setup ends. The saving is written straight to its table.
 async function homeIn(state, key) {
   const name = state === 'new' ? null : `Test Household ${key}`;
   const made = await starter(key, name);
@@ -412,11 +412,14 @@ test('T34: opened through "Change", the button reads "Save", and saving returns 
   assert.ok(barOf(after.html).startsWith('Test Household Changed'));
 });
 
-test('T35: a link to step 2, step 3 or Settings opens a short page that leads back to Home (R48)', async () => {
+// The forms behind steps 2 and 3 are built now, and took the place of their short pages.
+// See R3 of 02_Specification/information-entry.md. Their tests are in information-entry.test.mjs.
+test('T35: a link to Settings opens a short page that leads back to Home, and steps 2 and 3 open no short page (R48)', async () => {
   const { visitor, home } = await homeIn('new', 'thirty-five');
   const steps = stepsOf(home.html);
   assert.deepEqual([steps[1].buttons[0].href, steps[2].buttons[0].href, navOf(home.html).items[3].link], [STEP_2, STEP_3, SETTINGS]);
-  for (const path of [STEP_2, STEP_3, SETTINGS]) {
+  for (const path of [STEP_2, STEP_3]) assert.ok(!(await visitor.open(path)).text.includes(NOT_BUILT), `${path} is no longer a short page`);
+  for (const path of [SETTINGS]) {
     const page = await visitor.open(path);
     assert.equal(page.status, 200, path);
     assert.equal((page.html.match(/<h1\b/g) ?? []).length, 1, `${path} has one heading`);

@@ -753,6 +753,89 @@ a.nav:hover,
   margin-top: 8px;
 }
 
+/* The forms behind steps 2 and 3. The measurements follow the drawings on 01_Design/screens/3-information-entry.html. */
+
+/* An amount: a fixed "$" in front of the field. It is not part of what is typed. */
+.money {
+  position: relative;
+  display: flex;
+}
+
+.money .pre {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.money .in {
+  padding-left: 28px;
+}
+
+.money .in.err {
+  padding-left: 27px;
+}
+
+/* A date: the browser's own picker, with its calendar icon at the right.
+   Focus sits on one part of the date at a time, so the whole field shows the outline while any part has it. */
+input[type='date'].in:focus,
+input[type='date'].in:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+input[type='date'].in::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+/* A saving to tick. The whole row is the label, and it is 44 pixels tall. */
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 14px;
+  line-height: 20px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.pick input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--purple);
+}
+
+.pickName {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A saving that already counts toward another goal. It cannot be ticked, and the row says why in words. */
+.pick.off {
+  background: var(--page);
+  color: var(--muted);
+  cursor: default;
+}
+
+.pick .why {
+  flex-basis: 100%;
+  padding-left: 26px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
 /* A phone: the navigation and the top bar fold into a menu under the logo tile (R23). */
 .top {
   display: none;

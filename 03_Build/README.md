@@ -10,3 +10,4 @@ The code itself is not kept in this folder. The app is in [`app`](../app/) and [
 |---|---|---|
 | Sign-in screens | [sign-in.md](sign-in.md) | Built December 22, 2026. Reviewed, and approved by the owner on December 26, 2026 |
 | Home on a first visit | [home-first-visit.md](home-first-visit.md) | Built December 22, 2026. Reviewed, and approved by the owner on December 26, 2026 |
+| Entering your information | [information-entry.md](information-entry.md) | The forms behind steps 2 and 3 were built December 27, 2026. Home once set up, built together with them, is not built yet |

@@ -6,7 +6,7 @@ import { Shell, signedIn } from './shell.tsx';
 export const metadata: Metadata = { title: 'Home | Fledge' };
 
 // R8 and R9: the three steps, the button each one has until it is finished, and the form that button opens.
-// The forms behind steps 2 and 3 are not built yet, so their buttons open a short page that says so (R48).
+// The forms behind steps 2 and 3 are specified in 02_Specification/information-entry.md (R2, R3 there).
 const STEPS = [
   { title: 'Name your household', button: 'Name your household', form: '/set-up/household' },
   { title: 'Add your first saving', button: 'Add a saving', form: '/set-up/saving' },
@@ -26,8 +26,11 @@ function Tick() {
 // When setup has ended, Home once set up takes this screen's place (R6). That screen has its own specification.
 export default async function Home() {
   const { person, setup } = await signedIn();
-  // R3: a step is finished when what it asks for exists. Step 3 is defined with its form.
-  const finished = [setup.household.name !== null, setup.hasSaving, false];
+  // Stage 2 replaces this spot. R2 of 02_Specification/home-set-up.md: once setup has ended, Home shows Home once set up.
+  // Until that screen is built, a household whose setup has ended sees the steps below, all three finished.
+  // No wording is added for it, and no page stands in (R48 of 02_Specification/information-entry.md).
+  // R3: a step is finished when what it asks for exists. Step 3 is finished when setup has ended (R67 of information-entry.md).
+  const finished = [setup.household.name !== null, setup.hasSaving, setup.ended];
   // R4: the current step is the first one that is not finished.
   const current = finished.indexOf(false);
   return (

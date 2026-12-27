@@ -35,14 +35,17 @@ export function visibleText(page) {
 const plain = (text) => text.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 // The form on a page that holds the named field: where it sends, and every field it would send.
+// A box to tick is listed apart, in `boxes`. A browser sends it only when it is ticked, and never when it is switched off.
 export function formWith(html, fieldName) {
   for (const [, attributes, inner] of html.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/g)) {
-    const fields = [...inner.matchAll(/<input\b[^>]*>/g)]
-      .map(([tag]) => [tag.match(/\bname="([^"]*)"/)?.[1], tag.match(/\bvalue="([^"]*)"/)?.[1] ?? ''])
-      .filter(([name]) => name !== undefined)
-      .map(([name, value]) => [plain(name), plain(value)]);
-    if (!fields.some(([name]) => name === fieldName)) continue;
-    return { action: plain(attributes.match(/\baction="([^"]*)"/)?.[1] ?? ''), fields };
+    const inputs = [...inner.matchAll(/<input\b[^>]*>/g)]
+      .map(([tag]) => ({ name: tag.match(/\bname="([^"]*)"/)?.[1], value: tag.match(/\bvalue="([^"]*)"/)?.[1] ?? '', box: /\btype="checkbox"/.test(tag), ticked: /\schecked\b/.test(tag), off: /\sdisabled\b/.test(tag) }))
+      .filter((input) => input.name !== undefined)
+      .map((input) => ({ ...input, name: plain(input.name), value: plain(input.value) }));
+    const fields = inputs.filter((input) => !input.box && !input.off).map((input) => [input.name, input.value]);
+    const boxes = inputs.filter((input) => input.box);
+    if (![...fields, ...boxes.map((box) => [box.name])].some(([name]) => name === fieldName)) continue;
+    return { action: plain(attributes.match(/\baction="([^"]*)"/)?.[1] ?? ''), fields, boxes };
   }
   return null;
 }
@@ -100,12 +103,17 @@ class Visitor {
 
   // Fills in the form on a page and presses its button, as a browser with page scripts off would.
   // `typed` is what the person typed, by field name. `origin` is the site the request says it came from, or null for none.
-  // `extra` is a field the form does not have, as a person who edits the page could add.
+  // `extra` is a field the form does not have, as a person who edits the page could add. The pressed button is sent this way.
+  // A box is ticked by listing its value under its name, such as `{ saving: [id] }`. With no list, the page's own ticks are sent.
   async submit(page, typed, { origin = this.origin, extra = {} } = {}) {
     const form = formWith(page.html, Object.keys(typed)[0]);
     if (!form) throw new Error(`The page at ${page.path} has no form with that field.`);
     const body = new FormData();
     for (const [name, value] of form.fields) body.append(name, name in typed ? typed[name] : value);
+    for (const box of form.boxes) {
+      const ticked = Array.isArray(typed[box.name]) ? typed[box.name].includes(box.value) : box.ticked;
+      if (ticked && !box.off) body.append(box.name, box.value);
+    }
     for (const [name, value] of Object.entries(extra)) body.append(name, value);
     const reply = await this.request(form.action || page.path, { method: 'POST', headers: origin === null ? {} : { origin }, body });
     const next = reply.headers.get('location');

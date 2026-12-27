@@ -1,1 +1,54 @@
-{}
+{
+  "first-saving": {
+    "Start": {
+      "call": "mockup",
+      "note": "The drawing shows the navigation before it was grouped. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Money": {
+      "call": "mockup",
+      "note": "The drawing shows the navigation before it was grouped. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Savings Set up": {
+      "call": "mockup",
+      "note": "The drawing has no Set up tag here. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Goals Set up": {
+      "call": "mockup",
+      "note": "The drawing has no Set up tag here. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Support": {
+      "call": "mockup",
+      "note": "The drawing shows the navigation before it was grouped. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Test Household": {
+      "call": "mockup",
+      "note": "The drawing does not show the household name in the top bar. Home shows it. The drawing waits for the owner's word to be redrawn."
+    }
+  },
+  "first-goal": {
+    "Already counts toward another goal": {
+      "call": "mockup",
+      "note": "The drawing shows a second saving that already counts toward another goal. During setup a household has one saving and no other goal, so the built form cannot show it. The test T35 covers it."
+    },
+    "Start": {
+      "call": "mockup",
+      "note": "The drawing shows the navigation before it was grouped. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Money": {
+      "call": "mockup",
+      "note": "The drawing shows the navigation before it was grouped. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Goals Set up": {
+      "call": "mockup",
+      "note": "The drawing has no Set up tag here. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Support": {
+      "call": "mockup",
+      "note": "The drawing shows the navigation before it was grouped. Home's navigation was built since. The drawing waits for the owner's word to be redrawn."
+    },
+    "Test Household": {
+      "call": "mockup",
+      "note": "The drawing does not show the household name in the top bar. Home shows it. The drawing waits for the owner's word to be redrawn."
+    }
+  }
+}

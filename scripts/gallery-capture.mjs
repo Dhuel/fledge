@@ -38,6 +38,10 @@ const SCREENS = [
     { id: 'home-phone-menu', name: 'Home on a first visit, as chosen, on a phone with the menu open', household: 'new', path: '/', act: OPEN_MENU, widths: [390] },
     { id: 'name-household', name: 'Name your household', household: 'new', path: '/set-up/household' },
   ] },
+  { feature: 'information-entry', states: [
+    { id: 'first-saving', name: 'Add your first saving', household: 'named', path: '/set-up/saving' },
+    { id: 'first-goal', name: 'Set your first goal', household: 'saving', path: '/set-up/goal', values: { 'saving name': 'Test Saving' } },
+  ] },
 ];
 
 // The blocks of words inside one element, in reading order. A block is an element that holds words of its own.

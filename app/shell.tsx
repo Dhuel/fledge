@@ -104,8 +104,9 @@ function Names({ person, household }: Readonly<{ person: string; household: stri
 }
 
 export function Shell({ person, setup, inView, children }: Readonly<{ person: Person; setup: Setup; inView: PageInView; children: ReactNode }>) {
-  // R21: Savings is switched on by step 2. R22: Goals is switched on by step 3, which is defined with its form.
-  const pages = { inView, savingsOn: setup.hasSaving, goalsOn: false };
+  // R21: Savings is switched on by step 2. R22: Goals is switched on by step 3.
+  // Step 3 is finished when setup has ended, whether the goal was saved or skipped (R49 of information-entry.md).
+  const pages = { inView, savingsOn: setup.hasSaving, goalsOn: setup.ended };
   const names = <Names person={person.name} household={setup.household.name} />;
   return (
     <div className="shell">

@@ -54,10 +54,10 @@ const setName = (client, id, name) => client.query('select name_household($1, $2
 
 test('the second versioned script adds the record of changes, and the first script is not edited', async () => {
   const { versionFiles } = await import('../scripts/db-apply.mjs');
-  assert.deepEqual(versionFiles(), ['001-sign-in.sql', '002-home-first-visit.sql']);
+  assert.deepEqual(versionFiles().slice(0, 2), ['001-sign-in.sql', '002-home-first-visit.sql']);
   const tables = (await rows("select table_name from information_schema.tables where table_schema = 'public' order by 1")).map((r) => r.table_name);
   assert.ok(tables.includes('change_log'), 'the record of changes is made');
-  assert.ok(!tables.includes('savings'), 'the savings table waits for the script that needs it');
+  assert.doesNotMatch(readFileSync('db/versions/002-home-first-visit.sql', 'utf8'), /\bsavings\b/, 'the savings table is left to the script that needs it, the third');
   const columns = (await rows("select column_name from information_schema.columns where table_name = 'change_log' order by ordinal_position")).map((r) => r.column_name);
   assert.deepEqual(columns, ['id', 'household_id', 'person_id', 'changed_at', 'item', 'field', 'before', 'after'], 'the columns in part 6 of the specification');
   assert.doesNotMatch(readFileSync('db/versions/001-sign-in.sql', 'utf8'), /change_log|name_household/, 'the first script is as it was');
@@ -187,13 +187,13 @@ test('the app names a household through the database rules, and reads what setup
   const mine = await household('through-the-app');
   const theirs = await household('through-the-app-theirs', 'Test Household Not Mine');
   const pool = ready().app;
-  assert.deepEqual(await setupOf(pool, mine.personId), { household: { id: mine.id, name: null }, hasSaving: false });
+  assert.deepEqual(await setupOf(pool, mine.personId), { household: { id: mine.id, name: null }, hasSaving: false, ended: false });
   assert.equal(await setupOf(pool, randomUUID()), null, 'a person in no household has no setup');
   assert.deepEqual(await nameHousehold(pool, mine.personId, mine.id, '   '), { saved: false, problem: 'empty' });
   assert.deepEqual(await nameHousehold(pool, mine.personId, mine.id, 'x'.repeat(61)), { saved: false, problem: 'long' });
   assert.deepEqual(await nameHousehold(pool, mine.personId, mine.id, ' Test Household Mine '), { saved: true, first: true, name: 'Test Household Mine' });
   assert.deepEqual(await nameHousehold(pool, mine.personId, mine.id, 'Test Household Mine Two'), { saved: true, first: false, name: 'Test Household Mine Two' });
-  assert.deepEqual(await setupOf(pool, mine.personId), { household: { id: mine.id, name: 'Test Household Mine Two' }, hasSaving: false });
+  assert.deepEqual(await setupOf(pool, mine.personId), { household: { id: mine.id, name: 'Test Household Mine Two' }, hasSaving: false, ended: false });
   await assert.rejects(nameHousehold(pool, mine.personId, theirs.id, 'Test Household Taken'), /not a member/);
   assert.equal(await nameOf(theirs.id), 'Test Household Not Mine');
 });

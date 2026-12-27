@@ -2,9 +2,10 @@ import type { Pool, PoolClient } from 'pg';
 
 export type Household = { id: string; name: string | null };
 
-// What Home needs to know to draw the setup steps. Which steps are finished is not stored:
-// it is worked out from whether a name and a saving exist (specification, part 6).
-export type Setup = { household: Household; hasSaving: boolean };
+// What Home needs to know to draw the setup steps. Steps 1 and 2 are not stored as finished:
+// each is worked out from whether a name and a saving exist (specification, part 6).
+// `ended` is read from the date setup ended (02_Specification/information-entry.md, R45).
+export type Setup = { household: Household; hasSaving: boolean; ended: boolean };
 
 // R34: a household name is at most 60 characters.
 export const NAME_LIMIT = 60;
@@ -27,7 +28,7 @@ export function readName(typed: string): { name: string } | { problem: NameProbl
 
 // Runs work for one person. The database is told who is asking for this one transaction,
 // and returns or changes only that person's rows. The rule is in the database (access rules).
-async function asPerson<T>(pool: Pool, personId: string, work: (client: PoolClient) => Promise<T>): Promise<T> {
+export async function asPerson<T>(pool: Pool, personId: string, work: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
   try {
     await client.query('begin');
@@ -43,11 +44,10 @@ async function asPerson<T>(pool: Pool, personId: string, work: (client: PoolClie
   }
 }
 
+const HOUSEHOLD_OF = 'from households h join household_members m on m.household_id = h.id where m.person_id = $1 order by m.joined_at limit 1';
+
 async function readHousehold(client: PoolClient, personId: string): Promise<Household | null> {
-  const { rows } = await client.query(
-    'select h.id, h.name from households h join household_members m on m.household_id = h.id where m.person_id = $1 order by m.joined_at limit 1',
-    [personId],
-  );
+  const { rows } = await client.query(`select h.id, h.name ${HOUSEHOLD_OF}`, [personId]);
   return rows[0] ? { id: rows[0].id, name: rows[0].name } : null;
 }
 
@@ -57,16 +57,17 @@ export function householdOf(pool: Pool, personId: string): Promise<Household | n
   return asPerson(pool, personId, (client) => readHousehold(client, personId));
 }
 
-// R3: the household a person belongs to, and whether it has a saving yet. Null for a person in no household.
-// The savings table is made by a later versioned script. Until it exists, no household has a saving.
+// R3: the household a person belongs to, whether it has a saving yet, and whether setup has ended.
+// Null for a person in no household. The third versioned script makes the savings table, so it always exists.
 export function setupOf(pool: Pool, personId: string): Promise<Setup | null> {
   return asPerson(pool, personId, async (client) => {
-    const household = await readHousehold(client, personId);
-    if (!household) return null;
-    const made = await client.query("select to_regclass('public.savings') is not null as made");
-    if (!made.rows[0].made) return { household, hasSaving: false };
-    const found = await client.query('select exists (select 1 from public.savings where household_id = $1) as has', [household.id]);
-    return { household, hasSaving: found.rows[0].has === true };
+    const { rows } = await client.query(
+      `select h.id, h.name, h.setup_ended_at is not null as ended,
+         exists (select 1 from public.savings s where s.household_id = h.id) as has ${HOUSEHOLD_OF}`,
+      [personId],
+    );
+    if (!rows[0]) return null;
+    return { household: { id: rows[0].id, name: rows[0].name }, hasSaving: rows[0].has === true, ended: rows[0].ended === true };
   });
 }
 

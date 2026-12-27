@@ -300,7 +300,8 @@ test('T24: the form saves the same way with page scripts on, and keeps what was 
   await tab.until("location.pathname === '/set-up/saving'", 'step 2 to open');
   assert.deepEqual(await app.rows('select name from households where id = $1', [householdId]), [{ name: 'Test Household With Scripts' }]);
   // Going back to Home without loading the page afresh still shows the step as Done, and the name in the top bar.
-  await tab.click('main a.back');
+  // Step 2 is its form now. "Cancel" on it is a link back to Home.
+  await tab.click('.acts a');
   await tab.until("location.pathname === '/' && Boolean(document.querySelector('ol.steps'))", 'Home to open');
   assert.equal(await tab.read(WORDS('ol.steps > li')), '1. Name your household Done Change');
   assert.ok((await tab.read(WORDS('.bar'))).startsWith('Test Household With Scripts'));
