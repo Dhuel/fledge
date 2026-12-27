@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { startApp, visibleText } from '../helpers/app.mjs';
 import { openBrowser } from '../helpers/browser.mjs';
-import { addSaving } from '../helpers/savings-stand-in.mjs';
+import { addSaving } from '../helpers/first-saving.mjs';
 
 const FORM = '/set-up/household';
 const NOTE = 'Each step switches on a page: step 2 Savings, step 3 Goals. A saved step can be changed.';

@@ -168,3 +168,12 @@ The owner answered the six questions of the specification by button, one at a ti
 - **A goal that is reached or past its date keeps the same row (Q51).** "Same row, no new wording". The amount still needed stops at zero, and the bar stops at full.
 - **The progress bar fills in green (Q52).** "Green". It is the green of the confirming line. Purple stays for the one filled button.
 - **The specification for Home once set up is approved.** "Approve". The owner approved it by button after the six answers were written in. Its build covers Home after setup, the five forms, and setup steps 2 and 3.
+### The clean-up review and questions
+
+The owner typed these to the overseer of all sections, which relayed them.
+
+- **A build gets a clean-up review before final approval.** "I want it to go through another review that's primarily focused on cleaning up the unnecessary code or items created wile working on the item". The same sentence goes on: "removing them, then ensuring that it still works as expected without those items." Also: "We want to limit the unnecessary and unused items." The Review stage gains a step for it, before the owner approves.
+- **A session may remove its own working files.** "yes, sessions can clear their own scratch". Anything a session did not make still needs the owner's word.
+- **Questions pass a reviewer before they reach the owner.** "I want questions to go through a reviewer before they come to me". The overseer of all sections checks each question against earlier answers and standing rules first.
+- **The Home and form drawings are redrawn with the built navigation.** The reviewer ruled this settled by the earlier "Redraw it", given for the same kind of difference. The owner sees the result at approval.
+- **An unknown saving or goal address gets a page with a way back.** The reviewer ruled this settled by the standing rule that no screen is a dead end.

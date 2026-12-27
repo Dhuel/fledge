@@ -105,6 +105,16 @@ The designs for Services, Database, Sign-in and the first-visit Home were all ap
 - **The database password is reset before the tables are applied.** It was shown on a screen in a private conversation while the database was being set up. The database is empty, so nothing is at risk, and the owner resets the password before any table or record goes in. The owner reset it on December 22, 2026, so this step is closed on the owner's word. Applying the tables is still its own step, asked for separately once the database is connected to Fledge.
 - **The database is connected to the right project.** The owner created it on December 21, 2026. It is connected to Fledge once the app has a project with the hosting provider, in this order: remove the first connection, set up the Fledge project, connect the database to it. The owner removed the first connection on December 22, 2026. The other two steps are open.
 
+## Carried to the next sprint
+
+Found in the review of the first build on December 27, 2026. None needs a decision now.
+
+- **A balance saved with an earlier date never shows.** Home shows the amount with the latest date. The balance form should say so when the date typed is earlier than the latest.
+- **Two savings with the same name look the same on Home.**
+- **Nothing shows that an older balance was kept.**
+- **A reached goal shows no sign that it is done.** This follows the owner's answer to Q51, and is raised again with the Goals page.
+- **An address that leads nowhere** is drawn and waits for the owner, then for its specification and build.
+
 ## Lessons so far
 
 Lessons are written at the sprint review. These are recorded early.

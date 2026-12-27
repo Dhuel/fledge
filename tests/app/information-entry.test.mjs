@@ -6,7 +6,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { formWith, startApp, visibleText } from '../helpers/app.mjs';
-import { addSaving } from '../helpers/savings-stand-in.mjs';
+import { addSaving } from '../helpers/first-saving.mjs';
 
 let app = null;
 let failure = null;

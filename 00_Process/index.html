@@ -46,10 +46,10 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 <p><a href="../01_Design/repository.html">Repository: what is in it</a></p>
 
 <ol class="strip">
-<li class="here"><b>01 Design</b><span class="muted">6 features here. 7 steps to leave.</span></li>
+<li class="here"><b>01 Design</b><span class="muted">7 features here. 7 steps to leave.</span></li>
 <li><b>02 Specification</b><span class="muted">0 features here. 5 steps to leave.</span></li>
 <li class="here"><b>03 Build</b><span class="muted">2 features here. 3 steps to leave.</span></li>
-<li class="here"><b>04 Review</b><span class="muted">2 features here. 3 steps to leave.</span></li>
+<li class="here"><b>04 Review</b><span class="muted">2 features here. 4 steps to leave.</span></li>
 <li><b>05 Release</b><span class="muted">0 features here. 3 steps to leave.</span></li>
 <li><b>06 Learn</b><span class="muted">0 features here. 2 steps to leave.</span></li>
 </ol>
@@ -198,11 +198,12 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 <h3>1. Sign-in screens</h3>
 <p class="muted">04 Review. 5 data items tracked</p>
 <p><span class="badge plain">Sprint 001, planning</span></p>
-<div class="bar" role="img" aria-label="3 of 3 steps complete"><span class="on"></span><span class="on"></span><span class="on"></span></div>
-<p><span class="badge ok">3 of 3 steps complete</span></p>
+<div class="bar" role="img" aria-label="3 of 4 steps complete"><span class="on"></span><span class="on"></span><span></span><span class="on"></span></div>
+<p><span class="badge wait">3 of 4 steps complete</span></p>
 <ul>
 <li class="done">Done 2026-12-22: Reviewed by an agent that did not write it (Reviewed by the overseer agent, which did not write it: every check run, the sign-in code read, four sign-ins tried)</li>
 <li class="done">Done 2026-12-26: Built screen checked against the numbered mockup (All five built screens opened beside their drawings at 1440 and 390 pixels. Each matches)</li>
+<li class="open">Open: Unused code and working files removed, then checked again</li>
 <li class="done">Done 2026-12-26: Owner approves the build (Approved by the owner. Not live)</li>
 </ul>
 <p><a href="../01_Design/screens/1-sign-in.html">See its design</a></p>
@@ -211,11 +212,12 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 <h3>2. Home on a first visit</h3>
 <p class="muted">04 Review. Follows Sign-in screens. 4 data items tracked</p>
 <p><span class="badge plain">Sprint 001, planning</span></p>
-<div class="bar" role="img" aria-label="3 of 3 steps complete"><span class="on"></span><span class="on"></span><span class="on"></span></div>
-<p><span class="badge ok">3 of 3 steps complete</span></p>
+<div class="bar" role="img" aria-label="3 of 4 steps complete"><span class="on"></span><span class="on"></span><span></span><span class="on"></span></div>
+<p><span class="badge wait">3 of 4 steps complete</span></p>
 <ul>
 <li class="done">Done 2026-12-23: Reviewed by an agent that did not write it (Reviewed by the overseer agent, which did not write it: every check run, the code and database script read, the screens opened)</li>
 <li class="done">Done 2026-12-26: Built screen checked against the numbered mockup (All six built screens match their drawings at 1440 and 390 pixels, shown in the gallery)</li>
+<li class="open">Open: Unused code and working files removed, then checked again</li>
 <li class="done">Done 2026-12-26: Owner approves the build (Approved by the owner. Not live)</li>
 </ul>
 <p><a href="../01_Design/screens/2-home-first-visit.html">See its design</a></p>
@@ -263,6 +265,23 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 </ul>
 <p><a href="../01_Design/screens/5-home-filled.html">See its design</a></p>
 </div>
+<div class="card">
+<h3>6. An address that leads nowhere</h3>
+<p class="muted">01 Design. Follows Home once set up. 2 data items tracked</p>
+<p><span class="badge plain">Not in a sprint yet</span></p>
+<div class="bar" role="img" aria-label="4 of 7 steps complete"><span></span><span></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+<p><span class="badge wait">4 of 7 steps complete</span></p>
+<ul>
+<li class="open">Open: Mockup agreed</li>
+<li class="open">Open: Open questions answered</li>
+<li class="done">Done 2026-12-27: Standards listed (Six standards listed on the record)</li>
+<li class="done">Done 2026-12-27: Who may see and change it is defined (Any signed-in person. It shows nothing from any household but the person's own names)</li>
+<li class="done">Done 2026-12-27: How its data is stored is defined (Two items, both read. Nothing new is stored)</li>
+<li class="done">Done 2026-12-27: Checked at desktop and phone widths (No sideways scroll at 1440 and 390 pixels, by the width check)</li>
+<li class="open">Open: Owner approves the design</li>
+</ul>
+<p><a href="../01_Design/screens/6-not-found.html">See its design</a></p>
+</div>
 </div>
 
 <h2>What each stage needs</h2>
@@ -272,7 +291,7 @@ th{border-top:0;font-size:12px;line-height:16px;text-transform:uppercase;color:#
 <tr><td>01 Design</td><td>Mockup agreed. Open questions answered. Standards listed. Who may see and change it is defined. How its data is stored is defined. Checked at desktop and phone widths. Owner approves the design.</td></tr>
 <tr><td>02 Specification</td><td>Requirements written. Acceptance tests described in words. Access rules written. Data model written. Owner approves the specification.</td></tr>
 <tr><td>03 Build</td><td>Tests written before the code. Tests pass. Automated checks pass.</td></tr>
-<tr><td>04 Review</td><td>Reviewed by an agent that did not write it. Built screen checked against the numbered mockup. Owner approves the build.</td></tr>
+<tr><td>04 Review</td><td>Reviewed by an agent that did not write it. Built screen checked against the numbered mockup. Unused code and working files removed, then checked again. Owner approves the build.</td></tr>
 <tr><td>05 Release</td><td>Release notes written. Release checklist done. Live and being watched.</td></tr>
 <tr><td>06 Learn</td><td>Lessons written down. Lessons fed back into Design.</td></tr>
 </tbody></table></div>

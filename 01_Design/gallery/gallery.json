@@ -1130,7 +1130,7 @@
         {
           "id": "first-saving",
           "name": "Add your first saving",
-          "drawingHash": "606072bcbde9e5b6",
+          "drawingHash": "f37a4a382e30c094",
           "pictures": {
             "390": "first-saving.390.png",
             "1440": "first-saving.1440.png",
@@ -1166,24 +1166,45 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
               "status": "same"
             },
             {
               "kind": "Text",
-              "text": "Savings",
+              "text": "Money",
               "status": "same"
             },
             {
               "kind": "Text",
-              "text": "Goals",
+              "text": "Savings Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
               "kind": "Link",
               "text": "Settings",
               "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
             },
             {
               "kind": "Text",
@@ -1250,43 +1271,13 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Savings Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Goals Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Test Household",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "first-goal",
           "name": "Set your first goal",
-          "drawingHash": "1a5a16bb8a41ae03",
+          "drawingHash": "c8a6b11fa700081f",
           "pictures": {
             "390": "first-goal.390.png",
             "1440": "first-goal.1440.png",
@@ -1322,8 +1313,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -1333,13 +1334,24 @@
             },
             {
               "kind": "Text",
-              "text": "Goals",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
               "kind": "Link",
               "text": "Settings",
               "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
             },
             {
               "kind": "Text",
@@ -1438,38 +1450,13 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Goals Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Test Household",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "entry-name-household",
           "name": "Name your household",
-          "drawingHash": "e05f6431fc47e053",
+          "drawingHash": "2f08dfac6c6bd65d",
           "pictures": {
             "390": "entry-name-household.390.png",
             "1440": "entry-name-household.1440.png",
@@ -1505,18 +1492,33 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
               "status": "same"
             },
             {
               "kind": "Text",
-              "text": "Savings",
+              "text": "Money",
               "status": "same"
             },
             {
               "kind": "Text",
-              "text": "Goals",
+              "text": "Savings Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
@@ -1564,38 +1566,13 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Savings Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Goals Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "entry-home-named",
           "name": "Home with 1 of 3 steps done",
-          "drawingHash": "e35776085e75958c",
+          "drawingHash": "b8863dd5991cd981",
           "pictures": {
             "390": "entry-home-named.390.png",
             "1440": "entry-home-named.1440.png",
@@ -1612,7 +1589,7 @@
             ],
             "drawing": [
               874,
-              425
+              442
             ]
           },
           "fits": {
@@ -1631,18 +1608,33 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
               "status": "same"
             },
             {
               "kind": "Text",
-              "text": "Savings",
+              "text": "Money",
               "status": "same"
             },
             {
               "kind": "Text",
-              "text": "Goals",
+              "text": "Savings Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
@@ -1673,8 +1665,8 @@
               "status": "same"
             },
             {
-              "kind": "Heading",
-              "text": "Set up",
+              "kind": "Text",
+              "text": "Set up?",
               "status": "same"
             },
             {
@@ -1711,43 +1703,13 @@
               "kind": "Link",
               "text": "Set a goal",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Savings Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Goals Set up",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
-            },
-            {
-              "kind": "Button",
-              "text": "?",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "entry-home-set-up",
           "name": "Home once set up",
-          "drawingHash": "507e884305869749",
+          "drawingHash": "efcd0569b56891d1",
           "pictures": {
             "390": "entry-home-set-up.390.png",
             "1440": "entry-home-set-up.1440.png",
@@ -1783,8 +1745,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -1795,6 +1767,11 @@
             {
               "kind": "Link",
               "text": "Goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
@@ -1945,28 +1922,13 @@
               "kind": "Link",
               "text": "Edit goal",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "entry-home-no-goal",
           "name": "Home once set up, with no goal yet",
-          "drawingHash": "1b1894e3dade4437",
+          "drawingHash": "fe1521e2ddf1ed5d",
           "pictures": {
             "390": "entry-home-no-goal.390.png",
             "1440": "entry-home-no-goal.1440.png",
@@ -2002,8 +1964,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -2014,6 +1986,11 @@
             {
               "kind": "Link",
               "text": "Goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
@@ -2150,28 +2127,13 @@
               "kind": "Text",
               "text": "No goal yet. A goal has a name, a target amount and a date, and your savings can count toward it.",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "add-saving",
           "name": "Add a saving",
-          "drawingHash": "5b956052da777719",
+          "drawingHash": "0c550cc15224a24d",
           "pictures": {
             "390": "add-saving.390.png",
             "1440": "add-saving.1440.png",
@@ -2207,8 +2169,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -2222,9 +2194,20 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Settings",
               "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
             },
             {
               "kind": "Text",
@@ -2307,33 +2290,13 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Test Household",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "update-balance",
           "name": "Update the balance",
-          "drawingHash": "831f87d447bba547",
+          "drawingHash": "3b9ac9f26c087b9c",
           "pictures": {
             "390": "update-balance.390.png",
             "1440": "update-balance.1440.png",
@@ -2369,8 +2332,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -2384,9 +2357,20 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Settings",
               "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
             },
             {
               "kind": "Text",
@@ -2444,33 +2428,13 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Test Household",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "edit-saving",
           "name": "Edit the saving",
-          "drawingHash": "21ad9e7075fff618",
+          "drawingHash": "da2782bb0b766779",
           "pictures": {
             "390": "edit-saving.390.png",
             "1440": "edit-saving.1440.png",
@@ -2506,8 +2470,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -2521,9 +2495,20 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Settings",
               "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
             },
             {
               "kind": "Text",
@@ -2582,33 +2567,13 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Test Household",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "add-goal",
           "name": "Add a goal",
-          "drawingHash": "945da5be2fa484d8",
+          "drawingHash": "e84e350cdb649b45",
           "pictures": {
             "390": "add-goal.390.png",
             "1440": "add-goal.1440.png",
@@ -2644,8 +2609,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -2659,9 +2634,20 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Settings",
               "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
             },
             {
               "kind": "Text",
@@ -2755,33 +2741,13 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Test Household",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "edit-goal",
           "name": "Edit the goal",
-          "drawingHash": "ecc0af6edd621bb8",
+          "drawingHash": "7e4f837d48aef98a",
           "pictures": {
             "390": "edit-goal.390.png",
             "1440": "edit-goal.1440.png",
@@ -2817,8 +2783,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -2832,9 +2808,20 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Settings",
               "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
             },
             {
               "kind": "Text",
@@ -2929,26 +2916,6 @@
               "kind": "Link",
               "text": "Cancel",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Test Household",
-              "status": "extra"
             }
           ]
         }
@@ -2960,7 +2927,7 @@
         {
           "id": "home-set-up",
           "name": "Home once set up",
-          "drawingHash": "507e884305869749",
+          "drawingHash": "efcd0569b56891d1",
           "pictures": {
             "390": "home-set-up.390.png",
             "1440": "home-set-up.1440.png",
@@ -2996,8 +2963,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -3008,6 +2985,11 @@
             {
               "kind": "Link",
               "text": "Goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
@@ -3158,28 +3140,13 @@
               "kind": "Link",
               "text": "Edit goal",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "home-no-goal",
           "name": "Home once set up, with no goal yet",
-          "drawingHash": "1b1894e3dade4437",
+          "drawingHash": "fe1521e2ddf1ed5d",
           "pictures": {
             "390": "home-no-goal.390.png",
             "1440": "home-no-goal.1440.png",
@@ -3215,8 +3182,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -3227,6 +3204,11 @@
             {
               "kind": "Link",
               "text": "Goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
@@ -3363,28 +3345,13 @@
               "kind": "Text",
               "text": "No goal yet. A goal has a name, a target amount and a date, and your savings can count toward it.",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
             }
           ]
         },
         {
           "id": "home-later",
           "name": "Home once set up, on a later visit",
-          "drawingHash": "032bed8893a17729",
+          "drawingHash": "bf7999ef663a44e2",
           "pictures": {
             "390": "home-later.390.png",
             "1440": "home-later.1440.png",
@@ -3420,8 +3387,18 @@
               "status": "same"
             },
             {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
               "kind": "Link",
               "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
               "status": "same"
             },
             {
@@ -3432,6 +3409,11 @@
             {
               "kind": "Link",
               "text": "Goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
               "status": "same"
             },
             {
@@ -3572,21 +3554,6 @@
               "kind": "Link",
               "text": "Edit goal",
               "status": "same"
-            },
-            {
-              "kind": "Text",
-              "text": "Start",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Money",
-              "status": "extra"
-            },
-            {
-              "kind": "Text",
-              "text": "Support",
-              "status": "extra"
             }
           ]
         }

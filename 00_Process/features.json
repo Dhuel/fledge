@@ -690,6 +690,49 @@
         }
       ],
       "design": "screens/5-home-filled.html"
+    },
+    {
+      "id": "not-found",
+      "title": "An address that leads nowhere",
+      "stage": "01_Design",
+      "steps": {
+        "01_Design": {
+          "standards-listed": {
+            "done": "2026-12-27",
+            "note": "Six standards listed on the record"
+          },
+          "access-defined": {
+            "done": "2026-12-27",
+            "note": "Any signed-in person. It shows nothing from any household but the person's own names"
+          },
+          "data-defined": {
+            "done": "2026-12-27",
+            "note": "Two items, both read. Nothing new is stored"
+          },
+          "widths-checked": {
+            "done": "2026-12-27",
+            "note": "No sideways scroll at 1440 and 390 pixels, by the width check"
+          }
+        }
+      },
+      "group": "Screens",
+      "order": 6,
+      "after": "home-set-up",
+      "data": [
+        {
+          "item": "The household's name",
+          "use": "Shown, when the person is in a household",
+          "source": "From the household",
+          "stored": "Read from households"
+        },
+        {
+          "item": "The person's name",
+          "use": "Shown, when the navigation shows",
+          "source": "From Google at sign-in",
+          "stored": "Read from people"
+        }
+      ],
+      "design": "screens/6-not-found.html"
     }
   ]
 }

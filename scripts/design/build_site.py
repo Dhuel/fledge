@@ -255,6 +255,7 @@ import logo_usage as logo
 import screen_entry as entry
 import home_filled as filled
 import home_options as opts
+import not_found as lost
 proc = os.path.join(_ROOT, '00_Process')
 feats = {f['id']: f for f in json.load(open(os.path.join(proc, 'features.json'), encoding='utf-8'))['features']}
 tpl = open(os.path.join(HERE, 'doc_template.html'), encoding='utf-8').read()
@@ -314,6 +315,7 @@ dt_hf, n_hf = data_table('home-first-visit')
 dt_ie, n_ie = data_table('information-entry')
 dt_hs, n_hs = data_table('home-set-up')
 dt_fl, n_fl = data_table('home-filled')
+dt_nf, n_nf = data_table('not-found')
 h_proc = hist('process')
 h_proc = h_proc.replace('</ol>', '<li>Now: the hub became a short index, and each decision moved to its own page. Feedback: the index should summarize and link, and each decision needs its own record.</li></ol>')
 h_proc = h_proc.replace('<li>This page. Each section', '<li>One long page. Each section').replace('<li>Now: design first', '<li>Design first')
@@ -478,6 +480,20 @@ PAGES = [
          + blk('Questions, parked', filled.questions(), '3 questions, set aside with the record', False, 'questions')
          + blk('Data this step uses', dt_fl, '%d items' % n_fl)
          + blk('How it got here', '<ol><li>Home once set up was approved in its first state: one saving and one goal, or no goal yet.</li><li>The owner asked to see Home with everything entered before building. The full state was drawn, wide and on a phone, with one note open.</li><li>Now: parked by the owner until after the first build. The remaining states are not drawn.</li></ol>', '3 versions, oldest first', False)),
+    dict(k='d16', path='screens/6-not-found.html', group='Screens', code='D16', title='6. An address that leads nowhere',
+         status=('Proposed', 'd-park'), outcome='Drawn so that no address is a dead end. It waits for the owner', decided='', when='Drawn: December 27, 2026', css=entry.CSS + lost.CSS,
+         body=record([
+             ('Where it sits', 'Sixth. It is what a signed-in person sees at an address with no page.'),
+             ('Why it is drawn now', 'The review of the first build found that a saving or a goal that does not exist shows a bare page with no way back.'),
+             ('What decides it', 'The standing rule that no screen is a dead end. The owner has not yet seen these drawings, and nothing here is approved.'),
+             ('What is not built', 'This screen. It gets a specification and a build after the owner approves it.'),
+         ]) + blk('Mockups', lost.mockups(), '4 drawings: with and without the navigation, wide and on a phone', True, 'mockups')
+         + blk('What this record covers', lost.scope(), 'what it covers and what it leaves out', True, 'scope')
+         + blk('What a person can do here', lost.actions(), 'every action, with where it leads', True, 'actions')
+         + blk('Measurements', lost.measurements(), '6 measurements', True, 'measurements')
+         + blk('Contrast', lost.contrast(), '6 pairings measured', True, 'contrast')
+         + blk('Data this step uses', dt_nf, '%d items' % n_nf)
+         + blk('How it got here', '<ol><li>The first build left an unknown address to the software underneath, which shows a page with no way back.</li><li>Now: two screens drawn, one inside the app frame and one without it. They wait for the owner.</li></ol>', '2 versions, oldest first', False)),
     dict(k='d15', path='screens/home-first-visit-options.html', group='Screens', code='D15', title='Home on a first visit: options',
          status=('Chosen', 'd-park'), outcome='The owner chose option B with three things removed. It is now the approved first-visit Home', decided='', when='Chosen: December 22, 2026', css=css_new + '\n' + entry.CSS + opts.CSS,
          body=record([
@@ -576,7 +592,7 @@ PAGES = [
 ]
 
 _sp = json.load(open(os.path.join(proc, 'sprints.json'), encoding='utf-8'))
-FEAT = {'f1': 'database', 'f2': 'services', 'd1': 'name-and-logo', 'd3': 'colors', 'logo': 'logo-usage', 'd6': 'sign-in', 'd4': 'home-first-visit', 'd8': 'information-entry', 'd5': 'home-set-up', 'd14': 'home-filled'}
+FEAT = {'f1': 'database', 'f2': 'services', 'd1': 'name-and-logo', 'd3': 'colors', 'logo': 'logo-usage', 'd6': 'sign-in', 'd4': 'home-first-visit', 'd8': 'information-entry', 'd5': 'home-set-up', 'd14': 'home-filled', 'd16': 'not-found'}
 _ST = {'planning': 'planning', 'active': 'in progress', 'closed': 'closed'}
 
 
@@ -637,6 +653,7 @@ STDS = {
     'd8': entry.STANDARDS,
     'd5': entry.HOME_STANDARDS,
     'd14': filled.STANDARDS,
+    'd16': lost.STANDARDS,
     'd4': ['The current step has the only filled button, and a thicker outline.',
            'Explanation sits behind a "?" that opens on tap, on Enter or Space, and on hover.',
            'A drawing shows the form each step opens.',
@@ -648,7 +665,7 @@ def standards_block(k):
     if k not in STDS:
         return ''
     items = ''.join('<li>%s</li>' % s for s in STDS[k])
-    return blk('Standards it must meet', '<ul style="margin:0;padding-left:18px">%s</ul>' % items, ('%d standards' if k in ('d8', 'd5', 'd14') else '%d standards, from the planning decisions') % len(STDS[k]), True, 'standards')
+    return blk('Standards it must meet', '<ul style="margin:0;padding-left:18px">%s</ul>' % items, ('%d standards' if k in ('d8', 'd5', 'd14', 'd16') else '%d standards, from the planning decisions') % len(STDS[k]), True, 'standards')
 
 
 def sprint_badge(k):

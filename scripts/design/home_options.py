@@ -3,37 +3,17 @@
 # No figure is invented: where a figure will appear later, the drawing says that none exists yet.
 import logo_usage as logo
 import screen_entry as entry
-from screen_entry import ph, fig, FIELD_H, TEXT, WHITE, MUTED, PURPLE, PAGE, FIELD_EDGE, LINE, BLUE, MENU, CHEV, CHEV_UP
+from screen_entry import ph, fig, navs, Q_BOX, Q_DOT, FIELD_H, TEXT, WHITE, MUTED, PURPLE, PAGE, FIELD_EDGE, LINE, BLUE, MENU, CHEV, CHEV_UP
 
 PAGE_NO = 'options'
 TINT = '#f6effd'                                # purple at 7 percent on white, worked out so contrast can be measured
 ACTION_W = 224                                  # the column that holds each row's button
-Q_BOX, Q_DOT = 44, 20
-
-ICON = {
-    'Home': '<path d="M4 11L12 4L20 11V20H14V14H10V20H4Z"/>',
-    'Savings': '<path d="M4 8H20V19H4Z M4 8L7 5H17L20 8 M15 13.5H17"/>',
-    'Goals': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
-    'Settings': '<circle cx="12" cy="12" r="3"/><path d="M12 3V6 M12 18V21 M3 12H6 M18 12H21 M5.6 5.6L7.8 7.8 M16.2 16.2L18.4 18.4 M5.6 18.4L7.8 16.2 M16.2 7.8L18.4 5.6"/>',
-}
-GROUPS = (('Start', ('Home',)), ('Money', ('Savings', 'Goals')), ('Support', ('Settings',)))
 
 CSS = '''
-.mk-entry.opt .side{gap:20px}
-.mk-entry.opt .grp{display:flex;flex-direction:column;gap:4px}
-.mk-entry.opt .grp + .grp{border-top:1px solid %(line)s;padding-top:16px}
-.mk-entry.opt .gh{padding:0 12px 4px;font-size:12px;line-height:16px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:%(muted)s}
-.mk-entry.opt .nav{gap:12px}
-.mk-entry.opt .nav svg{width:16px;height:16px;flex:none}
-.mk-entry.opt .nav .pill{margin-left:auto;border:1px solid %(edge)s;border-radius:6px;padding:0 6px;font-size:12px;line-height:20px;font-weight:600;color:%(muted)s;background:#fff}
-.mk-entry.opt .full{width:100%%;display:flex;flex-direction:column;gap:16px}
-.mk-entry.opt .head{border-bottom:1px solid %(line)s;padding-bottom:16px}
 .mk-entry.opt .sech .cnt{margin-right:auto;margin-left:8px}
 .mk-entry.opt .setup{max-width:none}
 .mk-entry.opt .item .btn{flex:0 0 %(action)dpx}
 .mk-entry.opt.phone .item .btn{flex:1 0 100%%}
-.mk-entry.opt .q{width:%(qbox)dpx;height:%(qbox)dpx;margin:-10px 0;display:inline-flex;align-items:center;justify-content:center;flex:none;position:relative}
-.mk-entry.opt .q i{width:%(qdot)dpx;height:%(qdot)dpx;border:1px solid %(edge)s;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;line-height:1;font-weight:600;color:%(muted)s;background:#fff}
 .mk-entry.opt .q.open i{border-color:%(blue)s;color:%(blue)s;box-shadow:0 0 0 2px %(blue)s}
 .mk-entry.opt .tipf{position:absolute;top:40px;left:0;z-index:2;width:260px;border:1px solid %(edge)s;border-radius:6px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:20px;font-weight:400;color:%(text)s;text-transform:none;letter-spacing:0}
 .mk-entry.opt .tipf .btn{align-self:flex-start}
@@ -57,25 +37,11 @@ CSS = '''
 .o-frame{max-width:none}
 .o-tag{display:inline-flex;align-items:center;min-height:24px;border:1px solid %(purple)s;border-radius:6px;padding:2px 8px;font-size:12px;line-height:16px;font-weight:600;color:%(purple)s;background:#fff;margin-right:8px}
 .o-wrap{max-width:390px}
-''' % dict(line=LINE, muted=MUTED, edge=FIELD_EDGE, action=ACTION_W, qbox=Q_BOX, qdot=Q_DOT, blue=BLUE, text=TEXT, fh=FIELD_H, tint=TINT, purple=PURPLE)
+''' % dict(line=LINE, muted=MUTED, edge=FIELD_EDGE, action=ACTION_W, blue=BLUE, text=TEXT, fh=FIELD_H, tint=TINT, purple=PURPLE)
 
 STEPS = (('Name your household', 'step 1'), ('Add a saving', 'step 2'), ('Set a goal', 'step 3'))
 STEP_TITLES = ('Name your household', 'Add your first saving', 'Set your first goal')
 HELP = 'Three steps. Each one switches on a page. A step can be changed after it is saved.'
-
-
-def svg(name):
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % ICON[name]
-
-
-def navs(tall=False, done=0):
-    """The grouped navigation: a small heading for each group, an icon for each link, and a label on a page not yet switched on."""
-    out = []
-    for head, names in GROUPS:
-        links = ''.join('<span class="nav%s"%s>%s%s%s</span>' % (' on' if n == 'Home' else '', ' style="min-height:%dpx"' % FIELD_H if tall else '', svg(n), n,
-                                                               '<span class="pill">Set up</span>' if (n == 'Savings' and done < 2) or n == 'Goals' else '') for n in names)
-        out.append('<div class="grp"><span class="gh">%s</span>%s</div>' % (head, links))
-    return ''.join(out)
 
 
 def q(opened=False):

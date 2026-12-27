@@ -1,5 +1,5 @@
 // Gives a household a saving without going through the step 2 form, for the tests of Home and for the gallery.
-// The savings table is made by the third versioned script. This file once made a stand-in for it, and keeps its name.
+// The savings table is made by the third versioned script.
 // The row is written as the database owner. Nothing here reaches a real database.
 
 // Gives one household a saving named "Test Saving", with one balance of 100.00 dated yesterday.

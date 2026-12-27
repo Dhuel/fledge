@@ -16,6 +16,7 @@ PAGE_PAD_WIDE, PAGE_PAD_PHONE = 32, 16
 NAV_W = 256
 FOLD_AT = 1024                                  # below this width the navigation folds into a menu button
 TOP_PAD = 12
+Q_BOX, Q_DOT = 44, 20                            # the area a finger or a key reaches, and the circle that is drawn
 ANSWERED = 'December 21, 2026'
 TITLE_PX, TITLE_LINE = 24, 32
 
@@ -23,7 +24,6 @@ CSS = '''
 .mk-entry{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:%(text)s;background:%(page)s;display:flex;flex-wrap:wrap;align-items:stretch}
 .mk-entry *{box-sizing:border-box}
 .mk-entry .side{flex:1 0 %(nav)dpx;max-width:100%%;background:#fff;border-right:1px solid %(line)s;padding:20px 16px;display:flex;flex-direction:column;gap:24px}
-.mk-entry .navs{display:flex;flex-direction:column;gap:4px}
 .mk-entry .nav{display:flex;align-items:center;min-height:%(fh)dpx;padding:0 12px;border-radius:6px;font-size:14px;font-weight:600;color:%(muted)s}
 .mk-entry .nav.on{background:#f1f5f9;color:%(text)s}
 .mk-entry .main{flex:999 1 320px;min-width:0;display:flex;flex-direction:column}
@@ -98,7 +98,18 @@ CSS = '''
 .e-fig figcaption{font-size:13px;line-height:20px;color:%(muted)s}
 .e-fig .d-frame{border-radius:6px}
 .e-h{margin:20px 0 8px;font-size:16px;line-height:24px;font-weight:600}
-''' % dict(text=TEXT, page=PAGE, nav=NAV_W, line=LINE, muted=MUTED, padw=PAGE_PAD_WIDE, padp=PAGE_PAD_PHONE, title=TITLE_PX, titlel=TITLE_LINE,
+.mk-entry .side{gap:20px}
+.mk-entry .grp{display:flex;flex-direction:column;gap:4px}
+.mk-entry .grp + .grp{border-top:1px solid %(line)s;padding-top:16px}
+.mk-entry .gh{padding:0 12px 4px;font-size:12px;line-height:16px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:%(muted)s}
+.mk-entry .nav{gap:12px}
+.mk-entry .nav svg{width:16px;height:16px;flex:none}
+.mk-entry .nav .pill{margin-left:auto;border:1px solid %(edge)s;border-radius:6px;padding:0 6px;font-size:12px;line-height:20px;font-weight:600;color:%(muted)s;background:#fff}
+.mk-entry .full{width:100%%;display:flex;flex-direction:column;gap:16px}
+.mk-entry .full > .head{border-bottom:1px solid %(line)s;padding-bottom:16px}
+.mk-entry .q{width:%(qbox)dpx;height:%(qbox)dpx;margin:-10px 0;display:inline-flex;align-items:center;justify-content:center;flex:none;position:relative}
+.mk-entry .q i{width:%(qdot)dpx;height:%(qdot)dpx;border:1px solid %(edge)s;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;line-height:1;font-weight:600;color:%(muted)s;background:#fff}
+''' % dict(text=TEXT, page=PAGE, nav=NAV_W, qbox=Q_BOX, qdot=Q_DOT, line=LINE, muted=MUTED, padw=PAGE_PAD_WIDE, padp=PAGE_PAD_PHONE, title=TITLE_PX, titlel=TITLE_LINE,
            cardmax=CARD_MAX, cardpad=CARD_PAD, gapf=GAP_FIELDS, gapl=GAP_LABEL, label=LABEL_PX, labell=LABEL_LINE, fh=FIELD_H, edge=FIELD_EDGE,
            fr=FIELD_RADIUS, fp=FIELD_PAD, red=RED, toppad=TOP_PAD, green=GREEN, blue=BLUE, hint=HINT_PX, hintl=HINT_LINE, gapb=GAP_BUTTONS, purple=PURPLE)
 
@@ -111,6 +122,33 @@ WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 
 
 SCREENS = []                                    # (page, screen name, [(action, where it leads)]) for every drawing
+
+
+ICON = {
+    'Home': '<path d="M4 11L12 4L20 11V20H14V14H10V20H4Z"/>',
+    'Savings': '<path d="M4 8H20V19H4Z M4 8L7 5H17L20 8 M15 13.5H17"/>',
+    'Goals': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+    'Settings': '<circle cx="12" cy="12" r="3"/><path d="M12 3V6 M12 18V21 M3 12H6 M18 12H21 M5.6 5.6L7.8 7.8 M16.2 16.2L18.4 18.4 M5.6 18.4L7.8 16.2 M16.2 7.8L18.4 5.6"/>',
+}
+GROUPS = (('Start', ('Home',)), ('Money', ('Savings', 'Goals')), ('Support', ('Settings',)))
+
+def svg(name):
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % ICON[name]
+
+
+def navs(tall=False, done=0, on='Home'):
+    """The grouped navigation: a small heading for each group, an icon for each link, and a label on a page not yet switched on.
+    `done` is how many setup steps are saved. Once setup has ended it is 3, and no label shows.
+    `on` is the page a person is on, or None on a screen that is none of the four."""
+    out = []
+    for head, names in GROUPS:
+        links = ''.join('<span class="nav%s"%s>%s%s%s</span>' % (' on' if n == on else '', ' style="min-height:%dpx"' % FIELD_H if tall else '', svg(n), n,
+                                                               '<span class="pill">Set up</span>' if (n == 'Savings' and done < 2) or (n == 'Goals' and done < 3) else '') for n in names)
+        out.append('<div class="grp"><span class="gh">%s</span>%s</div>' % (head, links))
+    return ''.join(out)
+
+
+Q_MARK = '<span class="q" role="img" aria-label="More about setup"><i>?</i></span>'
 
 
 def attrs(page, name, leads):
@@ -154,14 +192,15 @@ def form_body(crumb, title, fields, primary, extra=''):
             '<div class="acts"><span class="btn pri">%s</span>%s<span class="btn">Cancel</span></div></div>' % (crumb, title, ''.join(fields), primary, more))
 
 
-def frame(crumb, title, fields, primary, leads, page='3', phone=False, menu_open=False, extra=''):
-    """A form screen. `leads` says where each button goes; `extra` is a third button, drawn between the other two."""
-    navs = '<span class="nav on">Home</span><span class="nav">Savings</span><span class="nav">Goals</span><span class="nav">Settings</span>'
-    side = '<div class="side">%s<div class="navs">%s</div></div>' % (logo.lockup_html(), navs)
+def frame(crumb, title, fields, primary, leads, page='3', phone=False, menu_open=False, extra='', done=3):
+    """A form screen. `leads` says where each button goes; `extra` is a third button, drawn between the other two.
+    `done` is how many setup steps are saved: the household name shows once step 1 is saved."""
+    who = (ph('household name') if done else '') + ph('name from Google')
+    side = '<div class="side">%s%s</div>' % (logo.lockup_html(), navs(done=done))
     top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV_UP if menu_open else CHEV)
     panel = ('<div class="panel">%s<div class="who">%s<span class="btn" style="min-height:%dpx;padding:4px 12px">Sign out</span></div></div>'
-             % (navs, ph('name from Google'), FIELD_H)) if menu_open else ''
-    bar = '<div class="bar">%s<span class="btn" style="padding:4px 12px">Sign out</span></div>' % ph('name from Google')
+             % (navs(tall=True, done=done), who, FIELD_H)) if menu_open else ''
+    bar = '<div class="bar">%s<span class="btn" style="padding:4px 12px">Sign out</span></div>' % who
     body = '<div class="body">%s</div>' % form_body(crumb, title, fields, primary, extra)
     return ('<div class="d-frame"%s inert><div class="mk-entry%s">%s%s%s<div class="main">%s%s</div></div></div>'
             % (attrs(page, title, leads + [OUT_NAV, OUT_SIGN]), ' phone' if phone else '', top, panel, side, bar, body))
@@ -171,13 +210,10 @@ def step(n):
     return 'Home / Set up / Step %d of 3' % n
 
 
-NAVS = '<span class="nav on">Home</span><span class="nav">Savings</span><span class="nav">Goals</span><span class="nav">Settings</span>'
-
-
-def shell(body, page, name, leads, phone=False, household=False):
-    """The app frame around a screen: navigation column when wide, top bar with a menu button on a phone."""
-    side = '<div class="side">%s<div class="navs">%s</div></div>' % (logo.lockup_html(), NAVS)
-    top = '<div class="top">%s<span class="menu">%sHome%s</span></div>' % (logo.tile_html(logo.TILE), MENU, CHEV)
+def shell(body, page, name, leads, phone=False, household=False, done=3, current='Home'):
+    """The app frame around a screen: grouped navigation when wide, top bar with a menu button on a phone."""
+    side = '<div class="side">%s%s</div>' % (logo.lockup_html(), navs(done=done, on=current))
+    top = '<div class="top">%s<span class="menu">%s%s%s</span></div>' % (logo.tile_html(logo.TILE), MENU, current or 'Menu', CHEV)
     bar = '<div class="bar">%s%s<span class="btn" style="padding:4px 12px">Sign out</span></div>' % (ph('household name') if household else '', ph('name from Google'))
     return ('<div class="d-frame"%s inert><div class="mk-entry%s">%s%s<div class="main">%s<div class="body">%s</div></div></div></div>'
             % (attrs(page, name, leads + [OUT_NAV, OUT_SIGN]), ' phone' if phone else '', top, side, bar, body))
@@ -198,11 +234,12 @@ def home_partial(done, page='3', phone=False):
             rows.append('<div class="item nx" aria-current="step"><div class="txt"><p class="tt">%s</p></div><span class="btn pri">%s</span></div>' % (title, action))
         else:
             rows.append('<div class="item"><div class="txt"><p class="tt">%s</p></div><span class="btn">%s</span></div>' % (title, action))
-    body = ('<div><h3 class="w">Home</h3></div>'
-            '<div class="setup"><div class="sethead">Set up</div>%s</div>' % ''.join(rows))
+    body = ('<div class="full"><div class="head"><h3 class="w">Home</h3></div>'
+            '<div class="setup"><div class="sethead"><span style="display:flex;align-items:center;gap:4px">Set up%s</span></div>%s</div></div>' % (Q_MARK, ''.join(rows)))
     leads = [('Change', 'that step, opened with its saved values')] if done else []
     leads += [(SETUP_STEPS[i][2], 'step %d' % (i + 1)) for i in range(done, 3)]
-    return shell(body, page, 'Home with %d of 3 steps done' % done, leads, phone, household=done > 0)
+    leads.append(('The ?', 'the same Home, with a short note floating over it'))
+    return shell(body, page, 'Home with %d of 3 steps done' % done, leads, phone, household=done > 0, done=done)
 
 
 def home_setup(page, phone=False, note=True, goal=True):
@@ -320,9 +357,9 @@ def mockups():
     s2 = [('Save and continue', 'step 3'), ('Cancel', 'Home, where step 1 is ticked')]
     s3 = [('Save and finish', 'Home once set up'), ('Skip for now', 'Home once set up, with no goal yet'), ('Cancel', 'Home, where two steps are ticked')]
     setup = ('<h3 class="e-h">During setup</h3><div class="e-frames">'
-             + fig(frame(step(1), 'Name your household', STEP1, 'Save and continue', s1), 'Step 1. One field. Saving opens step 2. On every screen, Sign out opens the sign-in screen, drawn on <a href="1-sign-in.html">sign-in</a>.')
-             + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2), 'Step 2. A saving is a balance and the date it was true. Saving opens step 3.')
-             + fig(frame(step(3), 'Set your first goal', STEP3, 'Save and finish', s3, extra='Skip for now'), 'Step 3. A goal can be saved now or skipped. Both open Home once set up.')
+             + fig(frame(step(1), 'Name your household', STEP1, 'Save and continue', s1, done=0), 'Step 1. One field. Saving opens step 2. On every screen, Sign out opens the sign-in screen, drawn on <a href="1-sign-in.html">sign-in</a>.')
+             + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2, done=1), 'Step 2. A saving is a balance and the date it was true. Saving opens step 3.')
+             + fig(frame(step(3), 'Set your first goal', STEP3, 'Save and finish', s3, extra='Skip for now', done=2), 'Step 3. A goal can be saved now or skipped. Both open Home once set up.')
              + fig(home_setup('3'), 'Where Save and finish leads: Home once set up. Its full record is <a href="4-home-set-up.html">the next screen</a>.')
              + fig(home_setup('3', goal=False), 'Where Skip for now leads: the same Home, with an empty Goals part and a way to add one.')
              + '</div>')
@@ -335,9 +372,9 @@ def mockups():
              + fig(goal_frame(edit=True), 'The goal form with its saved values, opened by Edit goal. Savings can be added to the goal or taken off it.')
              + '</div>')
     states = ('<h3 class="e-h">An error, and a phone</h3><div class="e-frames">'
-              + fig(frame(step(2), 'Add your first saving', STEP2_ERR, 'Save and continue', s2), 'Step 2 with a field left empty. The message says what to do, and the person stays on the screen.')
-              + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2, phone=True), 'Step 2 on a phone, 390 pixels wide. The form starts directly under the top bar.')
-              + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2, phone=True, menu_open=True), 'The same screen with the menu open. Each row is %d pixels tall.' % FIELD_H)
+              + fig(frame(step(2), 'Add your first saving', STEP2_ERR, 'Save and continue', s2, done=1), 'Step 2 with a field left empty. The message says what to do, and the person stays on the screen.')
+              + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2, done=1, phone=True), 'Step 2 on a phone, 390 pixels wide. The form starts directly under the top bar.')
+              + fig(frame(step(2), 'Add your first saving', STEP2, 'Save and continue', s2, done=1, phone=True, menu_open=True), 'The same screen with the menu open. Each row is %d pixels tall.' % FIELD_H)
               + fig(home_setup('3', phone=True), 'Home once set up on a phone.')
               + '</div>')
     return points + setup + after + states

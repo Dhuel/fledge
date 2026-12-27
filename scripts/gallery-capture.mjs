@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { startApp } from '../tests/helpers/app.mjs';
 import { openBrowser } from '../tests/helpers/browser.mjs';
-import { addSaving } from '../tests/helpers/savings-stand-in.mjs';
+import { addSaving } from '../tests/helpers/first-saving.mjs';
 import { day, endSetup, saves } from '../tests/helpers/set-up-household.mjs';
 import { FEATURES, GALLERY_DIR, RECORD, appHashNow, compareBlocks, drawingFragment, hashText, readJson } from './check-gallery.mjs';
 

@@ -54,12 +54,10 @@ It did not try these by hand, so only the automated tests cover them: two member
 
 The gallery compares 25 built screens with their drawings. None scrolls sideways at 1440 or 390 pixels.
 
-- 11 screens match their drawing.
-- 14 screens differ from their drawing in the frame only. Each difference has a call, and every call says the drawing is behind the build.
-- The drawings show the navigation before it was grouped, and most show no household name in the top bar.
-- One drawing shows a saving that already counts toward another goal. That cannot happen during setup. A test covers it.
-
-No drawing was changed. Redrawing them is the owner's decision.
+- At the review, 11 screens matched their drawing and 14 differed in the frame only. Those drawings showed the navigation before it was grouped.
+- The 14 drawings were redrawn on December 27, 2026, with the navigation the build has. The earlier "Redraw it" from the owner covers the same kind of difference.
+- Now 24 screens match their drawing. The build was not changed.
+- One drawing shows a saving that already counts toward another goal. That cannot happen during setup. A test covers it, and the call stays.
 
 ## 5. Points raised by the review
 
@@ -67,7 +65,7 @@ No drawing was changed. Redrawing them is the owner's decision.
 |---|---|
 | The tests of stage 1 were written in the same sitting as its code, not before it | Recorded in the build record. The Build step stays open until the owner decides |
 | The browser tests of stage 2 were written after its code. The rest were written first | Recorded in the build record. Their first run found two faults, and both were fixed |
-| An unknown saving or goal address shows the framework's own page, which has no way out | No such screen is drawn, so none was invented. A question for the owner |
+| An unknown saving or goal address shows the framework's own page, which has no way out | Drawn on December 27, 2026, as [an address that leads nowhere](../01_Design/screens/6-not-found.html). It is not built, and it waits for the owner |
 | The record of changes gained a column that names the saving or goal | Needed because two savings may share a name. The specification's part 6 does not list it |
 | "Today" is the date in UTC. A saving's date may be one day ahead of it | A person far west of UTC may be refused tomorrow as a target date for some hours. Accepted for now |
 | "Counts toward" is the browser's own list control | The drawing shows a field with a chevron. Accepted for now |
@@ -89,6 +87,6 @@ The pass looks for what the work left behind, removes it, and runs the full chec
 | Gallery pictures no screen uses | None | Nothing to do |
 | Branches and working copies | None made by this work | Nothing to do |
 | Scratch files | Eight log and script files in the session's own scratch folder, outside the repository | Left in place until the owner confirms the rule |
-| A helper kept under an old name | `tests/helpers/savings-stand-in.mjs` now writes a real saving | Listed. It was made before this work, so it is not renamed here |
+| A helper kept under an old name | `tests/helpers/savings-stand-in.mjs` wrote a real saving | Renamed to `tests/helpers/first-saving.mjs` in the later clean-up |
 
 The full check passed after the pass.

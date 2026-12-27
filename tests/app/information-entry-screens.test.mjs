@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { startApp, visibleText } from '../helpers/app.mjs';
 import { openBrowser } from '../helpers/browser.mjs';
-import { addSaving } from '../helpers/savings-stand-in.mjs';
+import { addSaving } from '../helpers/first-saving.mjs';
 
 const STEP_2 = '/set-up/saving';
 const STEP_3 = '/set-up/goal';

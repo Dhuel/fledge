@@ -2,17 +2,14 @@
 # It reuses the app frame, the placeholders and the measured sizes of screens 3 and 4.
 import logo_usage as logo
 import screen_entry as entry
-from screen_entry import ph, fig, shell, OPENS, ways_out, FIELD_H, TEXT, WHITE, MUTED, PURPLE, GREEN, PAGE, FIELD_EDGE, LINE, BLUE
+from screen_entry import ph, fig, shell, Q_BOX, Q_DOT, OPENS, ways_out, FIELD_H, TEXT, WHITE, MUTED, PURPLE, GREEN, PAGE, FIELD_EDGE, LINE, BLUE
 
 PAGE_NO = '5'
 AMBER = '#b45309'                               # the lock on the refused screen already uses it
-Q_BOX = 44                                      # the area a finger or a key reaches
-Q_DOT = 20                                      # the circle that is drawn
 
 CSS = '''
 .mk-entry .tile .kq{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:24px}
-.mk-entry .q{width:%(qbox)dpx;height:%(qbox)dpx;margin:-10px -12px -10px 0;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.mk-entry .q i{width:%(qdot)dpx;height:%(qdot)dpx;border:1px solid %(edge)s;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;line-height:1;font-weight:600;color:%(muted)s;background:#fff}
+.mk-entry .q{margin:-10px -12px -10px 0}
 .mk-entry .q.open i{border-color:%(blue)s;color:%(blue)s;box-shadow:0 0 0 2px %(blue)s}
 .mk-entry .tip{border:1px solid %(edge)s;border-radius:6px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12);padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:20px}
 .mk-entry .tip .btn{align-self:flex-start}
@@ -22,7 +19,7 @@ CSS = '''
 .mk-entry .tag.ok{border-color:%(green)s;color:%(green)s}
 .mk-entry .tag.late{border-color:%(amber)s;color:%(amber)s}
 .mk-entry .row .head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-''' % dict(qbox=Q_BOX, qdot=Q_DOT, edge=FIELD_EDGE, muted=MUTED, blue=BLUE, green=GREEN, amber=AMBER)
+''' % dict(edge=FIELD_EDGE, muted=MUTED, blue=BLUE, green=GREEN, amber=AMBER)
 
 HELP = {
     'total': 'The latest amount of every open saving, added up.',
