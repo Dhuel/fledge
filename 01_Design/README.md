@@ -36,3 +36,17 @@ The owner's approval is the seventh and last step. Each step is recorded in [`00
 The number is the order the work happens in. Folders sort by name, so numbering them keeps the stages in sequence wherever the repository is viewed. The leading zero keeps that order correct past stage nine.
 
 It also makes progress easy to read. A feature whose records reach `01_Design` has been designed. One whose records reach a later folder has passed every stage before it.
+
+## The gallery
+
+[`gallery.html`](gallery.html) shows each built screen beside its drawing, at 1440 and 390 pixels, with a list of what is the same and what differs. Its pictures and its record are in [`gallery`](gallery/).
+
+Take the pictures again after the app or a drawing changes:
+
+```
+npm run build
+npm run gallery:capture
+npm run build:design
+```
+
+`npm run check:gallery` fails when a built screen has no comparison, when a picture is older than the app or its drawing, or when a difference has no call. A call is written in [`gallery/calls.json`](gallery/calls.json) as `bug` or `mockup`, with a note.

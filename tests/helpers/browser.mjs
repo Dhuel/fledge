@@ -164,9 +164,9 @@ export async function openBrowser() {
         await call('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1, pointerType: 'mouse' });
         await pause(60);
       },
-      // Saves a picture of the screen, for a person to look at during a build. No test keeps one.
-      async picture(file) {
-        const { data } = await call('Page.captureScreenshot', { format: 'png' });
+      // Saves a picture of the screen, or of one rectangle of it. No test keeps one. The gallery capture does.
+      async picture(file, clip = null) {
+        const { data } = await call('Page.captureScreenshot', { format: 'png', ...(clip ? { clip: { ...clip, scale: 1 } } : {}) });
         writeFileSync(file, Buffer.from(data, 'base64'));
       },
     };

@@ -1,0 +1,1138 @@
+{
+  "captured": "2026-12-26",
+  "appHash": "100bfda569a1c87c",
+  "features": [
+    {
+      "id": "sign-in",
+      "states": [
+        {
+          "id": "sign-in",
+          "name": "Sign in",
+          "drawingHash": "c24176ae2ed0114b",
+          "pictures": {
+            "390": "sign-in.390.png",
+            "1440": "sign-in.1440.png",
+            "drawing": "sign-in.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              1294,
+              562
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Heading",
+              "text": "Sign in",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Invitation only",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "G Sign in with Google",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Use the Google account your invitation named. Fledge keeps no password.",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "What Fledge keeps about you",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "welcome-new",
+          "name": "Welcome, starting a household",
+          "drawingHash": "df7f7812c8821350",
+          "pictures": {
+            "390": "welcome-new.390.png",
+            "1440": "welcome-new.1440.png",
+            "drawing": "welcome-new.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              482,
+              662
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Heading",
+              "text": "Welcome to Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Signed in as Test Person. You are starting a new household.",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Text",
+              "text": "What happens next",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Add your first saving and set your first goal",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Anyone invited to it later sees the name you chose",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Not you? Sign out",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "welcome-join",
+          "name": "Welcome, joining a household",
+          "drawingHash": "9a2fd16486ab5c32",
+          "pictures": {
+            "390": "welcome-join.390.png",
+            "1440": "welcome-join.1440.png",
+            "drawing": "welcome-join.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              482,
+              662
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Heading",
+              "text": "Welcome to Test Household",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Text",
+              "text": "Signed in as Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Text",
+              "text": "In this household you can",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "See its savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Add and change savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Every change is recorded with your name and the date",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Continue",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Not you? Sign out",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "not-invited",
+          "name": "Not on the invitation list",
+          "drawingHash": "97d22cd53f686b5b",
+          "pictures": {
+            "390": "not-invited.390.png",
+            "1440": "not-invited.1440.png",
+            "drawing": "not-invited.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              482,
+              662
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Heading",
+              "text": "This Google account is not on the invitation list",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Fledge is open by invitation for now.",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Signed in as gallery.refused@test.example",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Text",
+              "text": "If you were invited, use the Google account the invitation named.",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "G Use another account",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "not-verified",
+          "name": "Address not confirmed by Google",
+          "drawingHash": "8960607fd5b60782",
+          "pictures": {
+            "390": "not-verified.390.png",
+            "1440": "not-verified.1440.png",
+            "drawing": "not-verified.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              482,
+              662
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Heading",
+              "text": "This Google account is not on the invitation list",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Google has not confirmed this email address.",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Signed in as gallery.unverified@test.example",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Text",
+              "text": "Confirm it with Google, then try again.",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "G Use another account",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-first-visit",
+      "states": [
+        {
+          "id": "home-new",
+          "name": "Home on a first visit, as chosen",
+          "drawingHash": "748ba97d39d1972a",
+          "pictures": {
+            "390": "home-new.390.png",
+            "1440": "home-new.1440.png",
+            "drawing": "home-new.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              1268,
+              442
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Settings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Set up?",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "1. Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "2. Add your first saving",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Add a saving",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "3. Set your first goal",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Set a goal",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "home-note",
+          "name": "Home on a first visit, as chosen, with the note open",
+          "drawingHash": "1c9ce198f8901d7c",
+          "pictures": {
+            "390": "home-note.390.png",
+            "1440": "home-note.1440.png",
+            "drawing": "home-note.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              1268,
+              442
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Settings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Set up?Each step switches on a page: step 2 Savings, step 3 Goals. A saved step can be changed.Close",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "1. Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "2. Add your first saving",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Add a saving",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "3. Set your first goal",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Set a goal",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "home-named",
+          "name": "Home with 1 of 3 steps done, as chosen",
+          "drawingHash": "0d397fbd731e9ee3",
+          "pictures": {
+            "390": "home-named.390.png",
+            "1440": "home-named.1440.png",
+            "drawing": "home-named.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              1268,
+              442
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Settings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Text",
+              "text": "Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Set up?",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "1. Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Done",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Change",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "2. Add your first saving",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Add a saving",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "3. Set your first goal",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Set a goal",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "home-saving",
+          "name": "Home with 2 of 3 steps done, as chosen",
+          "drawingHash": "0d153499a496d40a",
+          "pictures": {
+            "390": "home-saving.390.png",
+            "1440": "home-saving.1440.png",
+            "drawing": "home-saving.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              1268,
+              442
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Savings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Settings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Household",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Text",
+              "text": "Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Set up?",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "1. Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Done",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Change",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "2. Add your first saving",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Done",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Change",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "3. Set your first goal",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Set a goal",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "home-phone-menu",
+          "name": "Home on a first visit, as chosen, on a phone with the menu open",
+          "drawingHash": "c682721b8731ec25",
+          "pictures": {
+            "390": "home-phone-menu.390.png",
+            "drawing": "home-phone-menu.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              888
+            ],
+            "drawing": [
+              392,
+              890
+            ]
+          },
+          "fits": {
+            "390": true
+          },
+          "rows": [
+            {
+              "kind": "Button",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Start",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Settings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Set up?",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "1. Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "2. Add your first saving",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Add a saving",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "3. Set your first goal",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Set a goal",
+              "status": "same"
+            }
+          ]
+        },
+        {
+          "id": "name-household",
+          "name": "Name your household",
+          "drawingHash": "e05f6431fc47e053",
+          "pictures": {
+            "390": "name-household.390.png",
+            "1440": "name-household.1440.png",
+            "drawing": "name-household.drawing.png"
+          },
+          "sizes": {
+            "390": [
+              390,
+              844
+            ],
+            "1440": [
+              1440,
+              900
+            ],
+            "drawing": [
+              1268,
+              449
+            ]
+          },
+          "fits": {
+            "390": true,
+            "1440": true
+          },
+          "rows": [
+            {
+              "kind": "Text",
+              "text": "Fledge",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings and goals",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Home",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Settings",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Test Person",
+              "status": "same",
+              "sample": true
+            },
+            {
+              "kind": "Button",
+              "text": "Sign out",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Home / Set up / Step 1 of 3",
+              "status": "same"
+            },
+            {
+              "kind": "Heading",
+              "text": "Name your household",
+              "status": "same"
+            },
+            {
+              "kind": "Label",
+              "text": "Household name",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "The name everyone in the household will see. It can be changed later in Settings.",
+              "status": "same"
+            },
+            {
+              "kind": "Button",
+              "text": "Save and continue",
+              "status": "same"
+            },
+            {
+              "kind": "Link",
+              "text": "Cancel",
+              "status": "same"
+            },
+            {
+              "kind": "Text",
+              "text": "Start",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Money",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Savings Set up",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Goals Set up",
+              "status": "extra"
+            },
+            {
+              "kind": "Text",
+              "text": "Support",
+              "status": "extra"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

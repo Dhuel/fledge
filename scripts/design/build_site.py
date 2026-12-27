@@ -772,7 +772,7 @@ index = '''<!DOCTYPE html>
 <div class="d-wrap">
 <div class="d-top">
 <div><h1>Fledge design hub</h1><p class="d-muted" style="margin:4px 0 0">A summary of every design decision. Each card opens its full record: mockups, options, the reason, and how it changed. Last changed December 26, 2026.</p></div>
-<div style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="../00_Process/index.html">Process: where every feature stands</a><a href="repository.html">Repository: what is in it</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:0 20px"><a href="../00_Process/index.html">Process: where every feature stands</a><a href="repository.html">Repository: what is in it</a><a href="gallery.html">Gallery: each built screen beside its drawing</a></div>
 </div>
 <div class="d-need"><h2>Waiting on a decision</h2><p style="margin:0">The <a href="screens/1-sign-in.html">sign-in</a> build is approved and is not live. Hosting, the database tables and the Google credentials each wait for the owner. The specification for <a href="screens/3-information-entry.html">Entering your information</a> is approved, and its forms are built together with <a href="screens/4-home-set-up.html">Home once set up</a>. <a href="https://github.com/Dhuel/fledge/blob/main/02_Specification/information-entry.md">Read the specification</a>. The first-visit <a href="screens/2-home-first-visit.html">Home</a> and naming the household are built and in review. <a href="screens/5-home-filled.html">Home with everything entered</a> is parked.</p></div>
 <details class="d-sec" open style="margin-top:0"><summary><h2>What has happened so far</h2><span class="d-muted">@@EVENTS@@ events, oldest first</span></summary><div class="d-body d-scroll" tabindex="0" role="region" aria-label="What has happened so far"><ol class="d-events">
@@ -818,6 +818,7 @@ index = '''<!DOCTYPE html>
 <li><b>Home and step 1 built and merged.</b> The first-visit Home and naming the household pass all 35 acceptance tests. The owner kept the working answers of the build.</li>
 <li><b>Entering your information specification approved.</b> The owner answered its five questions. The forms are built together with Home once set up, and no page stands in for it.</li>
 <li><b>Sign-in build approved.</b> All five built screens were checked against their drawings at 1440 and 390 pixels, and the owner approved the build. It is not live.</li>
+<li><b>Gallery added.</b> Each built screen is pictured beside its drawing at 1440 and 390 pixels, with a list of what is the same and what differs.</li>
 </ol></div></details>
 %s
 </div>
@@ -829,6 +830,9 @@ write('index.html', index)
 
 import repo_page
 write('repository.html', repo_page.page(_ROOT, FONT))
+
+import gallery_page
+write('gallery.html', gallery_page.page(_ROOT, FONT))
 
 if CHECK:
     import shutil
