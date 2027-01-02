@@ -36,7 +36,7 @@
     "invitations": "node scripts/invitations.mjs"
   },
   "dependencies": {
-    "better-auth": "1.7.31",
+    "better-auth": "1.7.32",
     "next": "^16.5.3",
     "pg": "8.23.1",
     "react": "^19.3.1",
